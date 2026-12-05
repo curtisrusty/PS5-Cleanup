@@ -5224,9 +5224,10 @@ static void knopf_breit(int x, int y, int w, int h, bool haupt, bool fokus, knop
     else if (fokus) fokus11(x, y, w, h, 14, 2);
     else { flaeche f = F_NEBEN11(); flaeche_zeichnen(x, y, w, h, 14, &f); }
     if (fokus && haupt) { flaeche r = { false, V1(0, 0), S_TUERKIS, 1, 1, 3, 0, 0 }; flaeche_zeichnen(x - 4, y - 4, w + 8, h + 8, 18, &r); }
-    int tw = textbreite(3, 28, t), gx = x + (w - (42 + 16 + tw)) / 2;
+    const char *label = kuerzen_still(3, 28, t, w - 42 - 40);
+    int tw = textbreite(3, 28, label), gx = x + (w - (42 + 16 + tw)) / 2;
     knopf11(k, gx, y + h / 2, S_TEXT_W);
-    text(gx + 42 + 16, gl11(y, h, 28), 3, 28, S_TEXT_W, kuerzen_still(3, 28, t, w - 42 - 40));
+    text(gx + 42 + 16, gl11(y, h, 28), 3, 28, S_TEXT_W, label);
 }
 /* NEU 1.1 (Entwurf UpdateDialog): Knopf mit Unterzeile - Symbol links, fett der Text, darunter klein der Zusatz */
 static void knopf_breit2(int x, int y, int w, int h, bool haupt, bool fokus, knopfart k, const char *t, const char *u)
@@ -5316,7 +5317,7 @@ static void schirm_rueckmeldung(void)
         { zeilen hz = umbrechen(0, 26, hw, lw - 80 - 46); for (int i = 0; i < hz.n && i < 2; i++) text(lx + 40 + 46, by - 70 + 22 + i * 32, 0, 26, S_TEXT2, hz.z[i]); }
         int b1 = (lw - 80 - 18) * 47 / 100, b2 = lw - 80 - 18 - b1;
         /* NEU 1.1 (PS5-Test 15.11.2026): Blau folgt dem Fokus (steht er oben, ist "Senden" blau) */
-        knopf_breit(lx + 40, by, b1, 76, RM.fokus == 3, RM.fokus == 3, KN_X,   /* 1.4: blau nur, wenn ✕ ihn auslöst */ VERB(fa, T3("Senden und ", "Send and ", "Отправить и "), aktt));
+        knopf_breit(lx + 40, by, b1, 76, RM.fokus == 3, RM.fokus == 3, KN_X,   /* 1.4: blau nur, wenn ✕ ihn auslöst */ SP_RU ? "Отправить отзыв" : VERB(fa, T3("Senden und ", "Send and ", "Отправить и "), aktt));
         knopf_breit(lx + 40 + b1 + 18, by, b2, 76, RM.fokus == 4, RM.fokus == 4, KN_O, VERB(fa, T3("Ohne Rückmeldung ", "Without feedback: ", "Без отзыва: "), aktt));
     } else {
         /* 6a: ohne Internet - QR-Code fürs Handy */
@@ -5347,10 +5348,10 @@ static void schirm_rueckmeldung(void)
         k[n] = T3("Ergebnis", "Result", "Результат"); v[n++] = a_fmt(fa, T3("%d gelöscht · %d Fehler", "%d deleted · %d errors", "Удалено: %d · Ошибок: %d"), rm_geloescht(&r), r.f);
         k[n] = T3("Freigeräumt", "Freed", "Освобождено"); v[n++] = groesse_von(fa, A.rm_frei.Bytes, A.rm_frei.Gekappt);
         k[n] = T3("Nachschauen", "Scan", "Сканирование"); v[n++] = dauer_text(r.t);   /* 1.3 (da_Chris86 21.11.2026): es ist die Dauer des Nachschauens, nicht des Löschens */
-        if (!offline) { k[n] = T3("Protokoll", "Log", "Журнал"); v[n++] = VERB(fa, T3("mit Spiel-/App-Namen · ", "with game/app names · ", "с названиями игр и приложений · "), kern_groesse_text(fa, (long long)RM.prot_bytes)); }   /* ehrlich: das bereinigte Protokoll nennt Spiele und Apps */
+        if (!offline) { k[n] = T3("Protokoll", "Log", "Журнал"); v[n++] = VERB(fa, T3("mit Spiel-/App-Namen · ", "with game/app names · ", "игры/приложения · "), kern_groesse_text(fa, (long long)RM.prot_bytes)); }   /* ehrlich: das bereinigte Protokoll nennt Spiele und Apps */
         if (!offline) { k[n] = T3("Deine Antwort", "Your answer", "Ваш ответ"); v[n++] = RM.wertung ? (RM.grund ? VERB(fa, T3("Nein · ", "No · ", "Нет · "), rm_grund_name(RM.grund)) : komplett ? T3("Nein, etwas ist noch da", "No, something is still there", "Нет, что-то осталось") : T3("Nein, etwas hat nicht geklappt", "No, something did not work", "Нет, что-то не получилось")) : (komplett ? T3("Ja, alles sauber", "Yes, all clean", "Да, всё очищено") : T3("Ja, alles gut", "Yes, all good", "Да, всё хорошо")); }
         if (!offline && RM.text[0]) { k[n] = T3("Dein Text", "Your note", "Ваш комментарий"); v[n++] = text_geschwaerzt(fa, RM.text); }
-        if (!offline && r.hg[0]) { k[n] = T3("Im Hintergrund", "In background", "В фоновом режиме"); v[n++] = r_r(fa, r.hg, ",", ", "); }   /* NEU 1.3: Namen der laufenden Programme */
+        if (!offline && r.hg[0]) { k[n] = T3("Im Hintergrund", "In background", "Процессы"); v[n++] = r_r(fa, r.hg, ",", ", "); }   /* NEU 1.3: Namen der laufenden Programme */
         int zh = n > 11 ? 52 : 56;   /* NEU 1.3: mit 12 Zeilen etwas enger, damit alles auf den Schirm passt */
         /* NEU 1.3 (PS5-Test da_Chris86 21.11.2026: die Namen der Hintergrundprogramme waren hinten mit "…" abgeschnitten): die letzte Zeile
          * "Im Hintergrund" bricht auf bis zu drei Zeilen um, die Karte wächst mit */
@@ -6188,9 +6189,9 @@ static const char *upd_ort_name(void)
 {
     const char *alt = upd_alte_elf(fa);
     if (txt_beginnt(alt, "/mnt/usb")) return T3("USB-Laufwerk", "USB drive", "USB-накопитель");
-    if (txt_beginnt(alt, "/mnt/ext")) return T("M.2 bzw. erweiterter Speicher", "M.2 or extended storage");
-    if (alt[0]) return T("interne SSD", "internal SSD");
-    return T("USB-Laufwerk (wenn eins steckt), sonst intern", "USB drive (if one is plugged in), otherwise internal");
+    if (txt_beginnt(alt, "/mnt/ext")) return T3("M.2 bzw. erweiterter Speicher", "M.2 or extended storage", "M.2 или внешний диск");
+    if (alt[0]) return T3("interne SSD", "internal SSD", "Внутренний SSD");
+    return T3("USB-Laufwerk (wenn eins steckt), sonst intern", "USB drive (if one is plugged in), otherwise internal", "USB или SSD");
 }
 static bool upd_ersetzen;
 static void *upd_lade_faden(void *x)
@@ -6479,9 +6480,9 @@ static void optionen11(void)
 #endif
             break;
         case OP_NOCHMAL: t1 = T3("Nochmal nachschauen", "Scan again", "Сканировать снова"); t2 = T3("sucht alles noch einmal", "searches everything again", "Повторное сканирование"); break;
-        case OP_SORT: t1 = T("Reihenfolge", "Order"); t2 = sortierung == SORT_AZ ? "A–Z" : T3("größte zuerst", "largest first", "Сначала крупные"); break;
-        case OP_ORDNER: t1 = T3("Ordner anzeigen", "Show folders", "Показать папки"); t2 = ordner_zeigen ? T("an – im Kasten rechts", "on – in the box on the right") : T("aus", "off"); break;
-        case OP_BROWSER: t1 = T3("Bedienung im Browser", "Browser control", "Управление через браузер"); if (fern_an()) { fern_adresse(a, sizeof a); t2 = VERB(fa, T3("an · ", "on · ", "Вкл. · "), txt_beginnt(a, "http://") ? a + 7 : a); } else t2 = T("nicht verfügbar", "not available"); break;
+        case OP_SORT: t1 = T3("Reihenfolge", "Order", "Сортировка"); t2 = sortierung == SORT_AZ ? "A–Z" : T3("größte zuerst", "largest first", "Сначала крупные"); break;
+        case OP_ORDNER: t1 = T3("Ordner anzeigen", "Show folders", "Показать папки"); t2 = ordner_zeigen ? T3("an – im Kasten rechts", "on – in the box on the right", "Вкл. - справа") : T3("aus", "off", "Выкл."); break;
+        case OP_BROWSER: t1 = T3("Bedienung im Browser", "Browser control", "Управление через браузер"); if (fern_an()) { fern_adresse(a, sizeof a); t2 = VERB(fa, T3("an · ", "on · ", "Вкл. · "), txt_beginnt(a, "http://") ? a + 7 : a); } else t2 = T3("nicht verfügbar", "not available", "Недоступно"); break;
         case OP_PROT: t1 = T3("Protokoll speichern", "Save log", "Сохранить журнал");   /* 1.4 (da_Chris86 25.11.2026: ohne USB-Laufwerk stand trotzdem "auf das USB-Laufwerk") */
             t2 = prot_stick_f ? T3("schon auf dem USB-Laufwerk ·", "already on the USB drive ·", "Уже на USB ·")
                : plattform_stick_ordner() ? T3("auf das USB-Laufwerk ·", "to the USB drive ·", "На USB ·")
@@ -6513,19 +6514,19 @@ static void optionen11(void)
     text(x + 32 + 24 + 34 + 22, iy + (eng ? 38 : 52), 3, 28, S_TEXT_W, T3("Info", "Info", "О программе"));
     text(x + 32 + 24 + 34 + 22, iy + (eng ? 68 : 86), 0, 24, S_TEXT2, VERB(fa, T3("Version ", "Version ", "Версия "), VERSION_NUMMER, T3(" · von da_Chris86", " · by da_Chris86", " · автор da_Chris86")));
     if (un[0] && !voll) {   /* kompakt: nur der Hinweis auf △ */
-        const char *bt = VERB(fa, T("Neues Update: ", "New update: "), un); int bw2 = textbreite(1, 24, bt) + 32, bx2 = x + w - 32 - 24 - bw2;
+        const char *bt = VERB(fa, T3("Neues Update: ", "New update: ", "Версия "), un); int bw2 = textbreite(1, 24, bt) + 32, bx2 = x + w - 32 - 24 - bw2;
         rund(bx2, iy + 18, bw2, 40, 20, S_GOLD); text(bx2 + 16, gl11(iy + 18, 40, 24), 1, 24, 0x241A05, bt);   /* NEU 1.1 (PS5-Test 15.11.2026): über der Versionszeile, nicht darauf */
         lade_symbol(x + 32 + 24 + 2, iy + 112, 28, S_GOLD);
-        text_passend(x + 32 + 24 + 46, iy + 136, 0, 24, 20, S_TEXT2, VERB(fa, T("△ Update holen – kommt dorthin, wo PS5 Cleanup liegt: ", "△ Get update – goes where PS5 Cleanup is: "), upd_ort_name()), w - 64 - 48 - 46);
+        text_passend(x + 32 + 24 + 46, iy + 136, 0, 24, 20, S_TEXT2, VERB(fa, T3("△ Update holen – kommt dorthin, wo PS5 Cleanup liegt: ", "△ Get update – goes where PS5 Cleanup is: ", "Обновление: "), upd_ort_name()), w - 64 - 48 - 46);
     }
     if (un[0] && voll) {
-        const char *bt = VERB(fa, T("Neues Update: ", "New update: "), un); int bw2 = textbreite(1, 24, bt) + 32, bx2 = x + w - 32 - 24 - bw2;
+        const char *bt = VERB(fa, T3("Neues Update: ", "New update: ", "Версия "), un); int bw2 = textbreite(1, 24, bt) + 32, bx2 = x + w - 32 - 24 - bw2;
         rund(bx2, iy + 18, bw2, 40, 20, S_GOLD); text(bx2 + 16, gl11(iy + 18, 40, 24), 1, 24, 0x241A05, bt);   /* NEU 1.1 (PS5-Test 15.11.2026): über der Versionszeile, nicht darauf */
         int ux = x + 32 + 24, uy = iy + 120, uw = w - 64 - 48, uh = ih - 120 - 24;
         { flaeche f = { false, V1(0xFFFFFF, .05f), 0, 0, 0, 0, 0, 0 }; flaeche_zeichnen(ux, uy, uw, uh, 14, &f); }
         lade_symbol(ux + 20, uy + uh / 2 - 14, 28, S_GOLD);
         text(ux + 20 + 28 + 18, uy + 40, 3, 28, S_TEXT_W, T3("Update holen", "Get update", "Скачать обновление"));
-        text_passend(ux + 20 + 28 + 18, uy + 76, 0, 24, 20, S_TEXT2, VERB(fa, T("Kommt dorthin, wo PS5 Cleanup jetzt liegt: ", "Goes where PS5 Cleanup is now: "), upd_ort_name()), uw - 20 - 28 - 18 - 80);
+        text_passend(ux + 20 + 28 + 18, uy + 76, 0, 24, 20, S_TEXT2, VERB(fa, T3("Kommt dorthin, wo PS5 Cleanup jetzt liegt: ", "Goes where PS5 Cleanup is now: ", "Сохранить рядом: "), upd_ort_name()), uw - 20 - 28 - 18 - 80);
         int kx = ux + uw - 20 - 52; flaeche k = { false, V1(0, 0), S_GOLD, 1, 1, 2, 0, 0 }; flaeche_zeichnen(kx, uy + uh / 2 - 21, 52, 42, 10, &k);
         symbol(SYM_KN_DREIECK, kx + 14, uy + uh / 2 - 12, 24, S_GOLD);
     }
@@ -6534,7 +6535,7 @@ static void optionen11(void)
     /* NEU 1.4 (da_Chris86 25.11.2026: "das ist alles so blass"): hell und kräftig wie die Fußleiste */
     knopf11(KN_X, kx, cy, S_TEXT_W); kx += 42 + 12; text(kx, gl11(cy - 22, 44, 24), 1, 24, S_TEXT_W, T3("Öffnen", "Open", "Открыть")); kx += textbreite(1, 24, T3("Öffnen", "Open", "Открыть")) + 32;
     knopf11(KN_O, kx, cy, S_TEXT_W); kx += 42 + 12; text(kx, gl11(cy - 22, 44, 24), 1, 24, S_TEXT_W, T3("Schließen", "Close", "Закрыть")); kx += textbreite(1, 24, T3("Schließen", "Close", "Закрыть")) + 32;
-    if (un[0]) { knopf11(KN_DREIECK, kx, cy, S_TEXT_W); kx += 42 + 12; text(kx, gl11(cy - 22, 44, 24), 1, 24, S_TEXT_W, T3("Update holen", "Get update", "Скачать обновление")); }
+    if (un[0]) { knopf11(KN_DREIECK, kx, cy, S_TEXT_W); kx += 42 + 12; text(kx, gl11(cy - 22, 44, 24), 1, 24, S_TEXT_W, T3("Update holen", "Get update", "Обновить")); }
     if (UPD.offen) upd_dialog11();
 }
 static void taste_optionen11(int t)

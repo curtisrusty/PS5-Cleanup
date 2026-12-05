@@ -1427,7 +1427,7 @@ static void az_schirm_rm(const cJSON *tv)
         symbol(SYM_INFO, lx + 40, by - 70, 28, S_GRAU2);
         { zeilen hz = umbrechen(0, 26, az_s(x, "hw"), lw - 80 - 46); for (int i = 0; i < hz.n && i < 2; i++) text(lx + 40 + 46, by - 70 + 22 + i * 32, 0, 26, S_TEXT2, hz.z[i]); }
         int b1 = (lw - 80 - 18) * 47 / 100, b2 = lw - 80 - 18 - b1;
-        knopf_breit(lx + 40, by, b1, 76, fo == 3, fo == 3, KN_X,   /* 1.4: blau nur, wenn ✕ ihn auslöst */ VERB(fa, T3("Senden und ", "Send and ", "Отправить и "), aktt));
+        knopf_breit(lx + 40, by, b1, 76, fo == 3, fo == 3, KN_X,   /* 1.4: blau nur, wenn ✕ ihn auslöst */ SP_RU ? "Отправить отзыв" : VERB(fa, T3("Senden und ", "Send and ", "Отправить и "), aktt));
         knopf_breit(lx + 40 + b1 + 18, by, b2, 76, fo == 4, fo == 4, KN_O, VERB(fa, T3("Ohne Rückmeldung ", "Without feedback: ", "Без отзыва: "), aktt));
     } else {
         text_passend(lx + 40, y0 + 40 + 50, 3, 56, 36, S_TEXT_W, az_s(x, "titel"), lw - 80);
@@ -1679,12 +1679,12 @@ static void az_optionen(const cJSON *tv)   /* wie optionen11 */
     text(x + 32 + 24 + 34 + 22, iy + (eng ? 38 : 52), 3, 28, S_TEXT_W, "Info");
     text(x + 32 + 24 + 34 + 22, iy + (eng ? 68 : 86), 0, 24, S_TEXT2, az_s(o, "info"));
     if (un[0]) {
-        const char *bt = VERB(fa, T3("Neues Update: ", "New update: ", "Новое обновление: "), un); int bw2 = textbreite(1, 24, bt) + 32, bx2 = x + w - 32 - 24 - bw2;
+        const char *bt = VERB(fa, T3("Neues Update: ", "New update: ", "Версия "), un); int bw2 = textbreite(1, 24, bt) + 32, bx2 = x + w - 32 - 24 - bw2;
         rund(bx2, iy + 18, bw2, 40, 20, S_GOLD); text(bx2 + 16, gl11(iy + 18, 40, 24), 1, 24, 0x241A05, bt);
     }
     if (un[0] && !voll) {
         lade_symbol(x + 32 + 24 + 2, iy + 112, 28, S_GOLD);
-        text_passend(x + 32 + 24 + 46, iy + 136, 0, 24, 20, S_TEXT2, VERB(fa, T3("△ Update holen – kommt dorthin, wo PS5 Cleanup liegt: ", "△ Get update – goes where PS5 Cleanup is: ", "△ Загрузить обновление - в папку PS5 Cleanup: "), az_s(o, "ortn")), w - 64 - 48 - 46);
+        text_passend(x + 32 + 24 + 46, iy + 136, 0, 24, 20, S_TEXT2, VERB(fa, T3("△ Update holen – kommt dorthin, wo PS5 Cleanup liegt: ", "△ Get update – goes where PS5 Cleanup is: ", "Обновление: "), az_s(o, "ortn")), w - 64 - 48 - 46);
     }
     if (un[0] && voll) {
         int ux = x + 32 + 24, uy = iy + 120, uw = w - 64 - 48, uh = ih - 120 - 24;
@@ -1699,7 +1699,7 @@ static void az_optionen(const cJSON *tv)   /* wie optionen11 */
     /* NEU 1.4 (da_Chris86 25.11.2026: "das ist alles so blass"): hell und kräftig wie die Fußleiste */
     knopf11(KN_X, kx, cy, S_TEXT_W); kx += 42 + 12; text(kx, gl11(cy - 22, 44, 24), 1, 24, S_TEXT_W, T3("Öffnen", "Open", "Открыть")); kx += textbreite(1, 24, T3("Öffnen", "Open", "Открыть")) + 32;
     knopf11(KN_O, kx, cy, S_TEXT_W); kx += 42 + 12; text(kx, gl11(cy - 22, 44, 24), 1, 24, S_TEXT_W, T3("Schließen", "Close", "Закрыть")); kx += textbreite(1, 24, T3("Schließen", "Close", "Закрыть")) + 32;
-    if (un[0]) { knopf11(KN_DREIECK, kx, cy, S_TEXT_W); kx += 42 + 12; text(kx, gl11(cy - 22, 44, 24), 1, 24, S_TEXT_W, T3("Update holen", "Get update", "Загрузить обновление")); }
+    if (un[0]) { knopf11(KN_DREIECK, kx, cy, S_TEXT_W); kx += 42 + 12; text(kx, gl11(cy - 22, 44, 24), 1, 24, S_TEXT_W, T3("Update holen", "Get update", "Обновить")); }
     if (az_b(tv, "upd_offen")) az_upd(az_o(tv, "upd"));
 }
 /* ------------------------------------------------------------------ noch nicht übertragene Seiten (bis S4) und keine Verbindung */

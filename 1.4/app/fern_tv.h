@@ -133,7 +133,7 @@ static void fd_optionen(cJSON *t)
 #endif
             break;
         case OP_NOCHMAL: t1 = T3("Nochmal nachschauen", "Scan again", "Повторить сканирование"); t2 = T3("sucht alles noch einmal", "searches everything again", "Повторное сканирование всех данных"); break;
-        case OP_SORT: t1 = T3("Reihenfolge", "Order", "Порядок"); t2 = sortierung == SORT_AZ ? "A–Z" : T3("größte zuerst", "largest first", "Сначала крупные"); break;
+        case OP_SORT: t1 = T3("Reihenfolge", "Order", "Сортировка"); t2 = sortierung == SORT_AZ ? "A–Z" : T3("größte zuerst", "largest first", "Сначала крупные"); break;
         case OP_ORDNER: t1 = T3("Ordner anzeigen", "Show folders", "Показать папки"); t2 = ordner_zeigen ? T3("an – im Kasten rechts", "on – in the box on the right", "Вкл. - в панели справа") : T3("aus", "off", "Выкл."); break;
         case OP_BROWSER: t1 = T3("Bedienung im Browser", "Browser control", "Управление в браузере"); if (fern_an()) { fern_adresse(a, sizeof a); t2 = VERB(fa, T3("an · ", "on · ", "Вкл. · "), txt_beginnt(a, "http://") ? a + 7 : a); } else t2 = T3("nicht verfügbar", "not available", "Недоступно"); break;
         case OP_PROT: t1 = T3("Protokoll speichern", "Save log", "Сохранить журнал");   /* 1.4 (da_Chris86 25.11.2026: ohne USB-Laufwerk stand trotzdem "auf das USB-Laufwerk") */
@@ -214,10 +214,10 @@ static void fd_rm(cJSON *t)
     fj_paar(kv, T3("Ergebnis", "Result", "Результат"), a_fmt(fa, T3("%d gelöscht · %d Fehler", "%d deleted · %d errors", "Удалено: %d · Ошибок: %d"), rm_geloescht(&r), r.f));
     fj_paar(kv, T3("Freigeräumt", "Freed", "Освобождено"), groesse_von(fa, A.rm_frei.Bytes, A.rm_frei.Gekappt));
     fj_paar(kv, T3("Nachschauen", "Scan", "Сканирование"), dauer_text(r.t));   /* 1.3: Dauer des Nachschauens (wie app.c) */
-    if (!offline) fj_paar(kv, T3("Protokoll", "Log", "Журнал"), VERB(fa, T3("mit Spiel-/App-Namen · ", "with game/app names · ", "с названиями игр и приложений · "), kern_groesse_text(fa, (long long)RM.prot_bytes)));
+    if (!offline) fj_paar(kv, T3("Protokoll", "Log", "Журнал"), VERB(fa, T3("mit Spiel-/App-Namen · ", "with game/app names · ", "игры/приложения · "), kern_groesse_text(fa, (long long)RM.prot_bytes)));
     if (!offline) fj_paar(kv, T3("Deine Antwort", "Your answer", "Ваш ответ"), RM.wertung ? (RM.grund ? VERB(fa, T3("Nein · ", "No · ", "Нет · "), rm_grund_name(RM.grund)) : kp ? T3("Nein, etwas ist noch da", "No, something is still there", "Нет, что-то осталось") : T3("Nein, etwas hat nicht geklappt", "No, something did not work", "Нет, что-то не получилось")) : (kp ? T3("Ja, alles sauber", "Yes, all clean", "Да, всё очищено") : T3("Ja, alles gut", "Yes, all good", "Да, всё хорошо")));
     if (!offline && RM.text[0]) fj_paar(kv, T3("Dein Text", "Your note", "Ваш комментарий"), text_geschwaerzt(fa, RM.text));   /* Codex-Prüfung 359: wie gesendet */
-    if (!offline && r.hg[0]) fj_paar(kv, T3("Im Hintergrund", "In background", "В фоновом режиме"), r_r(fa, r.hg, ",", ", "));   /* NEU 1.3 (wie app.c) */
+    if (!offline && r.hg[0]) fj_paar(kv, T3("Im Hintergrund", "In background", "Процессы"), r_r(fa, r.hg, ",", ", "));   /* NEU 1.3 (wie app.c) */
     if (sd) {
         fj_s(x, "s1", sd == 2 ? T3("Rückmeldung gesendet – danke!", "Feedback sent – thank you!", "Отзыв отправлен - спасибо!") : sd == 3 ? T3("Senden hat nicht geklappt", "Sending did not work", "Не удалось отправить") : T3("Wird gesendet …", "Sending …", "Отправка …"));
         fj_s(x, "s2", sd == 2 ? (RM.aktion == 2 || neustart ? T3("Die PS5 startet in 3 Sekunden neu …", "The PS5 restarts in 3 seconds …", "PS5 перезапустится через 3 секунды …") : RM.aktion == 1 ? T3("PS5 Cleanup beendet sich gleich …", "PS5 Cleanup quits in a moment …", "PS5 Cleanup скоро завершит работу …") : T3("Gleich geht es zurück.", "Returning in a moment.", "Скоро вернёмся назад."))
