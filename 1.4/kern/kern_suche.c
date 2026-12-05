@@ -3652,8 +3652,8 @@ static void playden_aufgehoben(kern *k)
             }
         }
         if (!name && m.gr[2] && m.gr[2][0]) name = pl_bib_name(k, m.gr[2]);   /* NEU 1.1: Name aus Playdens Bibliothek */
-        if (!name) name = m.gr[2] && m.gr[2][0] ? VERB(A, T("Steam-Spiel ", "Steam game "), m.gr[2]) : T("PC-Spiel", "PC game");
-        const char *t = !strcmp(endung, "saves") ? T(" – Sicherung der Spielstände (Playden)", " – backup of the saves (Playden)")
+        if (!name) name = m.gr[2] && m.gr[2][0] ? VERB(A, T3("Steam-Spiel ", "Steam game ", "Игра Steam "), m.gr[2]) : T("PC-Spiel", "PC game");
+        const char *t = !strcmp(endung, "saves") ? T3(" – Sicherung der Spielstände (Playden)", " – backup of the saves (Playden)", " — резервная копия сохранений (Playden)")
                                                  : T(" – Spielstände und Einstellungen (Playden, Spiel nicht mehr installiert)", " – saves and settings (Playden, game no longer installed)");
         if (herausloesen_kat(k, p, VERB(A, name, t), 2)) { ((eintrag *)k->bau.e[k->bau.n - 1])->PlSpst = ""; sl_add(A, &PL_SPST, p); }
     }
@@ -3911,7 +3911,7 @@ static void playden_spiele_innen(kern *k)
         if (!name) name = id;
         if (art.e[i][0] == 's') {
             sl_add(A, &PL_PFAD, pf.e[i]); sl_add(A, &PL_ID, id);
-            if (herausloesen(k, pf.e[i], VERB(A, name, T(" – Spieldateien (Playden)", " – game files (Playden)")))) ((eintrag *)k->bau.e[k->bau.n - 1])->PlSpiel = id;
+            if (herausloesen(k, pf.e[i], VERB(A, name, T3(" – Spieldateien (Playden)", " – game files (Playden)", " — файлы игры (Playden)")))) ((eintrag *)k->bau.e[k->bau.n - 1])->PlSpiel = id;
             if (!h_hat(&k->PL_SPIELE, id)) {
                 const char *sch = ""; for (int q = 0; q < sid.n; q++) if (!strcmp(sid.e[q], id)) sch = ssl.e[q];
                 const char *dd = ""; for (int q = 0; q < sid.n; q++) if (!strcmp(sid.e[q], id)) dd = sdr.e[q];
@@ -3926,7 +3926,7 @@ static void playden_spiele_innen(kern *k)
         if (herausloesen_kat(k, pf.e[i], VERB(A, name, T(" – Spielstände und Einstellungen (Playden)", " – saves and settings (Playden)")), 2))
             ((eintrag *)k->bau.e[k->bau.n - 1])->PlSpst = id;
         const char *sv = VERB(A, pf.e[i], ".saves");   /* Playdens Sicherung der Spielstände dieses Spiels (runtime_host.cpp SaveBackupRoot) */
-        if (pl_ordner_da(k, sv) && herausloesen_kat(k, sv, VERB(A, name, T(" – Sicherung der Spielstände (Playden)", " – backup of the saves (Playden)")), 2)) {
+        if (pl_ordner_da(k, sv) && herausloesen_kat(k, sv, VERB(A, name, T3(" – Sicherung der Spielstände (Playden)", " – backup of the saves (Playden)", " — резервная копия сохранений (Playden)")), 2)) {
             ((eintrag *)k->bau.e[k->bau.n - 1])->PlSpst = id; sl_add(A, &PL_SPST, sv);
         }
     }
@@ -3940,9 +3940,9 @@ static void playden_spiele_innen(kern *k)
         if (h_hat(&k->PL_SPIELE, id) || !ssl.e[q][0] || !sru.e[q][0] || !sip.e[q][0]) continue;
         if (!pl_fehlt_sicher(k, VERB(A, "/user/app/", id)) || !pl_fehlt_sicher(k, sip.e[q])) continue;
         int na = 3; const char *nb = name_belegt(k, id, &na);
-        const char *name = (na <= 2 && nb && nb[0]) ? nb : VERB(A, T("Steam-Spiel ", "Steam game "), ssl.e[q]);
+        const char *name = (na <= 2 && nb && nb[0]) ? nb : VERB(A, T3("Steam-Spiel ", "Steam game ", "Игра Steam "), ssl.e[q]);
         eintrag *f = merke_ohne_datei(k, 6, VERB(A, T("Nur noch in Playdens Liste: ", "Only left in Playden's list: "), name, " (", id, ")",
-                                                 T(" – Spiel und Kachel sind schon weg, Playden zeigt es noch an", " – game and tile are already gone, Playden still shows it")));
+                                                 T3(" – Spiel und Kachel sind schon weg, Playden zeigt es noch an", " – game and tile are already gone, Playden still shows it", " — игра и плитка уже удалены, но Playden ещё отображает игру")));
         f->PlNurListe = id;
         sl_add(A, &k->PL_SPIELE, id); sl_add(A, &k->PL_SCHLUESSEL, ssl.e[q]); sl_add(A, &k->PL_ORDNER, sip.e[q]); sl_add(A, &k->PL_DATEN, sdr.e[q]);
     }
@@ -4041,7 +4041,7 @@ static void merke_ordner(kern *k, const char *basis, const datei *eintraege, int
         else if (e->ist_ordner && kat != 1 && h_m(x, "(^|[^A-Z0-9])[A-Z]{4}\\d{5}([^0-9]|$)")
                  && spiel_ordner(k, p)) {
             const char *nm = spiel_zusatz(k, p, x, 0, true);   /* NEU 1.0.8 (PS5-Test 07.11.2026 16:31): Name und Bild aus dem Spiel */
-            sliste l = L1(A, p); MERKE(k, &l, 1, VERB(A, vorsatz, x, nm, T("  [Spiel-Ordner ohne Kachel]", "  [game folder, no tile]")), 0);
+            sliste l = L1(A, p); MERKE(k, &l, 1, VERB(A, vorsatz, x, nm, T3("  [Spiel-Ordner ohne Kachel]", "  [game folder, no tile]", "  [папка игры без плитки]")), 0);
         }
         else if (!e->ist_ordner && h_m(x, "(?i)\\.(" ABBILD_ENDUNGEN ")$")) {   /* 28.10.2026: Spiel-Abbild ohne Kachel - ein Spiel (Bereich 1) */
             const char *zw = zweite_spieldatei(k, p, x);
@@ -4054,7 +4054,7 @@ static void merke_ordner(kern *k, const char *basis, const datei *eintraege, int
             /* NEU 1.0.10 (da_Chris86 14.11.2026 07:58, zwei PS3-ISOs zwischen den PS5- und PS4-Spielen): trägt der Name eine PS3-Kennung
              * (BLES/BLUS/BCES/NPEB ...), heißt der Block wie das Spiel - ohne Kennung, Klammern und Endung - und das Schild sagt "PS3-Spiel" */
             bool ps3 = h_m(x, "(?i)(^|[^a-z])(BL[EUJAK][SM]|BC[EUJAK]S|NP[EUJH][AB])[-_]?\\d{5}(?!\\d)");
-            sliste l = L1(A, p); MERKE(k, &l, 1, VERB(A, vorsatz, x, ps3 ? T("  [PS3-Spiel, ISO]", "  [PS3 game, ISO]") : T("  [ISO]", "  [ISO]")), 0);
+            sliste l = L1(A, p); MERKE(k, &l, 1, VERB(A, vorsatz, x, ps3 ? T3("  [PS3-Spiel, ISO]", "  [PS3 game, ISO]", "  [игра PS3, ISO]") : T("  [ISO]", "  [ISO]")), 0);
             if (ps3 && k->MERKE_OK && k->bau.n > 0) {
                 const char *nm = h_r(A, x, "(?i)\\.iso$", "");
                 nm = h_r(A, nm, "(?i)[\\[\\(]?(BL[EUJAK][SM]|BC[EUJAK]S|NP[EUJH][AB])[-_]?\\d{5}[\\]\\)]?", " ");
@@ -7669,10 +7669,10 @@ static void suche_funde_innen(kern *k)
         for (int j = 0; j < xs.n; j++) {
             const char *x = xs.e[j];
             const char *t;
-            if (h_gleich(x, "sce_trop")) t = T("Trophäen-Gesamtzähler (Level, Bronze/Silber/Gold – baut die PS5 neu auf)", "Trophy totals (level, bronze/silver/gold – rebuilt by the PS5)");
+            if (h_gleich(x, "sce_trop")) t = T3("Trophäen-Gesamtzähler (Level, Bronze/Silber/Gold – baut die PS5 neu auf)", "Trophy totals (level, bronze/silver/gold – rebuilt by the PS5)", "Общие показатели трофеев (уровень, бронза/серебро/золото — PS5 восстановит их)");
             else if (h_m(x, "^NPWR")) { const char *xb = npwr_basis(k, x);   /* NEU 1.0.8: Kopie "<Liste>_BK" */
-                t = VERB(A, T("Trophäen-Fortschritt: ", "Trophy progress: "), trophaen_name(k, xb), T(" (PS4-Spiel)", " (PS4 game)"), trophaen_weg(k, xb), npwr_kopie(k, x, xb)); }
-            else t = VERB(A, T("Trophäen-Daten ", "Trophy data "), "trophy/data/", x);
+                t = VERB(A, T("Trophäen-Fortschritt: ", "Trophy progress: "), trophaen_name(k, xb), T3(" (PS4-Spiel)", " (PS4 game)", " (игра PS4)"), trophaen_weg(k, xb), npwr_kopie(k, x, xb)); }
+            else t = VERB(A, T3("Trophäen-Daten ", "Trophy data ", "Данные трофеев "), "trophy/data/", x);
             sliste l = L1(A, VERB(A, "/user/home/", u, "/trophy/data/", x));
             MERKE(k, &l, 3, t, 0);
             const char *xn = npwr_basis(k, x);
@@ -7680,13 +7680,13 @@ static void suche_funde_innen(kern *k)
         }
         xs = s_namen(k->S, VERB(A, "/user/home/", u, "/trophy"), false);
         for (int j = 0; j < xs.n; j++)
-            if (!h_gleich(xs.e[j], "data")) { sliste l = L1(A, VERB(A, "/user/home/", u, "/trophy/", xs.e[j])); MERKE(k, &l, 3, VERB(A, T("Trophäen-Daten ", "Trophy data "), "trophy/", xs.e[j]), 0); }
+            if (!h_gleich(xs.e[j], "data")) { sliste l = L1(A, VERB(A, "/user/home/", u, "/trophy/", xs.e[j])); MERKE(k, &l, 3, VERB(A, T3("Trophäen-Daten ", "Trophy data ", "Данные трофеев "), "trophy/", xs.e[j]), 0); }
         xs = s_namen(k->S, VERB(A, "/user/home/", u, "/trophy2/nobackup/data"), false);
         for (int j = 0; j < xs.n; j++) {
             const char *x = xs.e[j];
             const char *xb = npwr_basis(k, x);   /* NEU 1.0.8: Kopie "<Liste>_BK" */
             const char *t = h_m(x, "^NPWR") ? VERB(A, T("Trophäen-Fortschritt: ", "Trophy progress: "), trophaen_name(k, xb), trophaen_weg(k, xb), npwr_kopie(k, x, xb))
-                                             : VERB(A, T("Trophäen-Daten ", "Trophy data "), "trophy2/nobackup/data/", x);
+                                             : VERB(A, T3("Trophäen-Daten ", "Trophy data ", "Данные трофеев "), "trophy2/nobackup/data/", x);
             sliste l = L1(A, VERB(A, "/user/home/", u, "/trophy2/nobackup/data/", x));
             MERKE(k, &l, 3, t, 0);
             if (k->MERKE_OK && mt_hat(&k->NPWR_NR, xb)) ((eintrag *)k->bau.e[k->bau.n - 1])->ListeNr = (int)(intptr_t)mt_hole(&k->NPWR_NR, xb);
@@ -7697,9 +7697,9 @@ static void suche_funde_innen(kern *k)
             if (h_gleich(x, "nobackup")) {
                 sliste ys = s_namen(k->S, VERB(A, "/user/home/", u, "/trophy2/nobackup"), false);
                 for (int y = 0; y < ys.n; y++)
-                    if (!h_gleich(ys.e[y], "data")) { sliste l = L1(A, VERB(A, "/user/home/", u, "/trophy2/nobackup/", ys.e[y])); MERKE(k, &l, 3, VERB(A, T("Trophäen-Daten ", "Trophy data "), "trophy2/nobackup/", ys.e[y]), 0); }
+                    if (!h_gleich(ys.e[y], "data")) { sliste l = L1(A, VERB(A, "/user/home/", u, "/trophy2/nobackup/", ys.e[y])); MERKE(k, &l, 3, VERB(A, T3("Trophäen-Daten ", "Trophy data ", "Данные трофеев "), "trophy2/nobackup/", ys.e[y]), 0); }
             }
-            else { sliste l = L1(A, VERB(A, "/user/home/", u, "/trophy2/", x)); MERKE(k, &l, 3, VERB(A, T("Trophäen-Daten ", "Trophy data "), "trophy2/", x), 0); }
+            else { sliste l = L1(A, VERB(A, "/user/home/", u, "/trophy2/", x)); MERKE(k, &l, 3, VERB(A, T3("Trophäen-Daten ", "Trophy data ", "Данные трофеев "), "trophy2/", x), 0); }
         }
     }
     mtab pakete = mt_neu(true);
@@ -7722,10 +7722,10 @@ static void suche_funde_innen(kern *k)
             const char *kk = schl.e[i];
             sliste *pk = mt_hole(&pakete, kk);
             if (mt_hat(&k->NPWR_NAMEN, kk)) {
-                MERKE(k, pk, 3, VERB(A, T("Trophäen-Liste: ", "Trophy list: "), trophaen_name(k, kk), T(" - Spiel noch da, nur mit dem Spiel löschen (Namen/Bilder, nicht dein Fortschritt)", " - game still installed, delete only with the game (names/images, not your progress)")), .quelle = "", .gesperrt = false);
+                MERKE(k, pk, 3, VERB(A, T("Trophäen-Liste: ", "Trophy list: "), trophaen_name(k, kk), T3(" - Spiel noch da, nur mit dem Spiel löschen (Namen/Bilder, nicht dein Fortschritt)", " - game still installed, delete only with the game (names/images, not your progress)", " — игра установлена, удалять только вместе с игрой (названия и изображения, не ваш прогресс)")), .quelle = "", .gesperrt = false);
                 if (k->MERKE_OK) ((eintrag *)k->bau.e[k->bau.n - 1])->Paket = true;
             }
-            else { MERKE(k, pk, 3, VERB(A, T("Trophäen-Liste: ", "Trophy list: "), trophaen_name(k, kk), T(" - Spiel nicht mehr da, kann weg (Namen/Bilder, nicht dein Fortschritt)", " - game removed, can go (names/images, not your progress)")), 0); }
+            else { MERKE(k, pk, 3, VERB(A, T("Trophäen-Liste: ", "Trophy list: "), trophaen_name(k, kk), T3(" - Spiel nicht mehr da, kann weg (Namen/Bilder, nicht dein Fortschritt)", " - game removed, can go (names/images, not your progress)", " — игра удалена, можно удалить (названия и изображения, не ваш прогресс)")), 0); }
             if (k->MERKE_OK && mt_hat(&k->NPWR_NR, kk)) ((eintrag *)k->bau.e[k->bau.n - 1])->ListeNr = (int)(intptr_t)mt_hole(&k->NPWR_NR, kk);   /* NEU 1.0.7 (02.11.2026) */
         }
     }
@@ -7803,13 +7803,13 @@ static void suche_funde_innen(kern *k)
                 for (int q = 0; q < l->n; q++) sl_add(A, strstr(l->e[q], "/httpcache/") ? &web : &pm, l->e[q]);
                 bool da = h_hat(&apps, x) || h_hat(&m2Apps, x) || h_hat(&dlUsb, x) || h_hat(&dlSysEx, x) || h_hat(&appmeta, x) || h_hat(&sysmeta, x)
                        || h_hat(&dlExtern, x) || verk_belegt(k, x);
-                const char *wo = da ? ": " : T(" einer nicht mehr installierten App: ", " of an app that is no longer installed: ");
+                const char *wo = da ? ": " : T3(" einer nicht mehr installierten App: ", " of an app that is no longer installed: ", " удалённого приложения: ");
                 if (web.n) { int vn = k->bau.n; MERKE(k, &web, 5, VERB(A, T("Web-Zwischenspeicher", "web cache"), wo, mit_name(k, x)), 0); if (da && k->bau.n == vn + 1) ((eintrag *)k->bau.e[vn])->MitApp = 1; }
                 /* NEU 1.3 (da_Chris86 22.11.2026 09:49/09:51: "das vom PS4 Mount ist doch eindeutig - das kann ruhig da rein, wo es zugeordnet war"):
                  * ps4mount-Daten einer nicht mehr installierten App stehen unter Apps bei "ps4mount" (wie die Reste anderer Programme), nicht
                  * unter Sonstiges; die einer installierten App gehen weiter mit ihrem Spiel (MitApp) */
                 if (pm.n && da) { int vn = k->bau.n; MERKE(k, &pm, 5, VERB(A, T("ps4mount-Daten", "ps4mount data"), wo, mit_name(k, x)), 0); if (k->bau.n == vn + 1) ((eintrag *)k->bau.e[vn])->MitApp = 2; }
-                else if (pm.n) MERKE(k, &pm, 6, VERB(A, T("ps4mount – Daten einer nicht mehr installierten App: ", "ps4mount – data of an app that is no longer installed: "), mit_name(k, x)), 0);
+                else if (pm.n) MERKE(k, &pm, 6, VERB(A, T3("ps4mount – Daten einer nicht mehr installierten App: ", "ps4mount – data of an app that is no longer installed: ", "ps4mount — данные удалённого приложения: "), mit_name(k, x)), 0);
             }
         }
         /* NEU 1.0.10 (PS5-Test da_Chris86 13.11.2026 22:16, "/system_data - da sind noch Reste"): ist ps4mount nicht mehr da (keine Kachel
@@ -7850,7 +7850,7 @@ static void suche_funde_innen(kern *k)
                 sl_add(A, (sliste *)mt_hole(&je, nk), VERB(A, "/system_data/priv/mms/", ys.e[j]));
             }
             for (int j = 0; j < namen.n; j++)
-                MERKE(k, (sliste *)mt_hole(&je, namen.e[j]), 5, VERB(A, T("Sicherung von Sonys App-Datenbank, angelegt von ", "Backup of Sony's app database, made by "), namen.e[j]), 0);
+                MERKE(k, (sliste *)mt_hole(&je, namen.e[j]), 5, VERB(A, T3("Sicherung von Sonys App-Datenbank, angelegt von ", "Backup of Sony's app database, made by ", "Резервная копия базы приложений Sony, созданная "), namen.e[j]), 0);
         }
     }
     for (int i = 0; i < patches.n; i++) { const char *x = patches.e[i]; if (!mt_hat(&benutzt, VERB(A, "/user/patch/", x)) && !h_like(x, "NPXS*") && h_m(x, "^[A-Z]{4}\\d{5}$")) { sliste l = L1(A, VERB(A, "/user/patch/", x)); if (!verk_belegt(k, x)) MERKE(k, &l, 5, VERB(A, T("Update ohne Spiel: ", "Update without game: "), mit_name(k, x)), 0); } }
@@ -7892,7 +7892,7 @@ static void suche_funde_innen(kern *k)
                 merke_spielteile(k, &p, 1, t, x, bu, h_hat(ePatches[w], x), h_hat(eAddconts[w], x), &dlcInfos, &benutzt, zwilling);
             }
             for (int i = 0; i < ePatches[w]->n; i++) { const char *x = ePatches[w]->e[i]; if (!mt_hat(&benutzt, VERB(A, bu, "/patch/", x)) && !h_like(x, "NPXS*") && h_m(x, "^[A-Z]{4}\\d{5}$")) { sliste l = L1(A, VERB(A, bu, "/patch/", x)); if (!verk_belegt(k, x)) MERKE(k, &l, 5, VERB(A, T("Update ohne Spiel: ", "Update without game: "), mit_name(k, x)), 0); } }
-            for (int i = 0; i < eAddconts[w]->n; i++) { const char *x = eAddconts[w]->e[i]; if (!mt_hat(&benutzt, VERB(A, bu, "/addcont/", x)) && !h_like(x, "NPXS*") && h_m(x, "^[A-Z]{4}\\d{5}$")) { sliste l = L1(A, VERB(A, bu, "/addcont/", x)); if (!verk_belegt(k, x)) MERKE(k, &l, 5, VERB(A, T("Zusatzinhalte ohne Spiel: ", "Add-ons without game: "), mit_name(k, x)), 0); } }
+            for (int i = 0; i < eAddconts[w]->n; i++) { const char *x = eAddconts[w]->e[i]; if (!mt_hat(&benutzt, VERB(A, bu, "/addcont/", x)) && !h_like(x, "NPXS*") && h_m(x, "^[A-Z]{4}\\d{5}$")) { sliste l = L1(A, VERB(A, bu, "/addcont/", x)); if (!verk_belegt(k, x)) MERKE(k, &l, 5, VERB(A, T3("Zusatzinhalte ohne Spiel: ", "Add-ons without game: ", "Дополнения без игры: "), mit_name(k, x)), 0); } }
             for (int i = 0; i < liste[w]->n; i++) {
                 const char *x = liste[w]->e[i].name;
                 if (h_gleich(x, "lost+found") || h_gleich(x, "system_data") || h_gleich(x, "user") || h_like(x, "_zu_loeschen_*")) continue;
