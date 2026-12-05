@@ -2558,7 +2558,7 @@ static void speicher_balken(int x, int y, int w, const float *sym, const char *n
         if (i == 2) { rund(lx, ly + 7, 16, 16, 4, 0x4A515C); rund(lx + 1, ly + 8, 14, 14, 3, N_BALKEN_FREI); }
         lx += 26;
         const char *z = kern_groesse_text(fa, teil[i]);
-        const char *w2 = i == 0 ? (nach ? T(" gefunden", " found") : T(" belegt", " used")) : i == 1 ? T(" bleibt", " stays") : T(" frei", " free");
+        const char *w2 = i == 0 ? (nach ? T(" gefunden", " found") : T(" belegt", " used")) : i == 1 ? T(" bleibt", " stays") : T3(" frei", " free", " свободно");
         if (i == 0 && nach) { text(lx, grundlinie(ly, 30, 24), 1, 24, N_TEXT, z); lx += textbreite(1, 24, z); text(lx, grundlinie(ly, 30, 24), 0, 24, N_GRAU, w2); lx += textbreite(0, 24, w2) + 28; }
         else { const char *s = VERB(fa, z, w2); text(lx, grundlinie(ly, 30, 24), 0, 24, N_GRAU, s); lx += textbreite(0, 24, s) + 28; }
     }
@@ -2779,10 +2779,10 @@ static void schirm_start(void)
          * passt es auch dann nicht (z. B. "mind. 1,98 TB gefunden auf 3 Laufwerken", wenn das Zählen gekappt wurde), steht der Zusatz unter
          * der Zahl. */
         bool zl = zaehlen_laeuft();
-        const char *gross = VERB(fa, (!alle_da ? !zl : gekappt) ? T("mind. ", "min. ") : "", kern_groesse_text(fa, summe));
+        const char *gross = VERB(fa, (!alle_da ? !zl : gekappt) ? T3("mind. ", "min. ", "не менее ") : "", kern_groesse_text(fa, summe));
         /* Codex-Prüfung 106 (P3): die Zahl der Laufwerke stammt aus den gezählten Größen - fehlen Größen (Zählen beendet) oder ist sie 0,
          * steht nur "gefunden" (sonst z. B. "gefunden auf 0 Laufwerken") */
-        const char *auf = (!alle_da && zl) ? T("wird noch gezählt …", "still counting …")
+        const char *auf = (!alle_da && zl) ? T3("wird noch gezählt …", "still counting …", "подсчёт продолжается …")
                         : (!alle_da || lauf == 0) ? T("gefunden", "found")
                         : a_fmt(fa, lauf == 1 ? T("gefunden auf %d Laufwerk", "found on %d drive") : T("gefunden auf %d Laufwerken", "found on %d drives"), lauf);
         int frei = rw - 64, wa = textbreite(0, 24, auf), gsz = 64;
@@ -2802,7 +2802,7 @@ static void schirm_start(void)
             text(rx + 32 + 26 + 16, grundlinie(ly, zh, 26), 0, 26, k == 7 ? N_ORANGE : N_TEXT, kern_kat_name(k));
             /* NEU 1.0.8 (PS5-Test 07.11.2026, Foto da_Chris86 11:15): beim Zählen stand bei noch nicht gezählten Bereichen "0 Byte" - als
              * wären sie leer. Jetzt "zählt …", bis der Bereich fertig gezählt ist (wie links in der Auswahl). */
-            const char *gt = !anz[k] ? "–" : (da_k[k] || !zl) ? kern_groesse_text(fa, ges[k]) : T("zählt …", "counting …");
+            const char *gt = !anz[k] ? "–" : (da_k[k] || !zl) ? kern_groesse_text(fa, ges[k]) : T3("zählt …", "counting …", "подсчёт …");
             int sw = textbreite(1, 26, gt); if (sw < 120) sw = 120;   /* 1.0.8 (4.6): "194 bytes" ist breiter als die Spalte - die Zahl rückt nach links */
             text_rechts(rx + rw - 32 - sw - 16, grundlinie(ly, zh, 24), 0, 24, N_GRAU2, a_fmt(fa, "%d", anz[k]));
             text_rechts(rx + rw - 32, grundlinie(ly, zh, 26), 1, 26, N_TEXT, gt);
@@ -2840,7 +2840,7 @@ static void schirm_start(void)
     if (optionen_offen) optionen11();
 }
 
-static const char *groesse_von(arena *ar, long long b, bool gekappt) { return VERB(ar, gekappt ? T("mind. ", "min. ") : "", kern_groesse_text(ar, b)); }
+static const char *groesse_von(arena *ar, long long b, bool gekappt) { return VERB(ar, gekappt ? T3("mind. ", "min. ", "не менее ") : "", kern_groesse_text(ar, b)); }
 
 /* =================================================================== NEU 1.0.8 (Arbeitsplan 4.3): Auswahl nach Entwurf 2
  * Links die Bereiche, in der Mitte die Einträge als Blöcke (eine Kachel mit allem, was dazugehört - zugeklappt mit Gesamtgröße; der
@@ -3206,7 +3206,7 @@ static const char *bereich_unter(int k, int breite)
     }
     if (w > 0) return a_fmt(fa, T("%d von %d gewählt", "%d of %d selected"), w, n);
     bool zl = zaehlen_laeuft();   /* Codex-Prüfung 105 (P2): nach beendetem Zählen mit fehlenden Größen "mind. …", nicht endlos "zählt …" */
-    const char *gr = alle ? groesse_von(fa, b, gek) : zl ? T("zählt …", "counting …") : groesse_von(fa, b, true);
+    const char *gr = alle ? groesse_von(fa, b, gek) : zl ? T3("zählt …", "counting …", "подсчёт …") : groesse_von(fa, b, true);
     const char *t = VERB(fa, a_fmt(fa, "%d", n), EINTRAEGE(n), " · ", gr);
     if (breite > 0 && textbreite(0, 22, t) > breite) t = (alle || !zl) ? gr : VERB(fa, a_fmt(fa, "%d", n), EINTRAEGE(n), " …");
     return t;
@@ -3741,7 +3741,7 @@ static void schirm_liste(void)
         int n = bereich_anzahl(k);
         const char *rf = k == 7 ? T("was der Jailbreak zum Starten braucht", "what the jailbreak needs to start") : sortierung == SORT_AZ ? "A–Z" : T("größte zuerst", "largest first");
         const char *zt = VERB(fa, a_fmt(fa, "%d", n), EINTRAEGE(n), " · ", rf);
-        if (A.hintergrund && A.hg_gesamt > 0 && A.hg_n < A.hg_gesamt) zt = VERB(fa, zt, a_fmt(fa, T(" · Größen werden gezählt (%d von %d)", " · counting sizes (%d of %d)"), A.hg_n, A.hg_gesamt));
+        if (A.hintergrund && A.hg_gesamt > 0 && A.hg_n < A.hg_gesamt) zt = VERB(fa, zt, a_fmt(fa, T3(" · Größen werden gezählt (%d von %d)", " · counting sizes (%d of %d)", " · подсчёт размеров (%d из %d)"), A.hg_n, A.hg_gesamt));
         text_passend(lx + 24, y0 + 40, 0, 24, 20, S_GRAU, zt, lw - 48 - 260);
     }
     al_zeile *z = a_hole(fa, sizeof(al_zeile) * (size_t)(2 * K->Funde.n + 8));
@@ -4080,7 +4080,7 @@ static int bleibt_karte11(int x, int y, int w, bool jb_gew, bool jb_da, bool zei
 static const char *speicher_frei_text(long long jetzt, long long danach)
 {
     const char *a = kern_groesse_text(fa, jetzt), *b = kern_groesse_text(fa, danach);
-    return strcmp(a, b) ? VERB(fa, a, " → ", b, T(" frei", " free")) : VERB(fa, b, T(" frei", " free"));
+    return strcmp(a, b) ? VERB(fa, a, " → ", b, T3(" frei", " free", " свободно")) : VERB(fa, b, T3(" frei", " free", " свободно"));
 }
 static int speicher_danach11(int x, int y, int w, const long long *weg, bool zeichnen, int max_h)
 {
@@ -4333,7 +4333,7 @@ static const char *komplett_warnung(void)
         sp += s; b += x; wo = wo[0] ? VERB(fa, wo, T(" und ", " and "), ort_name11(o, 0)) : ort_name11(o, 0);
     }
     if (sp > 0) w = VERB(fa, T("Auch die Spiele auf ", "The games on "), wo, T(" werden gelöscht: ", " are deleted too: "), a_fmt(fa, "%d", sp), sp == 1 ? T(" Spiel", " game") : T(" Spiele", " games"),
-                          " · ", kv_voll ? "" : T("mindestens ", "at least "), kern_groesse_text(fa, b), ". ");
+                          " · ", kv_voll ? "" : T3("mindestens ", "at least ", "не менее "), kern_groesse_text(fa, b), ". ");
     return VERB(fa, w, T3("Das lässt sich nicht rückgängig machen. Danach startet die PS5 neu.", "This cannot be undone. The PS5 restarts afterwards.", "Это действие необратимо. После него PS5 перезапустится."));
 }
 static void schalter11(int x, int cy, bool an, bool fokus)
@@ -4391,7 +4391,7 @@ static void schirm_komplett11(void)
     {
         int h = 200; karte11(rx, y, rw, h, 20);
         text_gesperrt(rx + 32, y + 32 + 22, 1, 24, S_GRAU2, T3("DAS WIRD FREI", "THIS WILL BE FREED", "БУДЕТ ОСВОБОЖДЕНО"), .14f);
-        text_passend(rx + 32, y + 32 + 22 + 80, 3, 72, 48, S_TEXT_W, VERB(fa, kv_voll ? T("etwa ", "about ") : T("mindestens ", "at least "), kern_groesse_text(fa, frei_ges)), rw - 64);   /* 1.1: noch nicht alles gezählt */
+        text_passend(rx + 32, y + 32 + 22 + 80, 3, 72, 48, S_TEXT_W, VERB(fa, kv_voll ? T3("etwa ", "about ", "около ") : T3("mindestens ", "at least ", "не менее "), kern_groesse_text(fa, frei_ges)), rw - 64);   /* 1.1: noch nicht alles gezählt */
         text_passend(rx + 32, y + h - 28, 0, 26, 22, S_TEXT2, VERB(fa, wo, " · ", a_fmt(fa, "%d", anz_ges), EINTRAEGE(anz_ges)), rw - 64);
         y += h + 24;
     }
@@ -6952,11 +6952,11 @@ static char *fd_zustand_json(void)
             for (int j = 0; j < K->Funde.n; j++) { eintrag *f = K->Funde.e[j]; if (f->Kat != k) continue; n++; groesse *g = kern_eintrag_groesse_in(K, fa, f, true); if (!g) da = false; else { b += g->Bytes; if (g->Gekappt) gek = true; } }
             summe += b; if (!da) alle_da = false; if (gek) gekappt = true;
             cJSON *x = cJSON_CreateObject(); fj_n(x, "k", k); fj_n(x, "z", z); fj_n(x, "n", n); fj_s(x, "unter", bereich_unter(k, 0));
-            fj_s(x, "g", !n ? "–" : (da || !zaehlen_laeuft()) ? groesse_von(fa, b, gek || !da) : T("zählt …", "counting …"));
+            fj_s(x, "g", !n ? "–" : (da || !zaehlen_laeuft()) ? groesse_von(fa, b, gek || !da) : T3("zählt …", "counting …", "подсчёт …"));
             cJSON_AddItemToArray(br, x);
         }
         bool zl = zaehlen_laeuft();
-        fj_s(o, "summe", VERB(fa, (!alle_da ? !zl : gekappt) ? T("mind. ", "min. ") : "", kern_groesse_text(fa, summe)));
+        fj_s(o, "summe", VERB(fa, (!alle_da ? !zl : gekappt) ? T3("mind. ", "min. ", "не менее ") : "", kern_groesse_text(fa, summe)));
         if (!alle_da && zl) fj_s(o, "zaehlt", a_fmt(fa, T("Größen werden gezählt (%d von %d) …", "Counting sizes (%d of %d) …"), A.hg_n, A.hg_gesamt));
         if (A.hintergrund && A.hg_gesamt > 0 && A.hg_n < A.hg_gesamt) { fj_n(o, "hg_n", A.hg_n); fj_n(o, "hg_g", A.hg_gesamt); }   /* NEU 1.3: TV-App ("· Größen werden gezählt") */
         /* Auswahl-Leiste wie am Fernseher */
@@ -7063,7 +7063,7 @@ static char *fd_zustand_json(void)
                 cJSON_AddItemToObject(y, "e", ga[g]); cJSON_AddItemToArray(gr, y);
             }
             const char *sub = VERB(fa, a_fmt(fa, "%d", nges), EINTRAEGE(nges));
-            if (A.GROSS.Bytes > 0) sub = VERB(fa, sub, " · ", groesse_von(fa, A.GROSS.Bytes, A.GROSS.Gekappt), T(" werden frei", " will be freed"));
+            if (A.GROSS.Bytes > 0) sub = VERB(fa, sub, " · ", groesse_von(fa, A.GROSS.Bytes, A.GROSS.Gekappt), T3(" werden frei", " will be freed", " будет освобождено"));
             if (tippen_aktiv()) sub = VERB(fa, T("Vollständige Bereinigung · ", "Full cleanup · "), sub);
             fj_s(x, "sub", sub); if (A.GROSS.Bytes > 0) fj_s(x, "gross_t", groesse_von(fa, A.GROSS.Bytes, A.GROSS.Gekappt));
             b_hinweis hw[16]; int nh = bestaetigen_hinweise(hw, 16);
@@ -7084,7 +7084,7 @@ static char *fd_zustand_json(void)
                 cJSON *dn = cJSON_AddArrayToObject(x, "danach");
                 for (int o = 0; o < 4; o++) if (sp.da[o] && (o == 0 || weg[o] > 0)) {
                     long long fr = sp.frei[o] + weg[o]; if (fr > sp.ges[o]) fr = sp.ges[o];
-                    cJSON *z = cJSON_CreateObject(); fj_s(z, "name", ort_name11(o, sp.usb_n)); fj_s(z, "frei", VERB(fa, kern_groesse_text(fa, fr), T(" frei", " free")));
+                    cJSON *z = cJSON_CreateObject(); fj_s(z, "name", ort_name11(o, sp.usb_n)); fj_s(z, "frei", VERB(fa, kern_groesse_text(fa, fr), T3(" frei", " free", " свободно")));
                     if (weg[o] > 0) fj_s(z, "plus", VERB(fa, "+", kern_groesse_text(fa, weg[o])));
                     cJSON_AddItemToArray(dn, z);
                 }
@@ -7093,7 +7093,7 @@ static char *fd_zustand_json(void)
         }
         if (art == D_FERTIG) {
             bool sim = K->simulation; const char *gt = groesse_von(fa, A.rm_frei.Bytes, A.rm_frei.Gekappt);
-            fj_s(x, "gross", sim ? VERB(fa, gt, T(" würden frei", " would be freed")) : VERB(fa, gt, T(" frei geräumt", " freed")));
+            fj_s(x, "gross", sim ? VERB(fa, gt, T3(" würden frei", " would be freed", " было бы освобождено")) : VERB(fa, gt, T3(" frei geräumt", " freed", " освобождено")));
             fj_b(x, "ok", fok); fj_s(x, "kopf", fk); fj_s(x, "frei", ff); fj_s(x, "sm", fs);
             const char *rt = kern_rest_text(K, fa); fj_s(x, "rest", (fok && !rt[0]) ? "" : rt[0] ? rt : T("Nicht alles – was übrig ist, steht im Protokoll.", "Not everything – the log shows what is left."));
             const char *wo = protokoll_wo(), *pd = A.protokoll_datei ? A.protokoll_datei : "", *dp = strchr(pd, ':');

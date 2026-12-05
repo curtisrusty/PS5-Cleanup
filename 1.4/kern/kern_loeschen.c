@@ -1010,7 +1010,7 @@ static const char *zahl_n(arena *a, double v, int stellen)
     /* führende Nullen im Ganzteil weg (eine bleibt) */
     int anf = 0, g = komma + 1;
     while (g > 1 && r[anf] == '0') { anf++; g--; }
-    char tsep = SP_EN ? ',' : '.', dsep = SP_EN ? '.' : ',';
+    char tsep = SP_RU ? ' ' : SP_EN ? ',' : '.', dsep = SP_RU ? ',' : SP_EN ? '.' : ',';
     char o[200]; int w = 0;
     for (int i = 0; i < g; i++) { if (i && (g - i) % 3 == 0) o[w++] = tsep; o[w++] = r[anf + i]; }
     if (stellen) { o[w++] = dsep; for (int i = 0; i < stellen; i++) o[w++] = r[anf + g + i]; }
@@ -1025,14 +1025,17 @@ const char *kern_groesse_text(arena *a, long long bytes)
 {
     const double KB = 1024, MB = KB * 1024, GB = MB * 1024, TB = GB * 1024;
     /* NEU 1.0.8 (K4, da_Chris86s Bilder vom 04.11.2026): "2,01 TB" statt "2.062,6 GB" (Texte bis 1.0.6 für die Vergleichstests unverändert) */
-    if (bytes >= TB) return VERB(a, zahl_n(a, (double)bytes / TB, (double)bytes / TB < 10 ? 2 : 1), " TB");
-    if (bytes >= GB) return VERB(a, zahl_n(a, (double)bytes / GB, 1), " GB");
-    if (bytes >= MB) return VERB(a, zahl_n(a, (double)bytes / MB, 1), " MB");
-    if (bytes >= KB) return VERB(a, zahl_n(a, (double)bytes / KB, 0), " KB");
-    return VERB(a, a_fmt(a, "%lld", bytes), SP_EN ? " bytes" : " Byte");
+    if (bytes >= TB) return VERB(a, zahl_n(a, (double)bytes / TB, (double)bytes / TB < 10 ? 2 : 1), SP_RU ? " ТБ" : " TB");
+    if (bytes >= GB) return VERB(a, zahl_n(a, (double)bytes / GB, 1), SP_RU ? " ГБ" : " GB");
+    if (bytes >= MB) return VERB(a, zahl_n(a, (double)bytes / MB, 1), SP_RU ? " МБ" : " MB");
+    if (bytes >= KB) return VERB(a, zahl_n(a, (double)bytes / KB, 0), SP_RU ? " КБ" : " KB");
+    return VERB(a, a_fmt(a, "%lld", bytes), SP_RU ? " Б" : SP_EN ? " bytes" : " Byte");
 }
 const char *kern_groesse_satz(arena *a, groesse g)
 {
+    if (SP_RU) return VERB(a, g.Gekappt ? "Не менее " : "Около ", kern_groesse_text(a, g.Bytes),
+                           " · файлов: ", zahl_n(a, g.Dateien, 0), " · папок: ", zahl_n(a, g.Ordner, 0),
+                           g.Gekappt ? " (крупные папки подсчитаны не полностью)" : "");
     const char *t = VERB(a, g.Gekappt ? T("mindestens", "at least") : T("etwa", "about"), " ", kern_groesse_text(a, g.Bytes),
                          T(" in ", " in "), zahl_n(a, g.Dateien, 0), T(" Dateien und ", " files and "), zahl_n(a, g.Ordner, 0), T(" Ordnern", " folders"));
     if (g.Gekappt) t = VERB(a, t, T3(" (große Ordner nicht ganz durchgezählt)", " (large folders not fully counted)", " (крупные папки подсчитаны не полностью)"));
@@ -1040,6 +1043,8 @@ const char *kern_groesse_satz(arena *a, groesse g)
 }
 const char *kern_freigeraeumt_text(arena *a, groesse g)
 {
+    if (SP_RU) return VERB(a, "Освобождено: ", g.Gekappt ? "не менее " : "", kern_groesse_text(a, g.Bytes),
+                           " · файлов: ", zahl_n(a, g.Dateien, 0), " · папок: ", zahl_n(a, g.Ordner, 0));
     return VERB(a, T("Freigeräumt: ", "Freed: "), g.Gekappt ? T("mindestens ", "at least ") : "", kern_groesse_text(a, g.Bytes),
                 T(" in ", " in "), zahl_n(a, g.Dateien, 0), T(" Dateien und ", " files and "), zahl_n(a, g.Ordner, 0), T(" Ordnern", " folders"));
 }
