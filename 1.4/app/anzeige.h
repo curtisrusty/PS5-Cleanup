@@ -1628,7 +1628,7 @@ static void az_upd(const cJSON *u)   /* wie upd_dialog11 - Stand, Fokus und Text
             knopf_breit2(bx + kw + 18, ky, kw, kh, fo == 1, fo == 1, KN_X, T3("Nein, zusätzlich ablegen", "No, keep both", "Нет, оставить обе"),
                          a_fmt(fa, T3("ps5cleanup_v%s.elf daneben", "ps5cleanup_v%s.elf next to it", "ps5cleanup_v%s.elf рядом"), un));
         } else knopf_breit2(bx, ky, bw, kh, true, true, KN_X, T3("Update holen", "Get update", "Загрузить обновление"), a_fmt(fa, T3("ps5cleanup_v%s.elf kommt daneben", "ps5cleanup_v%s.elf goes next to it", "ps5cleanup_v%s.elf будет сохранён рядом"), un));
-        upd_hinweiszeile(bx, ky + kh + 40, bw, T3("Geht beim Laden etwas schief, bleibt die alte Version unverändert.", "If the download fails, the old version stays unchanged.", "Если загрузка не удастся, старая версия останется без изменений."), T3("zurück", "back", "назад"));
+        upd_hinweiszeile(bx, ky + kh + 40, bw, T3("Geht beim Laden etwas schief, bleibt die alte Version unverändert.", "If the download fails, the old version stays unchanged.", "При ошибке загрузки старая версия сохранится."), T3("zurück", "back", "назад"));
     } else if (st == 2) {
         knopf_breit2(bx, ky, kw, kh, fo == 0, fo == 0, KN_X, T3("PS5 Cleanup beenden", "Quit PS5 Cleanup", "Выйти из PS5 Cleanup"), T3("dann die neue Datei starten", "then start the new file", "затем запустите новый файл"));
         knopf_breit2(bx + kw + 18, ky, kw, kh, fo == 1, fo == 1, KN_X, T3("Weiter mit dieser Version", "Continue with this version", "Продолжить с этой версией"), VERB(fa, T3("Version ", "Version ", "Версия "), az_s(u, "alt")));

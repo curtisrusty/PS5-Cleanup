@@ -6202,7 +6202,7 @@ static void *upd_lade_faden(void *x)
     const char *fehler = NULL, *ziel = "";
     UPD.altinfo[0] = 0;
     if (!plattform_holen("https://api.github.com/repos/xXBneutzerNameXx/PS5-Cleanup/releases/latest", VERSION_NUMMER, "application/vnd.github+json", &json, &jl, 512 * 1024, g, sizeof g))
-        fehler = VERB(a, T("GitHub nicht erreichbar", "GitHub not reachable"), g[0] ? VERB(a, " (", g, ")") : "");
+        fehler = VERB(a, T3("GitHub nicht erreichbar", "GitHub not reachable", "GitHub недоступен"), g[0] ? VERB(a, " (", g, ")") : "");
     const char *url = NULL, *digest = NULL, *name = NULL; long long groesse = -1;
     cJSON *j = fehler ? NULL : cJSON_ParseWithLength(json, jl);
     if (!fehler) {
@@ -6218,7 +6218,7 @@ static void *upd_lade_faden(void *x)
             if (cJSON_IsNumber(s)) groesse = (long long)s->valuedouble;
             break;
         }
-        if (!url) fehler = T("In der neuesten Version ist keine ELF-Datei zu finden.", "No ELF file found in the latest release.");
+        if (!url) fehler = T3("In der neuesten Version ist keine ELF-Datei zu finden.", "No ELF file found in the latest release.", "В последней версии нет ELF-файла.");
     }
     if (j) cJSON_Delete(j);
     free(json);
@@ -6226,10 +6226,10 @@ static void *upd_lade_faden(void *x)
         fehler = VERB(a, T3("Herunterladen ging nicht", "Download failed", "Не удалось загрузить файл"), g[0] ? VERB(a, " (", g, ")") : "");
     if (!fehler) {   /* prüfen */
         char hex[65];
-        if (el < 1024 || memcmp(elf, "\x7f" "ELF", 4)) fehler = T("Die Datei ist keine ELF-Datei.", "The file is not an ELF file.");
-        else if (!digest || groesse < 0) fehler = T("Zur Datei fehlen Prüfsumme oder Größe – ohne sie wird nichts abgelegt.", "Checksum or size missing for the file – nothing is saved without them.");   /* Codex-Prüfung 339 (P2) */
+        if (el < 1024 || memcmp(elf, "\x7f" "ELF", 4)) fehler = T3("Die Datei ist keine ELF-Datei.", "The file is not an ELF file.", "Файл не является ELF-файлом.");
+        else if (!digest || groesse < 0) fehler = T3("Zur Datei fehlen Prüfsumme oder Größe – ohne sie wird nichts abgelegt.", "Checksum or size missing for the file – nothing is saved without them.", "Нет контрольной суммы или размера файла - сохранение отменено.");   /* Codex-Prüfung 339 (P2) */
         else if ((long long)el != groesse) fehler = T3("Die Datei ist unvollständig.", "The file is incomplete.", "Файл неполный.");
-        else if (!speicher_enthaelt(elf, el, KERN_KENNUNG, strlen(KERN_KENNUNG))) fehler = T("Die Datei ist nicht PS5 Cleanup.", "The file is not PS5 Cleanup.");
+        else if (!speicher_enthaelt(elf, el, KERN_KENNUNG, strlen(KERN_KENNUNG))) fehler = T3("Die Datei ist nicht PS5 Cleanup.", "The file is not PS5 Cleanup.", "Файл не является PS5 Cleanup.");
         else { sha256((const uint8_t *)elf, el, hex); if (strlen(digest) != 64 || strcasecmp(hex, digest)) fehler = T3("Prüfsumme stimmt nicht – die Datei ist beschädigt.", "Checksum mismatch – the file is damaged.", "Контрольная сумма не совпадает - файл повреждён."); }
     }
     if (!fehler) {   /* ablegen */
@@ -6246,10 +6246,9 @@ static void *upd_lade_faden(void *x)
             UPD.schon_da = da;
             const char *sl = strrchr(wo, '/'); utf8_kopie_roh(UPD.datei, sizeof UPD.datei, sl ? sl + 1 : wo);
             /* NEU 1.3: ehrlich sagen, was mit der alten Version ist - "gelöscht" nur, wenn das Löschen wirklich geklappt hat */
-            if (weg) snprintf(UPD.altinfo, sizeof UPD.altinfo, T(" Die alte Version ist gelöscht: %s.", " The old version has been deleted: %s."), alt);
-            else if (alt[0] && strcmp(alt, wo)) snprintf(UPD.altinfo, sizeof UPD.altinfo, T(" Die alte Version bleibt daneben: %s.", " The old version stays next to it: %s."), alt);
-            else snprintf(UPD.altinfo, sizeof UPD.altinfo, "%s", T(" Die bisherige Programmdatei hat PS5 Cleanup nicht sicher gefunden – liegt noch eine alte Version da, bitte selbst löschen.",
-                                                                  " PS5 Cleanup could not reliably find its current program file – if an old version is still there, please delete it yourself."));
+            if (weg) snprintf(UPD.altinfo, sizeof UPD.altinfo, T3(" Die alte Version ist gelöscht: %s.", " The old version has been deleted: %s.", " Старая версия удалена: %s."), alt);
+            else if (alt[0] && strcmp(alt, wo)) snprintf(UPD.altinfo, sizeof UPD.altinfo, T3(" Die alte Version bleibt daneben: %s.", " The old version stays next to it: %s.", " Старая версия сохранена рядом: %s."), alt);
+            else snprintf(UPD.altinfo, sizeof UPD.altinfo, "%s", T3(" Die bisherige Programmdatei hat PS5 Cleanup nicht sicher gefunden – liegt noch eine alte Version da, bitte selbst löschen.", " PS5 Cleanup could not reliably find its current program file – if an old version is still there, please delete it yourself.", " Не удалось найти текущий файл PS5 Cleanup. Если старая версия осталась, удалите её вручную."));
         }
     }
     free(elf);
@@ -6279,20 +6278,20 @@ static void upd_dialog11(void)
     { flaeche f = { true, V2(180, 0x1E2A38, .8f, 0x141D28, .85f), 0, 0, 0, 0, 0, 0 }; flaeche_zeichnen(x + 2, y + 2, w - 4, h - 4, 22, &f); }
     int cx = x + 48 + 38, cy = y + 48 + 38;
     kreis(cx, cy, 38, 0x3A2A08); ring(cx, cy, 37, 2, S_GOLD); lade_symbol(cx - 18, cy - 18, 36, S_GOLD);
-    text(cx + 38 + 22, cy - 2, 3, 44, S_TEXT_W, a_fmt(fa, T("Update auf Version %s", "Update to version %s"), un));
-    text(cx + 38 + 22, cy + 40, 0, 28, S_TEXT2, st == 1 ? T("Wird geladen und geprüft …", "Downloading and checking …") : st == 2 ? T("Fertig.", "Done.") : st == 3 ? T("Hat nicht geklappt.", "Did not work.")
-                                                     : ab ? VERB(fa, T("Soll die alte Version ", "Replace the old version "), VERSION_NUMMER, T(" ersetzt werden?", "?"))
-                                                          : T("Die neue Version kommt neben die alte.", "The new version is placed next to the old one."));
+    text(cx + 38 + 22, cy - 2, 3, 44, S_TEXT_W, a_fmt(fa, T3("Update auf Version %s", "Update to version %s", "Обновление до версии %s"), un));
+    text(cx + 38 + 22, cy + 40, 0, 28, S_TEXT2, st == 1 ? T3("Wird geladen und geprüft …", "Downloading and checking …", "Загрузка и проверка …") : st == 2 ? T3("Fertig.", "Done.", "Готово.") : st == 3 ? T3("Hat nicht geklappt.", "Did not work.", "Не удалось.")
+                                                     : ab ? VERB(fa, T3("Soll die alte Version ", "Replace the old version ", "Заменить старую версию "), VERSION_NUMMER, T(" ersetzt werden?", "?"))
+                                                          : T3("Die neue Version kommt neben die alte.", "The new version is placed next to the old one.", "Новая версия будет сохранена рядом со старой."));
     int bx = x + 48, by = y + 160, bw = w - 96, bh = 276;
     { flaeche f = { false, V1(0xFFFFFF, .05f), 0, 0, 0, 0, 0, 0 }; flaeche_zeichnen(bx, by, bw, bh, 16, &f); }
     if (st == 0) {
-        const char *z1 = VERB(fa, upd_ort_name(), T(" – dort, wo PS5 Cleanup jetzt liegt", " – where PS5 Cleanup is now"));
-        const char *k[3] = { T("Ort: ", "Location: "), T("Ersetzen: ", "Replace: "), T("Zusätzlich: ", "Additionally: ") };
-        const char *v[3] = { z1, T("Die neue Version wird geladen und geprüft, erst dann wird die alte gelöscht.", "The new version is downloaded and checked, only then is the old one deleted."),
-                             T("Die neue Version kommt als eigene Datei daneben, beide bleiben.", "The new version is placed next to it as its own file, both stay.") };
+        const char *z1 = VERB(fa, upd_ort_name(), T3(" – dort, wo PS5 Cleanup jetzt liegt", " – where PS5 Cleanup is now", " - текущая папка PS5 Cleanup"));
+        const char *k[3] = { T3("Ort: ", "Location: ", "Расположение: "), T3("Ersetzen: ", "Replace: ", "Замена: "), T3("Zusätzlich: ", "Additionally: ", "Дополнительно: ") };
+        const char *v[3] = { z1, T3("Die neue Version wird geladen und geprüft, erst dann wird die alte gelöscht.", "The new version is downloaded and checked, only then is the old one deleted.", "Старая версия удаляется только после загрузки и проверки новой."),
+                             T3("Die neue Version kommt als eigene Datei daneben, beide bleiben.", "The new version is placed next to it as its own file, both stay.", "Новая версия сохраняется отдельным файлом. Обе версии остаются.") };
         if (!ab) {   /* NEU 1.3: alte Programmdatei nicht sicher gefunden - nichts versprechen, was nicht passiert */
-            k[1] = T("Alte Version: ", "Old version: "); v[1] = T("PS5 Cleanup hat seine bisherige Programmdatei nicht sicher gefunden – darum wird nichts gelöscht.", "PS5 Cleanup could not reliably find its current program file – so nothing is deleted.");
-            k[2] = T("Danach: ", "Afterwards: "); v[2] = T("Die neue Version kommt als eigene Datei daneben. Die alte bitte selbst löschen.", "The new version is placed next to it as its own file. Please delete the old one yourself.");
+            k[1] = T3("Alte Version: ", "Old version: ", "Старая версия: "); v[1] = T3("PS5 Cleanup hat seine bisherige Programmdatei nicht sicher gefunden – darum wird nichts gelöscht.", "PS5 Cleanup could not reliably find its current program file – so nothing is deleted.", "Текущий файл PS5 Cleanup не найден. Ничего не будет удалено.");
+            k[2] = T3("Danach: ", "Afterwards: ", "Затем: "); v[2] = T3("Die neue Version kommt als eigene Datei daneben. Die alte bitte selbst löschen.", "The new version is placed next to it as its own file. Please delete the old one yourself.", "Новая версия сохраняется отдельно. Старую удалите вручную.");
         }
         int yy = by + 24;
         for (int i = 0; i < 3; i++) {
@@ -6301,9 +6300,9 @@ static void upd_dialog11(void)
             yy += (z.n > 1 ? 2 : 1) * 38 + 10;
         }
     } else {
-        const char *t = st == 1 ? T3("Bitte warten – gleich fertig.", "Please wait – almost done.", "Подождите - почти готово.") : st == 2 ? VERB(fa, UPD.schon_da ? T("Die neue Version lag schon da: ", "The new version was already there: ") : T("Abgelegt: ", "Saved: "), UPD.ziel,
-                                                                                                         T(". Zum Starten künftig diese Datei nehmen: ", ". From now on, start this file: "), UPD.datei, ".", UPD.altinfo)
-                                                                                                : VERB(fa, UPD.grund, satzende(UPD.grund) ? "" : ".", T(" Die alte Version bleibt unverändert.", " The old version stays unchanged."));
+        const char *t = st == 1 ? T3("Bitte warten – gleich fertig.", "Please wait – almost done.", "Подождите - почти готово.") : st == 2 ? VERB(fa, UPD.schon_da ? T3("Die neue Version lag schon da: ", "The new version was already there: ", "Новая версия уже сохранена: ") : T3("Abgelegt: ", "Saved: ", "Сохранено: "), UPD.ziel,
+                                                                                                         T3(". Zum Starten künftig diese Datei nehmen: ", ". From now on, start this file: ", ". Теперь запускайте этот файл: "), UPD.datei, ".", UPD.altinfo)
+                                                                                                : VERB(fa, UPD.grund, satzende(UPD.grund) ? "" : ".", T3(" Die alte Version bleibt unverändert.", " The old version stays unchanged.", " Старая версия остаётся без изменений."));
         zeilen z = umbrechen(0, 26, t, bw - 48); for (int q = 0; q < z.n && q < 5; q++) text(bx + 24, by + 24 + 26 + q * 38, 0, 26, st == 3 ? S_GOLD_T : S_TEXT, z.z[q]);
         if (st == 1) { ring(bx + bw - 60, by + bh / 2, 26, 5, 0x2A3644); ring_teil(bx + bw - 60, by + bh / 2, 26, 5, (float)(SDL_GetTicks() % 1200) / 1200.f, S_TUERKIS); lauf_aktiv = true; }
     }
@@ -6311,16 +6310,16 @@ static void upd_dialog11(void)
     if (st == 0) {
         /* NEU 1.1 (PS5-Test 15.11.2026): Blau und ✕ folgen dem Fokus, beide mit ✕ bestätigen; ○ = zurück, nichts tun */
         if (ab) {
-            knopf_breit2(bx, ky, kw, kh, UPD.fokus == 0, UPD.fokus == 0, KN_X, T("Ja, ersetzen", "Yes, replace"), T("empfohlen", "recommended"));
-            knopf_breit2(bx + kw + 18, ky, kw, kh, UPD.fokus == 1, UPD.fokus == 1, KN_X, T("Nein, zusätzlich ablegen", "No, keep both"),
-                         a_fmt(fa, T("ps5cleanup_v%s.elf daneben", "ps5cleanup_v%s.elf next to it"), un));
-        } else knopf_breit2(bx, ky, bw, kh, true, true, KN_X, T3("Update holen", "Get update", "Скачать обновление"), a_fmt(fa, T("ps5cleanup_v%s.elf kommt daneben", "ps5cleanup_v%s.elf goes next to it"), un));   /* NEU 1.3 */
-        upd_hinweiszeile(bx, ky + kh + 40, bw, T3("Geht beim Laden etwas schief, bleibt die alte Version unverändert.", "If the download fails, the old version stays unchanged.", "Если загрузка не удастся, старая версия останется без изменений."), T("zurück", "back"));
+            knopf_breit2(bx, ky, kw, kh, UPD.fokus == 0, UPD.fokus == 0, KN_X, T3("Ja, ersetzen", "Yes, replace", "Да, заменить"), T3("empfohlen", "recommended", "рекомендуется"));
+            knopf_breit2(bx + kw + 18, ky, kw, kh, UPD.fokus == 1, UPD.fokus == 1, KN_X, T3("Nein, zusätzlich ablegen", "No, keep both", "Оставить обе"),
+                         a_fmt(fa, T3("ps5cleanup_v%s.elf daneben", "ps5cleanup_v%s.elf next to it", "ps5cleanup_v%s.elf рядом"), un));
+        } else knopf_breit2(bx, ky, bw, kh, true, true, KN_X, T3("Update holen", "Get update", "Скачать обновление"), a_fmt(fa, T3("ps5cleanup_v%s.elf kommt daneben", "ps5cleanup_v%s.elf goes next to it", "ps5cleanup_v%s.elf будет сохранён рядом"), un));   /* NEU 1.3 */
+        upd_hinweiszeile(bx, ky + kh + 40, bw, T3("Geht beim Laden etwas schief, bleibt die alte Version unverändert.", "If the download fails, the old version stays unchanged.", "При ошибке загрузки старая версия сохранится."), T3("zurück", "back", "Назад"));
     } else if (st == 2) {   /* NEU 1.1 (PS5-Test 15.11.2026): gleich beenden, um mit der neuen Version weiterzumachen */
-        knopf_breit2(bx, ky, kw, kh, UPD.fokus == 0, UPD.fokus == 0, KN_X, T("PS5 Cleanup beenden", "Quit PS5 Cleanup"), T("dann die neue Datei starten", "then start the new file"));
-        knopf_breit2(bx + kw + 18, ky, kw, kh, UPD.fokus == 1, UPD.fokus == 1, KN_X, T("Weiter mit dieser Version", "Continue with this version"), VERB(fa, T("Version ", "Version "), VERSION_NUMMER));
-        upd_hinweiszeile(bx, ky + kh + 40, bw, "", T("weiter mit dieser Version", "continue with this version"));
-    } else if (st == 3) knopf_breit(bx, ky, bw, kh, true, true, KN_X, T("Schließen", "Close"));
+        knopf_breit2(bx, ky, kw, kh, UPD.fokus == 0, UPD.fokus == 0, KN_X, T3("PS5 Cleanup beenden", "Quit PS5 Cleanup", "Выйти из PS5 Cleanup"), T3("dann die neue Datei starten", "then start the new file", "затем запустите новый файл"));
+        knopf_breit2(bx + kw + 18, ky, kw, kh, UPD.fokus == 1, UPD.fokus == 1, KN_X, T3("Weiter mit dieser Version", "Continue with this version", "Остаться на этой версии"), VERB(fa, T3("Version ", "Version ", "Версия "), VERSION_NUMMER));
+        upd_hinweiszeile(bx, ky + kh + 40, bw, "", T3("weiter mit dieser Version", "continue with this version", "остаться на этой версии"));
+    } else if (st == 3) knopf_breit(bx, ky, bw, kh, true, true, KN_X, T3("Schließen", "Close", "Закрыть"));
 }
 static void taste_upd11(int t)
 {
@@ -6334,7 +6333,7 @@ static void taste_upd11(int t)
         UPD.offen = false;
         if (UPD.fokus == 0) {
             if (G.beschaeftigt || A.loescht || G.art != D_KEINER) { kurz(T3("Bitte warten, bis die laufende Arbeit fertig ist.", "Please wait until the current task has finished.", "Дождитесь завершения текущей задачи.")); return; }
-            ui_log(NULL, T("PS5 Cleanup beendet sich nach dem Update – beim nächsten Mal die neue Datei starten.", "PS5 Cleanup quits after the update – start the new file next time."));
+            ui_log(NULL, T3("PS5 Cleanup beendet sich nach dem Update – beim nächsten Mal die neue Datei starten.", "PS5 Cleanup quits after the update – start the new file next time.", "PS5 Cleanup закрывается после обновления - затем запустите новый файл."));
             laeuft = false;
         }
         return;
@@ -6343,7 +6342,7 @@ static void taste_upd11(int t)
         upd_ersetzen = UPD.fokus == 0 && upd_alte_elf(fa)[0];   /* NEU 1.3: ohne eindeutige alte Datei nie "ersetzen" (es gibt dann nur "Update holen") */
         UPD.fokus = 0;   /* nach dem Laden steht der Fokus auf "PS5 Cleanup beenden" */
         UPD.stand = 1;
-        pthread_t th; if (basis_faden(&th, upd_lade_faden, NULL) == 0) pthread_detach(th); else { UPD.stand = 3; snprintf(UPD.grund, sizeof UPD.grund, "%s", T("Kein Faden frei.", "No thread available.")); }
+        pthread_t th; if (basis_faden(&th, upd_lade_faden, NULL) == 0) pthread_detach(th); else { UPD.stand = 3; snprintf(UPD.grund, sizeof UPD.grund, "%s", T3("Kein Faden frei.", "No thread available.", "Не удалось запустить поток.")); }
     }
 }
 /* =================================================================== NEU 1.1 (Entwurf "Optionen"): ein Menü für Startseite und Auswahl
