@@ -10,7 +10,7 @@
 # Schlüssel ist der ENGLISCHE Text: er steht in jedem T(...) und ist für Übersetzer verständlicher als der deutsche.
 import os, re, sys, json
 Q = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SPR = ['es', 'pt']
+SPR = ['es', 'pt', 'ru']
 QUELLEN = ['kern', 'app']
 AUSLASSEN = {'probelauf', 'fremd', 'ps5app_alt'}
 
@@ -143,13 +143,13 @@ def main():
         print('\n'.join(fehler[:50])); print(f'{len(fehler)} Fehler'); return 1
     if was == 'pruefen': print(f'ok, {len(tab)} übersetzte Texte'); return 0
     zeilen = sorted(tab.items(), key=lambda kv: roh_zu_bytes(kv[0]))
-    h = ['/* ERZEUGT von sprachen/sprachen.py bauen - nicht von Hand ändern (Quelle: sprachen/es.tsv, sprachen/pt.tsv) */',
-         '/* je Zeile: Englisch (Schlüssel, sortiert wie strcmp), Spanisch, Portugiesisch - NULL = noch nicht übersetzt */',
-         'static const char *const SP_TAB[][3] = {']
+    h = ['/* ERZEUGT von sprachen/sprachen.py bauen - nicht von Hand ändern (Quelle: sprachen/es.tsv, sprachen/pt.tsv, sprachen/ru.tsv) */',
+         '/* je Zeile: Englisch (Schlüssel, sortiert wie strcmp), Spanisch, Portugiesisch, Russisch - NULL = noch nicht übersetzt */',
+         'static const char *const SP_TAB[][4] = {']
     for en, u in zeilen:
-        es = u.get('es'); pt = u.get('pt')
-        h.append('    { "%s", %s, %s },' % (en, '"%s"' % es if es else 'NULL', '"%s"' % pt if pt else 'NULL'))
-    if not zeilen: h.append('    { "", NULL, NULL },')
+        es = u.get('es'); pt = u.get('pt'); ru = u.get('ru')
+        h.append('    { "%s", %s, %s, %s },' % (en, '"%s"' % es if es else 'NULL', '"%s"' % pt if pt else 'NULL', '"%s"' % ru if ru else 'NULL'))
+    if not zeilen: h.append('    { "", NULL, NULL, NULL },')
     h.append('};')
     h.append('#define SP_TAB_N %d' % len(zeilen))
     open(os.path.join(Q, 'kern', 'sprachen_tab.h'), 'w', encoding='utf-8', newline='\n').write('\n'.join(h) + '\n')

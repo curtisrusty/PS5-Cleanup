@@ -181,8 +181,8 @@ int SP_SPRACHE = SP_DE;
 #include "sprachen_tab.h"
 const char *sp_wort(const char *en)
 {
-    if (!en || SP_SPRACHE < SP_ES) return en;
-    int lo = 0, hi = SP_TAB_N - 1, sp = SP_SPRACHE == SP_ES ? 1 : 2;
+    if (!en || SP_SPRACHE < SP_ES || SP_SPRACHE >= SP_ANZAHL) return en;
+    int lo = 0, hi = SP_TAB_N - 1, sp = SP_SPRACHE - SP_ES + 1;
     while (lo <= hi) {   /* Tabelle ist nach strcmp sortiert (sprachen.py) */
         int m = (lo + hi) / 2, c = strcmp(en, SP_TAB[m][0]);
         if (!c) return SP_TAB[m][sp] ? SP_TAB[m][sp] : en;
@@ -197,10 +197,11 @@ int sp_aus_kuerzel(const char *k)
     if (!strncmp(k, "de", 2)) return SP_DE;
     if (!strncmp(k, "es", 2)) return SP_ES;
     if (!strncmp(k, "pt", 2)) return SP_PT;
+    if (!strncmp(k, "ru", 2)) return SP_RU;
     return SP_ENG;
 }
-const char *sp_kuerzel(void) { static const char *const K[] = { "de", "en", "es", "pt" }; return K[SP_SPRACHE >= 0 && SP_SPRACHE < SP_ANZAHL ? SP_SPRACHE : 1]; }
-const char *sp_name(int s) { static const char *const N[] = { "Deutsch", "English", "Español", "Português" }; return N[s >= 0 && s < SP_ANZAHL ? s : 1]; }
+const char *sp_kuerzel(void) { static const char *const K[] = { "de", "en", "es", "pt", "ru" }; return K[SP_SPRACHE >= 0 && SP_SPRACHE < SP_ANZAHL ? SP_SPRACHE : 1]; }
+const char *sp_name(int s) { static const char *const N[] = { "Deutsch", "English", "Español", "Português", "Русский" }; return N[s >= 0 && s < SP_ANZAHL ? s : 1]; }
 
 /* ------------------------------------------------------------------ Texte */
 bool txt_gleich(const char *a, const char *b) { return strcmp(a ? a : "", b ? b : "") == 0; }

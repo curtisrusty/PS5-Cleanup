@@ -105,7 +105,7 @@ void weiterwerfen(void) __attribute__((noreturn));
 extern bool SP_EN;                 /* alles außer Deutsch (Spanisch/Portugiesisch fallen auf Englisch zurück) */
 /* NEU 1.5 (da_Chris86 01.12.2026): Spanisch und Portugiesisch für die Bedienung. Das Protokoll bleibt Deutsch/Englisch (TP) - die
  * Rückmeldeseite wertet seine Zeilen aus. Übersetzt wird über den englischen Text (Wörterbuch sprachen/es.tsv und pt.tsv -> kern/sprachen_tab.h). */
-enum { SP_DE = 0, SP_ENG = 1, SP_ES = 2, SP_PT = 3, SP_ANZAHL = 4 };
+enum { SP_DE = 0, SP_ENG = 1, SP_ES = 2, SP_PT = 3, SP_RU = 4, SP_ANZAHL = 5 };
 extern int SP_SPRACHE;
 const char *sp_wort(const char *en);        /* englischer Text -> Spanisch/Portugiesisch, fehlt die Übersetzung: Englisch */
 void        sp_setzen(int s);               /* setzt SP_SPRACHE und SP_EN */
