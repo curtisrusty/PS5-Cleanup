@@ -12,33 +12,33 @@
    Stays unchanged: 	   Останется без изменений: 
    of these, ShadowMount games WITH game file: 	   из них игры ShadowMount С файлом игры: 
   (downloaded)	  (загружено)
-  (empty folder)	
-  (everything except PS5 Cleanup)	
+  (empty folder)	  (пустая папка)
+  (everything except PS5 Cleanup)	  (всё, кроме PS5 Cleanup)
   (owner id %u)	  (ID владельца %u)
   (owner id %u, %d steps)	  (ID владельца %u, шагов: %d)
-  (symlink, only the link is deleted)	
-  (uploaded by you)	
-  (without PKG files)	
-  (without the parts of single apps)	
+  (symlink, only the link is deleted)	  (символическая ссылка, удаляется только ссылка)
+  (uploaded by you)	  (загружено вами)
+  (without PKG files)	  (без файлов PKG)
+  (without the parts of single apps)	  (без компонентов отдельных приложений)
   Note: a jailbreak tool is selected for deletion (%s) and is closed – what it provides is missing until the next restart.	
-  SAFETY STOP: 	
+  SAFETY STOP: 	  ОСТАНОВКА ДЛЯ БЕЗОПАСНОСТИ: 
   [2nd copy – tile uses 	
   [ISO]	
-  [LOCKED: Game Compressor is working on it]	
-  [LOCKED: belongs to several games – not unique]	
-  [LOCKED: cannot be checked safely]	
+  [LOCKED: Game Compressor is working on it]	  [ЗАБЛОКИРОВАНО: обрабатывается Game Compressor]
+  [LOCKED: belongs to several games – not unique]	  [ЗАБЛОКИРОВАНО: принадлежит нескольким играм]
+  [LOCKED: cannot be checked safely]	  [ЗАБЛОКИРОВАНО: безопасная проверка невозможна]
   [PS3 game, ISO]	  [игра PS3, ISO]
-  [PS5 Cleanup itself – only at the very end]	
-  [PS5 Cleanup – copy on the USB drive, stays]	
-  [app: 	
+  [PS5 Cleanup itself – only at the very end]	  [PS5 Cleanup - только в самом конце]
+  [PS5 Cleanup – copy on the USB drive, stays]	  [PS5 Cleanup - копия на USB сохраняется]
+  [app: 	  [приложение: 
   [copy: 	  [копия: 
   [game folder, no tile]	  [папка игры без плитки]
-  [game image: 	
-  [game: 	
+  [game image: 	  [образ игры: 
+  [game: 	  [игра: 
   [jailbreak entry 	
   [jailbreak entry – individually only]	
-  [no tile]	
-  [with private data]	
+  [no tile]	  [без плитки]
+  [with private data]	  [с личными данными]
   \\[with private data\\]	
   closed   %s	
   further programs not checked (the list is too long)	
@@ -55,7 +55,7 @@
  (copy)	 (копия)
  (first model)	
  (found: 	
- (game no longer installed)	
+ (game no longer installed)	 (игра больше не установлена)
  (game no longer on the console, 	
  (game no longer on the console, game/app unknown)	 (игры больше нет на консоли, игра/приложение неизвестны)
  (games, folders, files).\n\nKEEP: the games stay. Only tiles of ShadowMount games on it go – they come back once ShadowMount is set up again.\n\nALSO WIPE: all games and files on it are deleted permanently.	
@@ -67,23 +67,23 @@
  (see log).	 (см. журнал).
  (the reason is shown at the entry)\n	 (причина указана у элемента)\n
  (those on the USB drive stay)\n	 (журналы на USB останутся)\n
- (tile gone)	
+ (tile gone)	 (плитка удалена)
  (under \"	
  - Jailbreak entries: 	 - Точки входа джейлбрейка: 
  - Locked: 	 - Заблокировано: 
- - ShadowMount game	
- - ShadowMount: 	
+ - ShadowMount game	 - игра ShadowMount
+ - ShadowMount: 	 - ShadowMount: 
  - ShadowMount: M.2 not detected, game not reachable right now	 - ShadowMount: M.2 не обнаружен, игра сейчас недоступна
  - ShadowMount: game file not found, but not every folder could be checked (locked: 	 - ShadowMount: файл игры не найден, но не все папки удалось проверить (заблокированы: 
  - ShadowMount: game gone, dead tile	 - ShadowMount: игра отсутствует, нерабочая плитка
  - ShadowMount: game probably moved to 	 - ShadowMount: игра, вероятно, перемещена в 
  - USB drive with files (PKG, ELF, log): 	 - USB-накопитель с файлами (PKG, ELF, журналы): 
- - add-on: 	
- - game	
- - game + tile	
- - game file 	
- - game no longer on the console	
- - game no longer there	
+ - add-on: 	 - дополнение: 
+ - game	 - игра
+ - game + tile	 - игра и плитка
+ - game file 	 - файл игры 
+ - game no longer on the console	 - игры больше нет на консоли
+ - game no longer there	 - игра отсутствует
  - game removed, can go (names/images, not your progress)	 - игра удалена, можно удалить (названия и изображения, не ваш прогресс)
  - game still installed, delete only with the game (names/images, not your progress)	 - игра установлена, удалять только вместе с игрой (названия и изображения, не ваш прогресс)
  - individually only]	
@@ -96,14 +96,14 @@
  - the game file is behind a symlink, only the tile is deleted	 - файл игры находится за символической ссылкой, удаляется только плитка
  - the tile is a separate entry]	
  - they are gone for good afterwards. The tool recreates its settings on its next start.	
- - tile only, game stays	
+ - tile only, game stays	 - только плитка, игра сохранится
  PS5 Cleanup could not reliably find its current program file – if an old version is still there, please delete it yourself.	 Не удалось найти текущий файл PS5 Cleanup. Если старая версия осталась, удалите её вручную.
  Please send us the log (feedback in the app or GitHub) so we can fix this.	 Отправьте нам журнал (через обратную связь в приложении или GitHub), чтобы мы могли исправить проблему.
  The log is 	
  The log is being written 	
  The old version has been deleted: %s.	 Старая версия удалена: %s.
  The old version stays next to it: %s.	 Старая версия сохранена рядом: %s.
- The old version stays unchanged.	
+ The old version stays unchanged.	 Старая версия останется без изменений.
  The program never touches the pairing.	 Программа никогда не изменяет привязку.
  WILL BE WIPED TOO – 	 ТОЖЕ БУДЕТ ОЧИЩЕНО - 
  Your feedback shows how PS5 Cleanup runs on other consoles – even if everything went well.	 Ваш отзыв поможет понять, как PS5 Cleanup работает на других консолях, даже если всё прошло успешно.
@@ -388,7 +388,7 @@ Back	Назад
 Back to block	
 Back to selection	
 Back to the block	Вернуться к разделу
-Background programs were closed – load again what you still need. Recommended: restart the PS5.	
+Background programs were closed – load again what you still need. Recommended: restart the PS5.	Фоновые программы закрыты. Загрузите нужные заново. Рекомендуется перезапустить PS5.
 Backup of Sony's app database	
 Backup of Sony's app database in folder 	
 Backup of Sony's app database in folder autojb-store-only-backup	
@@ -397,10 +397,10 @@ Before you go	Перед выходом
 Belongs to WK Store: WK Store created the Elf Launcher and opens it after the jailbreak. The jailbreak keeps working without it – WK Store then starts its own bundled copy. But once deleted, the tile and your settings in the Elf Launcher are gone.	
 Belongs to the jailbreak: 	
 Blu-ray disc in the drive (nothing to delete)	Диск Blu-ray в приводе (удалять нечего)
-Browser control	
+Browser control	Управление через браузер
 Browser control is not available – the reason is in the log.	Управление через браузер недоступно - причина указана в журнале.
 Browser storage	Данные браузера
-Browser storage (jailbreak pages, may contain an offline-saved jailbreak page)	
+Browser storage (jailbreak pages, may contain an offline-saved jailbreak page)	Данные браузера (страницы джейлбрейка, могут содержать сохранённую офлайн-страницу)
 Built-in disc drive: no pairing needed.	
 Cancel	Отмена
 Cancel (nothing is deleted)	Отмена (ничего не удаляется)
@@ -435,8 +435,8 @@ Continue (delete anyway)	Продолжить (всё равно удалить)
 Continue (delete these entries)	Продолжить (удалить эти элементы)
 Continue to delete	
 Continue to selection	Перейти к выбору
-Continue with this version	
-Control in a browser	
+Continue with this version	Продолжить с этой версией
+Control in a browser	Управление в браузере
 Copies of the tile database that older versions of PS5 Cleanup made before deleting. The current version no longer makes or needs them. Once deleted, they are gone for good.	Копии базы данных плиток, созданные предыдущими версиями PS5 Cleanup перед удалением. Текущая версия не создаёт их и не нуждается в них. Удаление необратимо.
 Copy of Sony's app database that WK Store made before changing the PS Store tile. Its restore file uses it to put the tile back. Once deleted, the copy is gone for good.	Копия базы данных приложений Sony, созданная WK Store перед изменением плитки PS Store. Файл восстановления использует её для возврата плитки. Удаление копии необратимо.
 Could not check whether games are mounted.	Не удалось проверить, подключены ли игры.
@@ -481,7 +481,7 @@ Done – everything selected has been deleted.	Готово - все выбра�
 Done, but with 	Завершено, но есть 
 Done.	Готово.
 Download failed	Не удалось загрузить файл
-Download or set up again	
+Download or set up again	Скачать или настроить заново
 Download or set up again afterwards	Потребуется повторная загрузка или настройка
 Downloading and checking …	Загрузка и проверка …
 Drive on/off	
@@ -511,7 +511,7 @@ Extended storage –
 FTP connection interrupted	Соединение FTP прервано
 FULL CLEANUP: EVERYTHING on the internal SSD will be deleted:\n	ПОЛНАЯ ОЧИСТКА: ВСЕ перечисленные ниже данные на внутреннем SSD будут удалены:\n
 Fake license: 	
-Feedback #%d sent – thank you!	
+Feedback #%d sent – thank you!	Отзыв №%d отправлен. Спасибо!
 Feedback (optional)	Отзыв (необязательно)
 Feedback sent – thank you!	Отзыв отправлен - спасибо!
 Feedback via phone	Отзыв через телефон
@@ -537,7 +537,7 @@ Game file without tile: 	Файл игры без плитки:
 Games	Игры
 Games are mounted, but ShadowMount cannot be reached.	Игры подключены, но ShadowMount недоступен.
 Games with their update and add-ons – internal, on the M.2 and on the extended storage (USB drive). The location comes first.	Игры с обновлениями и дополнениями - на внутреннем SSD, M.2 и расширенном хранилище (USB). Место хранения указано в начале.
-Get update	
+Get update	Скачать обновление
 GitHub not reachable	GitHub недоступен
 Give feedback	Оставить отзыв
 Goes only together with the game – it is not certain the game still starts without its update or add-on.	Удаляется только вместе с игрой - неизвестно, запустится ли игра без обновления или дополнения.
@@ -560,8 +560,8 @@ I have checked what will be deleted	Я проверил, что будет уд�
 ID missing	
 IF IT FAILS AGAIN	ЕСЛИ СНОВА НЕ УДАЛОСЬ
 IN BROWSER	В БРАУЗЕРЕ
-If the download fails, the old version stays unchanged.	
-In a browser: 	
+If the download fails, the old version stays unchanged.	При ошибке загрузки старая версия сохранится.
+In a browser: 	В браузере: 
 In background	Процессы
 In use right now – close the program or game first.	
 Individually only here: tick the entries one by one with ✕.	
@@ -643,7 +643,7 @@ Netflix jailbreak	Джейлбрейк Netflix
 Never changed	Не изменяется
 Never included	
 New in %s: %s	Новое в %s: %s
-New update: 	
+New update: 	Новое обновление: 
 New version %s	Новая версия %s
 Next you choose what should go.	Далее выберите, что удалить.
 No ELF file found in the latest release.	В последней версии нет ELF-файла.
@@ -829,7 +829,7 @@ Removal incomplete – 	Удаление не завершено -
 Remove	Удалить
 Ren'Py jailbreak (yarpe)	Джейлбрейк Ren'Py (yarpe)
 Replace the old version 	Заменить старую версию 
-Replace the old version {0}?	
+Replace the old version {0}?	Заменить старую версию {0}?
 Replace: 	
 Report a problem	Сообщить о проблеме
 Restart	
@@ -971,7 +971,7 @@ That did not work – please restart the PS5 via the PS5 menu.
 That is 	
 That is not 	
 The M.2 SSD	SSD M.2
-The PS5 is not connected to the internet right now. Your feedback still works – via your phone.	
+The PS5 is not connected to the internet right now. Your feedback still works – via your phone.	PS5 сейчас не подключена к интернету. Отзыв можно отправить с телефона.
 The PS5 restarts in 3 seconds …	PS5 перезапустится через 3 секунды …
 The PlayStation creates this folder when you copy something to a USB drive. It holds your 	
 The TV app does not show this page yet – please use the browser.	Эта страница пока недоступна в TV-приложении - используйте браузер.
@@ -998,11 +998,11 @@ The log is sent along	Журнал будет приложен
 The log is too big for the code – it stays on the USB drive. Optional – you can simply carry on.	
 The log is too big for the code – it stays on the USB drive. Optional – you can simply restart.	
 The log shows what is left.	
-The new version is downloaded and checked, only then is the old one deleted.	
-The new version is placed next to it as its own file, both stay.	
-The new version is placed next to it as its own file. Please delete the old one yourself.	
-The new version is placed next to the old one.	
-The new version was already there: 	
+The new version is downloaded and checked, only then is the old one deleted.	Новая версия будет загружена и проверена, только затем старая будет удалена.
+The new version is placed next to it as its own file, both stay.	Новая версия сохраняется рядом отдельным файлом. Обе версии останутся.
+The new version is placed next to it as its own file. Please delete the old one yourself.	Новая версия сохранится рядом. Удалите старую самостоятельно.
+The new version is placed next to the old one.	Новая версия сохраняется рядом со старой.
+The new version was already there: 	Новая версия уже существует: 
 The originals of your games that LZ4-Game-Compressor backed up before packing. Gone for good afterwards.	Оригиналы ваших игр, сохранённые LZ4-Game-Compressor перед сжатием. Удаление необратимо.
 The previous version of this app with everything that was in it – including games, BIOS files and anything else you put there yourself. ProsperoStore keeps it on an update; the app itself does not need it. Once deleted, it is gone for good.	
 The program that removes WK Store again and puts the PS Store tile back. You uploaded it to the payload manager yourself. Without it WK Store cannot be removed – you would have to upload it again.	Программа удаления WK Store и восстановления плитки PS Store. Вы самостоятельно загрузили её в менеджер пейлоадов. Без неё удалить WK Store не получится - потребуется загрузить её снова.
@@ -1010,7 +1010,7 @@ The program that sets WK Store up: it changes the PS Store tile. You uploaded it
 The receipt ProsperoStore uses to remember that it installed this app. It belongs to the app – without the app nobody needs it. Nothing is lost.	Запись ProsperoStore об установке приложения. Она относится к этому приложению и без него не нужна. Данные не будут потеряны.
 The remaining entry is ticked – □ deletes it again.	Оставшийся элемент отмечен - □ повторит удаление.
 The tile with its update and add-ons. The game file stays and ShadowMount creates the tile again – but not the update and add-ons: those are gone for good afterwards.	
-Then a quick feedback	
+Then a quick feedback	Оставить отзыв
 These are %d PKG files on this storage. 	Файлов PKG на этом накопителе: %d. 
 These entries stay visible in the PS5 menu: 	Эти записи останутся видимыми в меню PS5: 
 This cannot be undone. The PS5 restarts afterwards.	Это действие необратимо. После него PS5 перезапустится.
@@ -1083,8 +1083,8 @@ Update file	Файл обновления
 Update to version 	Обновить до версии 
 Update to version %s	Обновление до версии %s
 Update without game: 	
-Update {0} available	
-Updates	
+Update {0} available	Доступно обновление {0}
+Updates	Обновления
 Updates (%d PKG files)	Обновления (файлов PKG: %d)
 Version 	Версия 
 View the log with the Options button.	Просмотрите журнал с помощью кнопки Options.
@@ -1222,7 +1222,7 @@ content unclear	Содержимое неизвестно
 content unclear – better keep it	Содержимое неизвестно - лучше оставить
 content unknown	Содержимое неизвестно
 contents unclear (treated as installed)	содержимое не определено (считается установленным)
-continue with this version	
+continue with this version	продолжить с этой версией
 contradictory – the game group also belongs to %s other title(s)	противоречие - число других игр в этой группе: %s
 contradictory: 	
 copies from the console	
@@ -1241,7 +1241,7 @@ display may change	Отображение может измениться
 done	готово
 download again	Скачать заново
 download and sign in again	Скачать и войти заново
-downloaded AI models (large)	
+downloaded AI models (large)	загруженные модели ИИ (большие)
 drive with the game not found (	накопитель с игрой не найден (
 empty folder	
 empty folder only – set up via ps4mount but not mounted (ps4mount is not running; the data is not lost)	только пустая папка - настроена через ps4mount, но не смонтирована (ps4mount не запущен; данные не потеряны)
@@ -1325,7 +1325,7 @@ no entry found
 no license file	нет файла лицензии
 no longer needed	Больше не требуется
 no pairing needed	
-no request from a browser yet	
+no request from a browser yet	запросов из браузера пока нет
 no valid console number; product code	
 none	
 not a saved data folder	не является папкой сохранений
@@ -1345,9 +1345,9 @@ now with ✕ – deletes everything shown here	нажмите ✕ - всё по�
 off	Выкл.
 off – deleting is possible	
 older version kept by ProsperoStore	Предыдущая версия, сохранённая ProsperoStore
-older version of an app (ProsperoStore)	
+older version of an app (ProsperoStore)	старая версия приложения (ProsperoStore)
 older version with your files – gone for good	Старая версия с вашими файлами - безвозвратно
-older versions of apps (ProsperoStore)	
+older versions of apps (ProsperoStore)	старые версии приложений (ProsperoStore)
 on the M.2	на M.2
 on the M.2 SSD	на SSD M.2
 on the M.2: 	
@@ -1452,7 +1452,7 @@ then start the new file	затем запустите новый файл
 then this button becomes active	затем эта кнопка станет активной
 there is another copy on the M.2 or the extended storage	
 this game's saves and settings	
-this test version only ever looks	
+this test version only ever looks	эта тестовая версия только сканирует
 tile without files – Sony lists the title (tile in the menu), nothing for it is on any storage	плитка без файлов - игра числится у Sony (плитка в меню), но её данных нет ни на одном накопителе
 to delete – releasing cancels	
 to the USB drive · □ view	На USB-накопитель · □ просмотр
@@ -1475,11 +1475,11 @@ uninstall
 unknown	неизвестно
 unknown file in the capture folder (Sony cannot assign it) – so everything stays: 	неизвестный файл в папке снимков (Sony не может его сопоставить) - поэтому всё сохранено: 
 unknown name	
-update and add-ons gone for good	
-update file	
-update the app	
-update/add-ons of a ShadowMount game	
-updates/add-ons of ShadowMount games	
+update and add-ons gone for good	обновление и дополнения удалены безвозвратно
+update file	файл обновления
+update the app	обновить приложение
+update/add-ons of a ShadowMount game	обновление и дополнения игры ShadowMount
+updates/add-ons of ShadowMount games	обновления и дополнения игр ShadowMount
 upload again	Загрузить повторно
 uploaded by you – upload again	Загружено вами - загрузить повторно
 via Netflix	через Netflix
@@ -1512,7 +1512,7 @@ your ROMs and cheats
 your Windows environment with Steam sign-in and games	
 your Windows games, keys and saves	
 your data – gone for good	Ваши данные - удаление безвозвратно
-your downloaded movies and shows	
+your downloaded movies and shows	загруженные вами фильмы и сериалы
 your game backups (LZ4-Game-Compressor)	
 your game patches and their backups	
 your game – gone for good	Ваша игра - удаление безвозвратно

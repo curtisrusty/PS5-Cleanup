@@ -211,6 +211,28 @@ bool txt_enthaelt(const char *s, const char *t) { return strstr(s, t) != NULL; }
 int  txt_index(const char *s, const char *t) { const char *p = strstr(s, t); return p ? (int)(p - s) : -1; }
 int  txt_letzter(const char *s, char c) { const char *p = strrchr(s, c); return p ? (int)(p - s) : -1; }
 
+void utf8_kopie(char *ziel, size_t n, const char *q)
+{
+    if (!n) return;
+    size_t l = strlen(q);
+    if (l < n) { memcpy(ziel, q, l + 1); return; }
+    if (n < 4) { ziel[0] = 0; return; }
+    size_t m = n - 4;                                                /* Platz für "…" (3 Byte) und das Ende */
+    while (m > 0 && ((unsigned char)q[m] & 0xC0) == 0x80) m--;      /* q[m] ist das erste nicht kopierte Byte: kein Folgebyte */
+    memcpy(ziel, q, m); memcpy(ziel + m, "…", 4);
+}
+/* Copy a UTF-8 prefix without adding display punctuation. */
+void utf8_kopie_roh(char *ziel, size_t n, const char *q)
+{
+    if (!n) return;
+    size_t m = strlen(q);
+    if (m >= n) {
+        m = n - 1;
+        while (m > 0 && ((unsigned char)q[m] & 0xC0) == 0x80) m--;
+    }
+    memcpy(ziel, q, m);
+    ziel[m] = 0;
+}
 uint32_t utf8_naechstes(const unsigned char **pp)
 {
     const unsigned char *p = *pp;

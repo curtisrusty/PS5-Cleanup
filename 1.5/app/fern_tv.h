@@ -260,7 +260,7 @@ static void fd_komplett(cJSON *t)
     const char *jn = kopf_jb_name();
     fj_s(x, "bleibt", VERB(fa, T("Laufwerkskopplung, Lizenzen und Konten, Systemsoftware", "Disc drive pairing, licenses and accounts, system software"),
                        jn ? VERB(fa, T(", Jailbreak ", ", jailbreak "), jn) : "", T(", der Bereich Jailbreak und alles auf dem USB-Laufwerk.", ", the jailbreak area and everything on the USB drive.")));
-    pthread_mutex_lock(&G.m); char ein[64]; snprintf(ein, sizeof ein, "%s", G.eingabe); pthread_mutex_unlock(&G.m);
+    pthread_mutex_lock(&G.m); char ein[64]; utf8_kopie_roh(ein, sizeof ein, G.eingabe); pthread_mutex_unlock(&G.m);
     fj_s(x, "eingabe", ein); fj_b(x, "passt", eingabe_passt()); fj_s(x, "wort", T("LÖSCHEN", "DELETE"));
     fd_speicher_danach(x, weg);
 }

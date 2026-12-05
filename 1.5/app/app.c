@@ -3267,25 +3267,41 @@ static void kachel_klein(int x, int y, int gr, const eintrag *f, int k, uint32_t
     symbol(f == &RESTE_ZEILE ? SYM_SONSTIGES : kat_symbol(k), x + gr / 4, y + gr / 4, gr / 2, k == 7 ? N_ORANGE : N_GRAU);
 }
 /* NEU 1.1 (Entwurf): Bild eines Eintrags - das Kachelbild, sonst ein Kürzel aus dem Namen auf einer Farbe ("PS5 Cleanup" -> "PC") */
+static bool kuerzel_buchstabe11(uint32_t c)
+{
+    return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') ||
+           (c >= '0' && c <= '9') || (c >= 0x410 && c <= 0x44F) || c == 0x401 || c == 0x451;
+}
+static int kuerzel_schreiben11(char *out, uint32_t c)
+{
+    if (c >= 'a' && c <= 'z') c -= 32;
+    if (c >= 0x430 && c <= 0x44F) c -= 32;
+    if (c == 0x451) c = 0x401;
+    if (c < 128) { out[0] = (char)c; return 1; }
+    out[0] = (char)(0xC0 | (c >> 6)); out[1] = (char)(0x80 | (c & 63)); return 2;
+}
 static const char *kuerzel11(const char *n)
 {
-    static char k[8]; int j = 0; bool neu = true;
-    for (const unsigned char *p = (const unsigned char *)(n ? n : ""); *p && j < 2; p++) {
-        unsigned char c = *p;
-        bool trenn = c == ' ' || c == '_' || c == '-' || c == '.' || c == '(' || c == '[' || c == '/';
-        if (trenn) { neu = true; continue; }
-        if (neu && ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9'))) { k[j++] = (char)(c >= 'a' && c <= 'z' ? c - 32 : c); }
+    static char k[8]; int j = 0, len = 0; bool neu = true;
+    const unsigned char *p = (const unsigned char *)(n ? n : "");
+    while (*p && j < 2) {
+        uint32_t c = utf8_naechstes(&p);
+        if (c == ' ' || c == '_' || c == '-' || c == '.' || c == '(' || c == '[' || c == '/') { neu = true; continue; }
+        if (neu && kuerzel_buchstabe11(c)) { len += kuerzel_schreiben11(k + len, c); j++; }
         neu = false;
     }
-    if (j == 1) {   /* ein Wort: die ersten beiden Buchstaben */
-        for (const unsigned char *p = (const unsigned char *)n; *p; p++) if ((*p >= 'A' && *p <= 'Z') || (*p >= 'a' && *p <= 'z') || (*p >= '0' && *p <= '9')) {
-            const unsigned char *q = p + 1;
-            if ((*q >= 'A' && *q <= 'Z') || (*q >= 'a' && *q <= 'z') || (*q >= '0' && *q <= '9')) { k[1] = (char)(*q >= 'a' && *q <= 'z' ? *q - 32 : *q); j = 2; }
-            break;
+    if (j == 1) {
+        p = (const unsigned char *)n;
+        while (*p) {
+            uint32_t c = utf8_naechstes(&p);
+            if (kuerzel_buchstabe11(c)) {
+                if (*p) { c = utf8_naechstes(&p); if (kuerzel_buchstabe11(c)) len += kuerzel_schreiben11(k + len, c); }
+                break;
+            }
         }
     }
-    k[j] = 0;
-    return j ? k : "?";
+    k[len] = 0;
+    return len ? k : "?";
 }
 static uint32_t kuerzel_farbe11(const char *n, int k)
 {
@@ -3466,7 +3482,7 @@ static void kasten_zeichnen(int x, int y, int w, int h, const eintrag *bild_f, i
     int platz = unten - ty, off = 0;
     if (inhalt > platz) {
         if (wer != kasten_wer) { kasten_wer = wer; kasten_seit = SDL_GetTicks(); }
-        off = lauf_versatz(kasten_seit, inhalt - platz + 8, 28, 3000);   /* 1.0.8 (4.7): langsam durchlaufen */
+        off = lauf_versatz(kasten_seit, inhalt - platz + 8, 28, SP_SPRACHE == SP_RU ? 6500 : 3000);   /* 1.0.8 (4.7): langsam durchlaufen */
         /* 1.5 (PS5-Test 03.12.2026, es/pt): Platz für Akzente über Großbuchstaben ("ELIMINARÁ", "EXCLUÍDO", "GELÖSCHT") - aber nie in den Kopf (Codex 593) */
         clip_y0 = ty - 14 > kopf_unten ? ty - 14 : kopf_unten; clip_y1 = unten + 6;
     }
@@ -4968,14 +4984,6 @@ static int rueckmeldung_kasten(int x, int y, int w, int max_h)
  * bei jedem Eintrag gesetzt). Ob ein Eintrag mit Fehler endete, zeigen die Zähler des Kerns - nur Anzeige, maßgeblich bleibt das Protokoll.
  * Fertig: "X frei geräumt", die Meldung des Kerns, Karten "Übrig geblieben", "Protokoll" und "Rückmeldung" (QR), Knöpfe Beenden / Neu starten. */
 /* Codex-Prüfung 91: in einen festen Puffer kopieren - nie mitten in einem UTF-8-Zeichen abschneiden; gekürzt endet es mit "…" */
-static void utf8_kopie(char *ziel, size_t n, const char *q)
-{
-    size_t l = strlen(q);
-    if (l < n) { memcpy(ziel, q, l + 1); return; }
-    size_t m = n - 4;                                                /* Platz für "…" (3 Byte) und das Ende */
-    while (m > 0 && ((unsigned char)q[m] & 0xC0) == 0x80) m--;      /* q[m] ist das erste nicht kopierte Byte: kein Folgebyte */
-    memcpy(ziel, q, m); memcpy(ziel + m, "…", 4);
-}
 typedef struct { const eintrag *f; char name[200]; long long b; bool hat_b; int zustand; bool haupt; } lz_zeile;   /* haupt: NEU 1.1 - Kachel/Spiel, mit Bild */   /* zustand: 0 läuft, 1 erledigt, 2 Fehler, 3 unverändert */
 #define LZ_MAX 4   /* höchstens drei erledigte und der laufende */
 static lz_zeile lz[LZ_MAX]; static int lz_n = 0, lz_nr = 0, lz_fehler = 0, lz_unv = 0;
@@ -6275,7 +6283,7 @@ static void taste_komplett11(int t)
     else if (t == T_DREIECK) {
         if (!eingabe_passt()) tastatur_auf();
         else {
-            pthread_mutex_lock(&G.m); snprintf(KB.wort, sizeof KB.wort, "%s", G.eingabe); pthread_mutex_unlock(&G.m);
+            pthread_mutex_lock(&G.m); utf8_kopie_roh(KB.wort, sizeof KB.wort, G.eingabe); pthread_mutex_unlock(&G.m);
             KB.auto_an = true; memcpy(KB.auto_leeren, KB.leeren, sizeof KB.leeren);
             kv_da = false; komplett_vorschau_holen(); KB.auto_voll = kv_voll;
             KB.auto_gezeigt = 0; for (int o = ORT_INTERN; o <= ORT_USB; o++) if (o == ORT_INTERN || KB.leeren[o]) KB.auto_gezeigt += kv_wahl[o].bytes;   /* 1.1 (Codex-Prüfung 345): Größen nicht alle bekannt - die Abschlussfrage wird gezeigt */
@@ -6409,7 +6417,7 @@ static void *upd_lade_faden(void *x)
         else {   /* NEU 1.1 (PS5-Test 15.11.2026): der wirkliche Name (auch _2 ..) und ob sie schon da lag */
             ziel = VERB(a, wo, g2[0] ? VERB(a, " (", g2, ")") : "");
             UPD.schon_da = da;
-            const char *sl = strrchr(wo, '/'); snprintf(UPD.datei, sizeof UPD.datei, "%s", sl ? sl + 1 : wo);
+            const char *sl = strrchr(wo, '/'); utf8_kopie_roh(UPD.datei, sizeof UPD.datei, sl ? sl + 1 : wo);
             /* NEU 1.3: ehrlich sagen, was mit der alten Version ist - "gelöscht" nur, wenn das Löschen wirklich geklappt hat */
             if (weg) snprintf(UPD.altinfo, sizeof UPD.altinfo, T(" Die alte Version ist gelöscht: %s.", " The old version has been deleted: %s."), alt);
             else if (alt[0] && strcmp(alt, wo)) snprintf(UPD.altinfo, sizeof UPD.altinfo, T(" Die alte Version bleibt daneben: %s.", " The old version stays next to it: %s."), alt);
