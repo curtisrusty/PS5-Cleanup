@@ -6989,7 +6989,7 @@ static char *fd_zustand_json(void)
         if (loeschseite) {
             lz_nachfuehren();
             int nr = lf_jetzt.nr, n = lf_jetzt.n; bool sim = K->simulation, durch = n > 0 && nr >= n && !A.anhaltbar;
-            fj_s(x, "titel", sim ? T("Simulation läuft …", "Simulation running …") : durch ? T3("Fast fertig …", "Almost done …", "Почти готово …") : T3("Wird gelöscht …", "Deleting …", "Удаление …"));
+            fj_s(x, "titel", sim ? T3("Simulation läuft …", "Simulation running …", "Симуляция …") : durch ? T3("Fast fertig …", "Almost done …", "Почти готово …") : T3("Wird gelöscht …", "Deleting …", "Удаление …"));
             fj_n(x, "nr", nr); fj_n(x, "n", n);
             { const char *sw = sim ? NULL : sony_warte_text(); if (sw) fj_s(x, "warte", sw); }   /* NEU 1.4 */
             if (n > 0) { fj_s(x, "frei_l", sim ? T3("Würde frei geräumt", "Would be freed", "Будет освобождено (симуляция)") : T3("Bisher frei geräumt", "Freed so far", "Уже освобождено")); fj_s(x, "frei", groesse_von(fa, lf_jetzt.frei, lf_jetzt.gesamt < 0 && lf_jetzt.frei > 0)); }
@@ -7060,16 +7060,16 @@ static char *fd_zustand_json(void)
             }
             const char *sub = VERB(fa, a_fmt(fa, "%d", nges), EINTRAEGE(nges));
             if (A.GROSS.Bytes > 0) sub = VERB(fa, sub, " · ", groesse_von(fa, A.GROSS.Bytes, A.GROSS.Gekappt), T3(" werden frei", " will be freed", " будет освобождено"));
-            if (tippen_aktiv()) sub = VERB(fa, T("Vollständige Bereinigung · ", "Full cleanup · "), sub);
+            if (tippen_aktiv()) sub = VERB(fa, T3("Vollständige Bereinigung · ", "Full cleanup · ", "Полная очистка · "), sub);
             fj_s(x, "sub", sub); if (A.GROSS.Bytes > 0) fj_s(x, "gross_t", groesse_von(fa, A.GROSS.Bytes, A.GROSS.Gekappt));
             b_hinweis hw[16]; int nh = bestaetigen_hinweise(hw, 16);
             cJSON *h = cJSON_AddArrayToObject(x, "hinweise");
             for (int i = 0; i < nh; i++) { cJSON *z = cJSON_CreateObject(); fj_s(z, "t", hw[i].t); fj_s(z, "c", hw[i].f == N_ROT ? "r" : hw[i].f == N_GELB ? "y" : "d"); cJSON_AddItemToArray(h, z); }
-            if (jb_gew) fj_s(x, "jb", T("Jailbreak-Einstieg ausgewählt", "Jailbreak entry selected")); else if (jb_da) fj_s(x, "jb_bleibt", T("Jailbreak bleibt (nicht ausgewählt)", "Jailbreak stays (not selected)"));
+            if (jb_gew) fj_s(x, "jb", T3("Jailbreak-Einstieg ausgewählt", "Jailbreak entry selected", "Точка входа джейлбрейка выбрана")); else if (jb_da) fj_s(x, "jb_bleibt", T3("Jailbreak bleibt (nicht ausgewählt)", "Jailbreak stays (not selected)", "Джейлбрейк сохраняется (не выбран)"));
             {   /* NEU 1.1 (Entwurf BrowserBestaetigen): "Bleibt unangetastet" und "Speicher danach" wie am Fernseher */
                 const char *bl = VERB(fa, T("Laufwerkskopplung, Lizenzen und Konten, Systemsoftware", "Disc drive pairing, licenses and accounts, system software"));
                 if (jb_da && !jb_gew) { const char *jn = kopf_jb_name(); bl = VERB(fa, bl, ", ", jn && jn[0] ? VERB(fa, "Jailbreak ", jn) : "Jailbreak"); }
-                fj_s(x, "bleibt", VERB(fa, bl, T(" und alles nicht Angehakte.", " and everything not ticked.")));
+                fj_s(x, "bleibt", VERB(fa, bl, T3(" und alles nicht Angehakte.", " and everything not ticked.", " и всё, что не отмечено.")));
                 long long weg[4] = { 0, 0, 0, 0 };
                 for (int i = 0; i < K->Funde.n; i++) {
                     eintrag *f = K->Funde.e[i]; if (!f->Wahl || f->Gesperrt) continue;
@@ -7091,9 +7091,9 @@ static char *fd_zustand_json(void)
             bool sim = K->simulation; const char *gt = groesse_von(fa, A.rm_frei.Bytes, A.rm_frei.Gekappt);
             fj_s(x, "gross", sim ? VERB(fa, gt, T3(" würden frei", " would be freed", " было бы освобождено")) : VERB(fa, gt, T3(" frei geräumt", " freed", " освобождено")));
             fj_b(x, "ok", fok); fj_s(x, "kopf", fk); fj_s(x, "frei", ff); fj_s(x, "sm", fs);
-            const char *rt = kern_rest_text(K, fa); fj_s(x, "rest", (fok && !rt[0]) ? "" : rt[0] ? rt : T("Nicht alles – was übrig ist, steht im Protokoll.", "Not everything – the log shows what is left."));
+            const char *rt = kern_rest_text(K, fa); fj_s(x, "rest", (fok && !rt[0]) ? "" : rt[0] ? rt : T3("Nicht alles – was übrig ist, steht im Protokoll.", "Not everything – the log shows what is left.", "Не всё удалено — остатки указаны в журнале."));
             const char *wo = protokoll_wo(), *pd = A.protokoll_datei ? A.protokoll_datei : "", *dp = strchr(pd, ':');
-            fj_s(x, "prot", wo[0] ? VERB(fa, T("Gespeichert ", "Saved "), wo) : T("Nur in der Protokoll-Ansicht", "Only in the log view")); if (wo[0] && dp) fj_s(x, "prot_wo", dp + 2);
+            fj_s(x, "prot", wo[0] ? VERB(fa, T3("Gespeichert ", "Saved ", "Сохранено: "), wo) : T3("Nur in der Protokoll-Ansicht", "Only in the log view", "Только в окне журнала")); if (wo[0] && dp) fj_s(x, "prot_wo", dp + 2);
             rueckmeldung r = rueckmeldung_daten(); fj_s(x, "rueckmeldung", rueckmeldung_link(fa, &r));
             fj_b(x, "sim", sim);
             {   /* NEU 1.1 (Entwurf BrowserFertig): dieselbe Ergebnisliste und Überschrift wie am Fernseher (schirm_fertig) */
@@ -7315,7 +7315,7 @@ static void fd_befehl(const cJSON *j)
         if (liste && k >= 1 && k <= KAT_ANZ) {
             int n = bereich_anzahl(k);
             if (n > 0 && ablauf_bereich_nur_einzeln(&A, k) && ablauf_bereich_zustand(&A, k) == 0)
-                kurz(T("Hier nur einzeln wählbar: die Einträge einzeln anhaken.", "Individually only here: tick the entries one by one."));
+                kurz(T3("Hier nur einzeln wählbar: die Einträge einzeln anhaken.", "Individually only here: tick the entries one by one.", "Здесь можно выбирать только отдельные элементы."));
             else if (n > 0) ablauf_bereich_setzen(&A, k, ablauf_bereich_zustand(&A, k) != 2);
         }
     }
@@ -7335,8 +7335,8 @@ static void fd_befehl(const cJSON *j)
         /* NEU 1.1 (Entwurf BrowserBestaetigen): im Browser bestätigt der Haken "Ich habe geprüft, was gelöscht wird" statt des Haltens */
         bool geprueft = jja(j, "geprueft");
         if (bestaetigen_aktiv() && ja && (!(jja(j, "gehalten") || geprueft) || SDL_GetTicks() - dlg_seit < HALTEN_MS)) {
-            kurz(geprueft ? T("Bitte erst in Ruhe prüfen, was gelöscht wird – dann noch einmal „Jetzt löschen“.", "Please check what will be deleted first – then press 'Delete now' again.")
-                          : T("Zum Löschen „Löschen“ gedrückt halten, bis der Kreis voll ist.", "To delete, hold 'Delete' until the circle is full.")); return; }
+            kurz(geprueft ? T3("Bitte erst in Ruhe prüfen, was gelöscht wird – dann noch einmal „Jetzt löschen“.", "Please check what will be deleted first – then press 'Delete now' again.", "Сначала проверьте список удаления, затем снова нажмите «Удалить сейчас».")
+                          : T3("Zum Löschen „Löschen“ gedrückt halten, bis der Kreis voll ist.", "To delete, hold 'Delete' until the circle is full.", "Для удаления удерживайте «Удалить» до заполнения круга.")); return; }
         fd_antworten(nr, D_WAHL, ja, false, NULL);
     }
     else if (!strcmp(b, "eingabe")) {   /* LÖSCHEN eintippen (vollständige Bereinigung) bzw. eine Texteingabe */
@@ -7360,7 +7360,7 @@ static void fd_befehl(const cJSON *j)
     }
     else if (!strcmp(b, "abbrechen")) { if (G.beschaeftigt && G.art == D_KEINER && A.abbrechbar && !K->abbruch) { K->abbruch = true; ui_stand(NULL, T("Breche ab ...", "Cancelling ..."), ABLAUF_BALKEN_GLEICH); } }
     else if (!strcmp(b, "anhalten")) { if (A.loescht && A.anhaltbar && G.art == D_KEINER && !anhalten_gewuenscht && ablauf_loeschen_anhalten(&A)) { anhalten_gewuenscht = true; kurz(T3("Wird nach diesem Eintrag angehalten.", "Stopping after this entry.", "Остановка после этого элемента.")); } }
-    else if (!strcmp(b, "beenden")) { if (frei && !A.loescht) { ui_log(NULL, T("PS5 Cleanup beendet sich (im Browser gewählt).", "PS5 Cleanup quits (chosen in the browser).")); laeuft = false; } }
+    else if (!strcmp(b, "beenden")) { if (frei && !A.loescht) { ui_log(NULL, T3("PS5 Cleanup beendet sich (im Browser gewählt).", "PS5 Cleanup quits (chosen in the browser).", "PS5 Cleanup завершает работу (команда из браузера).")); laeuft = false; } }
 }
 static bool fern_befehl_neu;   /* NEU 1.3: in diesem Durchlauf kam ein Befehl - der neue Stand geht vor dem Zeichnen hinaus */
 static void fern_befehle(void)   /* aus der Hauptschleife */
