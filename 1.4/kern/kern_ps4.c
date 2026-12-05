@@ -153,15 +153,15 @@ bool kern_ps4_geschuetzt(kern *k, const char *p, const char **grund)
             for (int j = 0; j < 5 && !drin; j++) if (txt_beginnt(teile[j], vor)) drin = true;
             for (int j = 0; j < s->lizenzen.n && !drin; j++) if (txt_beginnt(VERB(A, "/user/license/", s->lizenzen.e[j]), vor)) drin = true;
             if (drin) {
-                *grund = VERB(A, T("enthält das installierte PS4-Spiel ", "contains the installed PS4 game "), s->name, " (", s->id, ", ", kern_ps4_ort_text(s->ort),
-                              T(") – das Spiel selbst ist nicht gewählt", ") – the game itself is not selected"));
+                *grund = VERB(A, T3("enthält das installierte PS4-Spiel ", "contains the installed PS4 game ", "содержит установленную игру PS4 "), s->name, " (", s->id, ", ", kern_ps4_ort_text(s->ort),
+                              T3(") – das Spiel selbst ist nicht gewählt", ") – the game itself is not selected", ") — сама игра не выбрана"));
                 return true;
             }
         }
         if (k->PS4_UNKLAR) {
             static const char *const ORTE_PS4[] = { "/user/app/", "/user/patch/", "/user/addcont/", "/user/license/", "/user/appmeta/", M2 "/user/app/", USB_ERW "/user/app/", NULL };
             for (int j = 0; ORTE_PS4[j]; j++) if (txt_beginnt(ORTE_PS4[j], vor)) {
-                *grund = T("enthält Ordner der PS4-Spiele – die PS4-Spiele ließen sich nicht erfassen, darum bleibt es", "contains folders of the PS4 games – the PS4 games could not be listed, so it stays");
+                *grund = T3("enthält Ordner der PS4-Spiele – die PS4-Spiele ließen sich nicht erfassen, darum bleibt es", "contains folders of the PS4 games – the PS4 games could not be listed, so it stays", "содержит папки игр PS4 — не удалось получить список игр PS4, поэтому данные сохраняются");
                 return true;
             }
         }
@@ -180,30 +180,30 @@ bool kern_ps4_geschuetzt(kern *k, const char *p, const char **grund)
         bool gewaehlt = false;
         for (int i = 0; i < k->PS4_WEG.n; i++) { htreffer t = h_mt(A, k->PS4_WEG.e[i].k, "\\|(CUSA\\d{5})$"); if (t.ok && !strcmp(t.gr[1], id) && (!basis || txt_beginnt(k->PS4_WEG.e[i].k, VERB(A, basis, "|")))) gewaehlt = true; }
         if (gewaehlt) return false;
-        *grund = VERB(A, T("könnte zu einem installierten PS4-Spiel gehören (", "might belong to an installed PS4 game ("), id,
-                      T(") – die PS4-Spiele ließen sich nicht erfassen, darum bleibt es", ") – the PS4 games could not be listed, so it stays"));
+        *grund = VERB(A, T3("könnte zu einem installierten PS4-Spiel gehören (", "might belong to an installed PS4 game (", "может относиться к установленной игре PS4 ("), id,
+                      T3(") – die PS4-Spiele ließen sich nicht erfassen, darum bleibt es", ") – the PS4 games could not be listed, so it stays", ") — не удалось получить список игр PS4, поэтому данные сохраняются"));
         return true;
     }
     if (!installiert || alle_weg) return false;
-    *grund = VERB(A, T("gehört zum installierten PS4-Spiel ", "belongs to the installed PS4 game "), wer->name, " (", wer->id, ", ", kern_ps4_ort_text(wer->ort),
-                  T(") – das Spiel selbst ist nicht gewählt", ") – the game itself is not selected"));
+    *grund = VERB(A, T3("gehört zum installierten PS4-Spiel ", "belongs to the installed PS4 game ", "относится к установленной игре PS4 "), wer->name, " (", wer->id, ", ", kern_ps4_ort_text(wer->ort),
+                  T3(") – das Spiel selbst ist nicht gewählt", ") – the game itself is not selected", ") — сама игра не выбрана"));
     return true;
 }
 
 const char *kern_ps4_zeile(arena *a, const ps4_spiel *s)
 {
     const char *z = VERB(a, s->name, " (", s->id, ") – ", kern_ps4_ort_text(s->ort), " – ");
-    if (s->unklar) z = VERB(a, z, T("Inhalt nicht eindeutig (gilt als installiert)", "contents unclear (treated as installed)"));
+    if (s->unklar) z = VERB(a, z, T3("Inhalt nicht eindeutig (gilt als installiert)", "contents unclear (treated as installed)", "содержимое не определено (считается установленным)"));
     else if (s->app_da) z = VERB(a, z, kern_groesse_text(a, s->app_bytes));
-    else if (s->p4m) z = VERB(a, z, T("nur leerer Ordner – über ps4mount eingebunden, aber nicht eingehängt (ps4mount läuft nicht; die Daten sind nicht verloren)",
-                                     "empty folder only – set up via ps4mount but not mounted (ps4mount is not running; the data is not lost)"));
-    else z = VERB(a, z, T("Installationsdaten FEHLEN (nur leerer Ordner)", "installation data MISSING (empty folder only)"));
+    else if (s->p4m) z = VERB(a, z, T3("nur leerer Ordner – über ps4mount eingebunden, aber nicht eingehängt (ps4mount läuft nicht; die Daten sind nicht verloren)",
+                                     "empty folder only – set up via ps4mount but not mounted (ps4mount is not running; the data is not lost)", "только пустая папка — настроена через ps4mount, но не смонтирована (ps4mount не запущен; данные не потеряны)"));
+    else z = VERB(a, z, T3("Installationsdaten FEHLEN (nur leerer Ordner)", "installation data MISSING (empty folder only)", "Установочные данные ОТСУТСТВУЮТ (только пустая папка)"));
     if (s->patch_da) z = VERB(a, z, " – Update ", s->version[0] ? s->version : "", " ", kern_groesse_text(a, s->patch_bytes));
     else if (s->version[0]) z = VERB(a, z, " – Version ", s->version);
     if (s->dlc > 0) z = VERB(a, z, " – ", a_fmt(a, "%d", s->dlc), T(" Zusatzinhalt(e)", " add-on(s)"));
-    z = VERB(a, z, " – ", s->lizenzen.n == 0 ? T("keine Lizenzdatei", "no license file") : s->fake ? T("Fake-Lizenz", "fake license") : T("Lizenz", "license"));
-    if (s->eingetragen == 1) z = VERB(a, z, T(" – im Menü", " – in the menu"));
-    else if (s->eingetragen == 0) z = VERB(a, z, T(" – NICHT im Menü eingetragen", " – NOT registered in the menu"));
+    z = VERB(a, z, " – ", s->lizenzen.n == 0 ? T3("keine Lizenzdatei", "no license file", "нет файла лицензии") : s->fake ? T3("Fake-Lizenz", "fake license", "поддельная лицензия") : T3("Lizenz", "license", "лицензия"));
+    if (s->eingetragen == 1) z = VERB(a, z, T3(" – im Menü", " – in the menu", " — в меню"));
+    else if (s->eingetragen == 0) z = VERB(a, z, T3(" – NICHT im Menü eingetragen", " – NOT registered in the menu", " — НЕ зарегистрировано в меню"));
     return z;
 }
 
@@ -213,20 +213,20 @@ const char *kern_rest_text(kern *k, arena *a)
 {
     const char *t = "";
     if (k->GEISTER.n > 0)
-        t = VERB(a, T("Diese Einträge bleiben im PS5-Menü sichtbar: ", "These entries stay visible in the PS5 menu: "), sl_join(a, &k->GEISTER, ", "),
-                 T(". PS5 Cleanup lässt sie unverändert.", ". PS5 Cleanup leaves them unchanged."));
+        t = VERB(a, T3("Diese Einträge bleiben im PS5-Menü sichtbar: ", "These entries stay visible in the PS5 menu: ", "Эти записи останутся видимыми в меню PS5: "), sl_join(a, &k->GEISTER, ", "),
+                 T3(". PS5 Cleanup lässt sie unverändert.", ". PS5 Cleanup leaves them unchanged.", ". PS5 Cleanup оставляет их без изменений."));
     else if (!k->SONY)
-        t = T("Kacheln gelöschter Einträge können im PS5-Menü sichtbar bleiben. PS5 Cleanup lässt sie unverändert.",
-              "Tiles of deleted entries can stay visible in the PS5 menu. PS5 Cleanup leaves them unchanged.");
+        t = T3("Kacheln gelöschter Einträge können im PS5-Menü sichtbar bleiben. PS5 Cleanup lässt sie unverändert.",
+              "Tiles of deleted entries can stay visible in the PS5 menu. PS5 Cleanup leaves them unchanged.", "Плитки удалённых записей могут остаться в меню PS5. PS5 Cleanup оставляет их без изменений.");
     /* NEU 1.0.8 (PS5-Test 07.11.2026 15:55: Sony lehnte drei PS4-Spiele ab, hier stand trotzdem "Einbindung ... nicht eindeutig"): in
      * UNVERAENDERT landet alles, was unverändert blieb, aus jedem Grund (Sony lehnt ab, unklare Einbindung, Spielstand, Kachel bleibt) -
      * den Grund nennt die Zeile des Eintrags im Protokoll */
     if (k->UNVERAENDERT.n > 0)
-        t = VERB(a, t, t[0] ? " " : "", T("Unverändert gelassen (den Grund nennt das Protokoll beim Eintrag): ", "Left unchanged (the log gives the reason at each entry): "),
+        t = VERB(a, t, t[0] ? " " : "", T3("Unverändert gelassen (den Grund nennt das Protokoll beim Eintrag): ", "Left unchanged (the log gives the reason at each entry): ", "Оставлено без изменений (причина указана в журнале для каждой записи): "),
                  sl_join(a, &k->UNVERAENDERT, ", "), ".");
     if (!t[0]) return "";
     /* da_Chris86 02.11.2026 15:54: "Den Risikoweg mit der Datenbank gehen wir nie wieder" - kein Wort mehr zum Neuaufbau (er löscht
      * installierte PS4-Spiele); statt dessen das Protokoll an uns schicken. */
-    t = VERB(a, t, T(" Bitte schick uns das Protokoll (Rückmeldung in der App oder GitHub), damit wir das beheben können.", " Please send us the log (feedback in the app or GitHub) so we can fix this."));   /* da_Chris86 21.11.2026: kein psxtools.de - nur GitHub oder Rückmeldung */
+    t = VERB(a, t, T3(" Bitte schick uns das Protokoll (Rückmeldung in der App oder GitHub), damit wir das beheben können.", " Please send us the log (feedback in the app or GitHub) so we can fix this.", " Отправьте нам журнал (через обратную связь в приложении или GitHub), чтобы мы могли исправить проблему."));   /* da_Chris86 21.11.2026: kein psxtools.de - nur GitHub oder Rückmeldung */
     return t;
 }

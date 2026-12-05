@@ -80,7 +80,7 @@ void kern_privat_markieren(kern *k)
     kern_melde(k, VERB(A, T("Private Daten von Programmen gefunden (nur das Programm selbst darf hinein) – PS5 Cleanup liest sie kurz als dessen Benutzer, so wie das Programm selbst (",
                             "Private data of apps found (only the app itself may open it) – PS5 Cleanup reads it briefly as the app's user, like the app itself ("),
                        a_fmt(A, "%d", orte + mehr), "):"));
-    for (int i = 0; i < n; i++) if (l[i].art == 'L') kern_melde(k, VERB(A, "   ", l[i].pfad, a_fmt(A, T("  (Besitzer-Kennung %u)", "  (owner id %u)"), l[i].uid)));
+    for (int i = 0; i < n; i++) if (l[i].art == 'L') kern_melde(k, VERB(A, "   ", l[i].pfad, a_fmt(A, T3("  (Besitzer-Kennung %u)", "  (owner id %u)", "  (ID владельца %u)"), l[i].uid)));
     if (mehr > 0) kern_melde(k, VERB(A, T("   ... und ", "   ... and "), a_fmt(A, "%d", mehr), T(" weitere", " more")));
 }
 
@@ -99,16 +99,16 @@ void kern_privat_nachher(kern *k, const pliste *gewaehlt)
             bool gew = false;
             for (int g = 0; g < gewaehlt->n && !gew; g++) { const eintrag *f = gewaehlt->e[g]; if (f->Privat && hat_privat(f, &l[i], 1)) gew = true; }
             if (!gew) continue;
-            if (!kopf) { kern_melde(k, T("SIMULATION: Diese privaten Daten würden als Benutzer des Programms gelöscht:", "SIMULATION: this private data would be deleted as the app's user:")); kopf = true; }
-            kern_melde(k, VERB(A, "   ", l[i].pfad, a_fmt(A, T("  (Besitzer-Kennung %u)", "  (owner id %u)"), l[i].uid)));
+            if (!kopf) { kern_melde(k, T3("SIMULATION: Diese privaten Daten würden als Benutzer des Programms gelöscht:", "SIMULATION: this private data would be deleted as the app's user:", "СИМУЛЯЦИЯ: эти приватные данные были бы удалены от имени пользователя приложения:")); kopf = true; }
+            kern_melde(k, VERB(A, "   ", l[i].pfad, a_fmt(A, T3("  (Besitzer-Kennung %u)", "  (owner id %u)", "  (ID владельца %u)"), l[i].uid)));
         }
         return;
     }
     bool kopf = false;
     for (int i = 0; i < n; i++) {
         if (l[i].art != 'W') continue;
-        if (!kopf) { kern_melde(k, T("Als Benutzer des Programms gelöscht (private Daten):", "Deleted as the app's user (private data):")); kopf = true; }
-        kern_melde(k, VERB(A, "   ", l[i].pfad, a_fmt(A, T("  (Besitzer-Kennung %u, %d Schritte)", "  (owner id %u, %d steps)"), l[i].uid, l[i].n)));
+        if (!kopf) { kern_melde(k, T3("Als Benutzer des Programms gelöscht (private Daten):", "Deleted as the app's user (private data):", "Удалено от имени пользователя приложения (приватные данные):")); kopf = true; }
+        kern_melde(k, VERB(A, "   ", l[i].pfad, a_fmt(A, T3("  (Besitzer-Kennung %u, %d Schritte)", "  (owner id %u, %d steps)", "  (ID владельца %u, шагов: %d)"), l[i].uid, l[i].n)));
     }
     kern_privat_neu(k);   /* gemeldet - ein weiterer Lauf ohne neue Suche nennt nur seine eigenen Schritte */
 }

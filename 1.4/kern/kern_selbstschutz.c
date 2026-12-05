@@ -216,14 +216,14 @@ const char *kern_selbstschutz_hinweis(kern *k, bool komplett)
     if (!k->SCHUTZ.aktiv) return "";
     if (komplett) {
         if (k->SCHUTZ.unsicher)
-            return T("PS5 Cleanup bleibt während der Bereinigung erhalten und wird ganz zum Schluss entfernt. Weil nicht sicher feststellbar war, wo PS5 Cleanup liegt, sind alle Homebrew-Daten gesperrt.",
-                     "PS5 Cleanup stays during the cleanup and is removed at the very end. Because it could not be determined for sure where PS5 Cleanup is located, all homebrew data is locked.");
-        return T("PS5 Cleanup bleibt während der Bereinigung erhalten und wird ganz zum Schluss entfernt.", "PS5 Cleanup stays during the cleanup and is removed at the very end.");
+            return T3("PS5 Cleanup bleibt während der Bereinigung erhalten und wird ganz zum Schluss entfernt. Weil nicht sicher feststellbar war, wo PS5 Cleanup liegt, sind alle Homebrew-Daten gesperrt.",
+                     "PS5 Cleanup stays during the cleanup and is removed at the very end. Because it could not be determined for sure where PS5 Cleanup is located, all homebrew data is locked.", "PS5 Cleanup сохраняется во время очистки и удаляется в самом конце. Поскольку не удалось точно определить расположение PS5 Cleanup, все данные homebrew заблокированы.");
+        return T3("PS5 Cleanup bleibt während der Bereinigung erhalten und wird ganz zum Schluss entfernt.", "PS5 Cleanup stays during the cleanup and is removed at the very end.", "PS5 Cleanup сохраняется во время очистки и удаляется в самом конце.");
     }
     if (k->SCHUTZ.unsicher)
-        return T("PS5 Cleanup bleibt während der Bereinigung erhalten. Am Ende fragt es, ob es sich auch selbst entfernen soll. Weil nicht sicher feststellbar war, wo PS5 Cleanup liegt, sind alle Homebrew-Daten gesperrt.",
-                 "PS5 Cleanup stays during the cleanup. At the end it asks whether to remove itself too. Because it could not be determined for sure where PS5 Cleanup is located, all homebrew data is locked.");
-    return T("PS5 Cleanup bleibt während der Bereinigung erhalten. Am Ende fragt es, ob es sich auch selbst entfernen soll.", "PS5 Cleanup stays during the cleanup. At the end it asks whether to remove itself too.");
+        return T3("PS5 Cleanup bleibt während der Bereinigung erhalten. Am Ende fragt es, ob es sich auch selbst entfernen soll. Weil nicht sicher feststellbar war, wo PS5 Cleanup liegt, sind alle Homebrew-Daten gesperrt.",
+                 "PS5 Cleanup stays during the cleanup. At the end it asks whether to remove itself too. Because it could not be determined for sure where PS5 Cleanup is located, all homebrew data is locked.", "PS5 Cleanup сохраняется во время очистки. В конце появится запрос на удаление самого приложения. Поскольку не удалось точно определить его расположение, все данные homebrew заблокированы.");
+    return T3("PS5 Cleanup bleibt während der Bereinigung erhalten. Am Ende fragt es, ob es sich auch selbst entfernen soll.", "PS5 Cleanup stays during the cleanup. At the end it asks whether to remove itself too.", "PS5 Cleanup сохраняется во время очистки. В конце появится запрос на удаление самого приложения.");
 }
 
 /* NEU 1.0.10 (Rückmeldung, Meldung 10.11.2026 10:27: "Nicht geprüfte Ordner: 311" - aber wo und warum?): die nicht lesbaren Ordner der
