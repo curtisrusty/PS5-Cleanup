@@ -1098,7 +1098,7 @@ static void az_schirm_loeschen(const cJSON *tv)   /* wie schirm_loeschen */
     const cJSON *x = az_o(tv, "lo"), *zs = az_o(x, "z");
     hintergrund11();
     bool sim = az_b(x, "sim");
-    seite11_titel = sim ? T("Simulation läuft", "Simulation running") : T("Wird gelöscht", "Deleting");
+    seite11_titel = sim ? T3("Simulation läuft", "Simulation running", "Выполняется симуляция") : T3("Wird gelöscht", "Deleting", "Удаление");
     kopf_neu11(3, NULL);
     double p = az_d(tv, "p", 0); bool unb = az_b(tv, "unb");
     int nr = az_n(x, "nr", 0), n = az_n(x, "n", 0), lz_an = cJSON_GetArraySize(zs);
@@ -1114,17 +1114,17 @@ static void az_schirm_loeschen(const cJSON *tv)   /* wie schirm_loeschen */
         else ring_teil(cx, cy, 177.5f, 25, pz / 100.f, S_TUERKIS);
         kreis(cx, cy, 165, 0x161E28);
         text_mitte(cx, cy + 30, 3, 96, S_TEXT_W, nr == 0 ? "…" : a_fmt(fa, "%d %%", pz));
-        text_mitte(cx, cy + 78, 0, 28, S_GRAU, nr > 0 ? a_fmt(fa, T("%d von %d Schritten", "%d of %d steps"), nr, n) : T("wird vorbereitet …", "preparing …"));
+        text_mitte(cx, cy + 78, 0, 28, S_GRAU, nr > 0 ? a_fmt(fa, T3("%d von %d Schritten", "%d of %d steps", "%d из %d шагов"), nr, n) : T3("wird vorbereitet …", "preparing …", "Подготовка …"));
         const cJSON *le = lz_an > 0 ? cJSON_GetArrayItem(zs, lz_an - 1) : NULL;
         const char *jetzt = le && az_n(le, "z", 1) == 0 ? az_s(le, "n") : "";
         if (jetzt[0]) {
             text_mitte(cx, cy + 190 + 32 + 40, 3, 34, S_TEXT_W, kuerzen_still(3, 34, jetzt, lw - 80));
             const char *sw = az_s(x, "w");   /* NEU 1.4: wartet auf Sony (fern_tv.h) */
-            text_mitte(cx, cy + 190 + 32 + 40 + 40, 0, 26, sw[0] ? S_GOLD_T : S_GRAU, sw[0] ? kuerzen_still(0, 26, sw, lw - 80) : sim ? T("wird geprüft …", "being checked …") : T("wird gelöscht …", "being deleted …"));
+            text_mitte(cx, cy + 190 + 32 + 40 + 40, 0, 26, sw[0] ? S_GOLD_T : S_GRAU, sw[0] ? kuerzen_still(0, 26, sw, lw - 80) : sim ? T3("wird geprüft …", "being checked …", "Проверка …") : T3("wird gelöscht …", "being deleted …", "Удаление …"));
         }
     }
     karte11(rx, y0, rw, unten - y0, 20);
-    text_gesperrt(rx + 32, y0 + 32 + 22, 1, 24, S_GRAU2, T("ABLAUF", "PROGRESS"), .14f);
+    text_gesperrt(rx + 32, y0 + 32 + 22, 1, 24, S_GRAU2, T3("ABLAUF", "PROGRESS", "ХОД ОПЕРАЦИИ"), .14f);
     int rest = n - nr; if (rest < 0) rest = 0;
     int zeilen_n = lz_an + (rest > 0 ? 1 : 0), zy = y0 + 32 + 22 + 24, zh = 90;
     for (int i = 0; i < zeilen_n; i++) {
@@ -1151,22 +1151,22 @@ static void az_schirm_loeschen(const cJSON *tv)   /* wie schirm_loeschen */
             uint32_t f = zu == 1 ? S_GRUEN : zu == 2 ? N_ROT : S_GRAU2;
             kreis(sx, cy, 19, f); symbol(zu == 1 ? SYM_HAKEN : zu == 2 ? SYM_WARNUNG : SYM_INFO, sx - 13, cy - 13, 26, 0x06261C);
         }
-        const char *zt = wartet ? T("wartet", "waiting") : laeuft ? T("läuft …", "running …") : zu == 1 ? (sim ? T("geprüft", "checked") : T("gelöscht", "deleted"))
-                       : zu == 2 ? T("Fehler", "error") : T("unverändert", "unchanged");
+        const char *zt = wartet ? T3("wartet", "waiting", "ожидание") : laeuft ? T3("läuft …", "running …", "выполняется …") : zu == 1 ? (sim ? T3("geprüft", "checked", "проверено") : T3("gelöscht", "deleted", "удалено"))
+                       : zu == 2 ? T3("Fehler", "error", "ошибка") : T3("unverändert", "unchanged", "без изменений");
         uint32_t zf = wartet ? S_GRAU : laeuft ? S_TUERKIS : zu == 1 ? S_GRUEN : zu == 2 ? N_ROT : S_GRAU;
         text_rechts(xx + w - 20, cy + 9, 1, 24, zf, zt);
         int tx = sx + 19 + 20, tb = xx + w - 20 - textbreite(1, 24, zt) - 20 - tx;
-        const char *nm = wartet ? (rest == 1 ? T("Noch 1 Eintrag", "1 more entry") : a_fmt(fa, T("Noch %d Einträge", "%d more entries"), rest)) : az_s(e, "n");
-        const char *u = wartet ? T("kommt danach", "comes next") : az_s(e, "g");
+        const char *nm = wartet ? (rest == 1 ? T3("Noch 1 Eintrag", "1 more entry", "Ещё 1 элемент") : a_fmt(fa, T3("Noch %d Einträge", "%d more entries", "Осталось элементов: %d"), rest)) : az_s(e, "n");
+        const char *u = wartet ? T3("kommt danach", "comes next", "следующий") : az_s(e, "g");
         text(tx, cy - (u[0] ? 4 : -10), 1, 28, wartet ? S_TEXT2 : S_TEXT_W, kuerzen_still(1, 28, nm, tb));
         if (u[0]) text(tx, cy + 28, 0, 24, S_GRAU, u);
         zy += zh + 8;
     }
     az_wusstest(tv, rx + 32, zy + 4, rw - 64);
     {
-        const char *t = az_b(x, "anh") ? (nr > 0 ? T("Hält nach diesem Eintrag an – der laufende wird noch fertig gelöscht.", "Stopping after this entry – the current one is still being finished.")
-                                              : T("Hält an, bevor etwas gelöscht wird.", "Stopping before anything is deleted."))
-                      : sim ? T("Simulation: Es wird nichts gelöscht.", "Simulation: nothing is deleted.") : T("Bitte die PS5 jetzt nicht ausschalten.", "Please do not switch off the PS5 now.");
+        const char *t = az_b(x, "anh") ? (nr > 0 ? T3("Hält nach diesem Eintrag an – der laufende wird noch fertig gelöscht.", "Stopping after this entry – the current one is still being finished.", "Остановка после завершения удаления текущего элемента.")
+                                              : T3("Hält an, bevor etwas gelöscht wird.", "Stopping before anything is deleted.", "Остановка до начала удаления."))
+                      : sim ? T3("Simulation: Es wird nichts gelöscht.", "Simulation: nothing is deleted.", "Симуляция: ничего не удаляется.") : T3("Bitte die PS5 jetzt nicht ausschalten.", "Please do not switch off the PS5 now.", "Не выключайте PS5.");
         int hy = unten - 32 - 62;
         gold11(rx + 32, hy, rw - 64, 62, 14, 1);
         symbol(SYM_WARNUNG, rx + 32 + 20, hy + 16, 30, S_GOLD);
@@ -1175,10 +1175,10 @@ static void az_schirm_loeschen(const cJSON *tv)   /* wie schirm_loeschen */
     bool anhalten = az_b(x, "anhalten");
     {
         int xx = R11_X, cy = FUSS11_Y + 22;
-        text(xx, gl11(FUSS11_Y, 44, 24), 0, 24, S_GRAU, T("Geschützte Daten werden nicht angefasst.", "Protected data is never touched.")); xx += textbreite(0, 24, T("Geschützte Daten werden nicht angefasst.", "Protected data is never touched.")) + 32;
+        text(xx, gl11(FUSS11_Y, 44, 24), 0, 24, S_GRAU, T3("Geschützte Daten werden nicht angefasst.", "Protected data is never touched.", "Защищённые данные не затрагиваются.")); xx += textbreite(0, 24, T3("Geschützte Daten werden nicht angefasst.", "Protected data is never touched.", "Защищённые данные не затрагиваются.")) + 32;
         if (anhalten) { knopf11(KN_O, xx, cy, S_TEXT2);
             { float an = halte_anteil11(true); if (an > 0.f) ring_teil(xx + 21, cy, 19.5f, 4.f, an, S_TUERKIS); }   /* NEU 1.4: Ring statt Balken */
-            xx += 42 + 12; text(xx, gl11(FUSS11_Y, 44, 24), 0, 24, S_TEXT2, T("halten: nach diesem Eintrag anhalten", "hold: stop after this entry")); }
+            xx += 42 + 12; text(xx, gl11(FUSS11_Y, 44, 24), 0, 24, S_TEXT2, T3("halten: nach diesem Eintrag anhalten", "hold: stop after this entry", "удерживать: остановка после этого элемента")); }
     }
     fuss11(NULL, 0, NULL);
 }
@@ -1192,7 +1192,7 @@ static void az_schirm_fertig(const cJSON *tv)   /* wie schirm_fertig */
     if (az_b(x, "deinst") && !az_b(x, "fehler")) { az_deinst_ende = true; az_schirm_ende(); return; }
     hintergrund11();
     bool sim = az_b(x, "sim"), fehler = az_b(x, "fehler");
-    seite11_titel = fehler ? T("Ergebnis", "Result") : "";
+    seite11_titel = fehler ? T3("Ergebnis", "Result", "Результат") : "";
     kopf_neu11(4, NULL);
     int en = az_n(x, "en", 0), nf = az_n(x, "nf", 0), ne = cJSON_GetArraySize(es);
     {
@@ -1201,12 +1201,12 @@ static void az_schirm_fertig(const cJSON *tv)   /* wie schirm_fertig */
         leuchten(cx - 75, cy - 75, 150, 150, 75, 40, f, .45f); kreis(cx, cy, 75, f);
         if (fehler) text_mitte(cx, cy + 30, 3, 84, 0x241A05, "!"); else symbol(SYM_HAKEN, cx - 42, cy - 42, 84, 0x0D1119);
         const char *gt = az_s(x, "gt");
-        const char *ti = fehler ? (nf == 1 ? T("Eins ist noch nicht weg.", "One thing is not gone yet.") : nf > 1 ? a_fmt(fa, T("%d sind noch nicht weg.", "%d are not gone yet."), nf) : T("Nicht alles hat geklappt.", "Not everything worked."))
-                            : sim ? T("Simulation fertig.", "Simulation done.") : T("Alles gelöscht.", "All deleted.");
+        const char *ti = fehler ? (nf == 1 ? T3("Eins ist noch nicht weg.", "One thing is not gone yet.", "Один элемент не удалён.") : nf > 1 ? a_fmt(fa, T3("%d sind noch nicht weg.", "%d are not gone yet.", "Не удалено элементов: %d."), nf) : T3("Nicht alles hat geklappt.", "Not everything worked.", "Не всё удалось."))
+                            : sim ? T3("Simulation fertig.", "Simulation done.", "Симуляция завершена.") : T3("Alles gelöscht.", "All deleted.", "Всё удалено.");
         int tx = R11_X + 150 + 40;
-        const char *s1 = fehler ? T("Alles andere ist gelöscht · ", "Everything else is deleted · ") : "";
-        const char *s3 = fehler ? T(" freigeräumt", " freed") : sim ? T(" würden frei · es wurde nichts gelöscht", " would be freed · nothing was deleted") : T(" freigeräumt · nichts ist übrig geblieben", " freed · nothing is left over");
-        if (fehler && nf > 0 && nf >= en) { s1 = T("Es wurde nichts gelöscht.", "Nothing was deleted."); gt = ""; s3 = ""; }   /* NEU 1.4: angehalten, bevor etwas gelöscht war */
+        const char *s1 = fehler ? T3("Alles andere ist gelöscht · ", "Everything else is deleted · ", "Остальное удалено · ") : "";
+        const char *s3 = fehler ? T3(" freigeräumt", " freed", " освобождено") : sim ? T3(" würden frei · es wurde nichts gelöscht", " would be freed · nothing was deleted", " будет освобождено · ничего не удалено") : T3(" freigeräumt · nichts ist übrig geblieben", " freed · nothing is left over", " освобождено · ничего не осталось");
+        if (fehler && nf > 0 && nf >= en) { s1 = T3("Es wurde nichts gelöscht.", "Nothing was deleted.", "Ничего не удалено."); gt = ""; s3 = ""; }   /* NEU 1.4: angehalten, bevor etwas gelöscht war */
         if (az_b(x, "deinst")) { ti = deinst_titel(fehler, sim); s1 = ""; gt = ""; s3 = deinst_satz(fehler, sim); }   /* NEU 1.4 */
         text_passend(tx, cy + 4, 3, 72, 44, S_TEXT_W, ti, BREITE - R11_X - tx);
         int xx = tx; text(xx, cy + 56, 0, 30, S_TEXT2, s1); xx += textbreite(0, 30, s1);
@@ -1215,7 +1215,7 @@ static void az_schirm_fertig(const cJSON *tv)   /* wie schirm_fertig */
     }
     int y0 = R11_O + 50 + 20 + 150 + 30, unten = FUSS11_Y - 20, kw = fehler ? 560 : 520, lx = R11_X, rx = BREITE - R11_X - kw, lw = rx - 24 - lx;
     karte11_ruhig(lx, y0, lw, unten - y0, 20);   /* NEU 1.4: ruhiger Hintergrund für den Text */
-    text_gesperrt(lx + 32, y0 + 24 + 24, 1, 24, S_GRAU2, T("ERGEBNIS", "RESULT"), .14f);
+    text_gesperrt(lx + 32, y0 + 24 + 24, 1, 24, S_GRAU2, T3("ERGEBNIS", "RESULT", "РЕЗУЛЬТАТ"), .14f);
     b_hinweis hw[6]; int nh = 0; const cJSON *h;
     cJSON_ArrayForEach(h, az_o(x, "hw")) { if (nh >= 6) break; hw[nh++] = (b_hinweis){ az_s(h, "t"), az_farbe_c(az_s(h, "c")), az_sym(az_s(h, "s")) }; }
     int hinh = hinweise_zeichnen(0, 0, lw - 64 - 12, hw, nh, false); if (hinh > 190) hinh = 190;
@@ -1224,7 +1224,7 @@ static void az_schirm_fertig(const cJSON *tv)   /* wie schirm_fertig */
     int platz = (lu - ly + 8) / (zh + 8), zeig = en < platz ? en : (platz > 1 ? platz - 1 : 0);
     if (zeig > ne) zeig = ne;
     if (en == 0 && az_b(x, "deinst") && !fehler) deinst_zeilen11(lx + 32, ly, lw - 64, lu - ly);   /* NEU 1.4 */
-    else if (en == 0) text(lx + 32, ly + 40, 0, 26, S_GRAU, az_b(x, "deinst") ? deinst_leer() : sim ? T("In der Simulation wurde nichts gelöscht.", "Nothing was deleted in the simulation.") : T("Es wurde nichts gelöscht.", "Nothing was deleted."));
+    else if (en == 0) text(lx + 32, ly + 40, 0, 26, S_GRAU, az_b(x, "deinst") ? deinst_leer() : sim ? T3("In der Simulation wurde nichts gelöscht.", "Nothing was deleted in the simulation.", "В ходе симуляции ничего не удалено.") : T3("Es wurde nichts gelöscht.", "Nothing was deleted.", "Ничего не удалено."));
     for (int i = 0; i < zeig; i++) {
         const cJSON *e = cJSON_GetArrayItem(es, i); int yy = ly + i * (zh + 8), cy = yy + zh / 2, zu = az_n(e, "z", 1);
         bool fz = zu >= 2;
@@ -1233,8 +1233,8 @@ static void az_schirm_fertig(const cJSON *tv)   /* wie schirm_fertig */
         const char *nm = az_s(e, "n"), *wt = strstr(nm, " – ");
         const char *n1 = wt ? a_kopie_n(fa, nm, (size_t)(wt - nm)) : nm, *n2 = wt ? wt + strlen(" – ") : "";
         bild_kachel11(lx + 32 + 16, cy - 24, 48, 11, az_bild_e(az_s(e, "i")), az_n(e, "k", 0), n1, 1.f);   /* NEU 1.4: das Bild wie in der ELF (vorher nur Buchstaben) */
-        const char *st = zu == 2 ? T("nicht gelöscht", "not deleted") : zu == 3 ? T("unverändert", "unchanged") : zu == 4 ? T("geschützt", "protected")
-                       : sim ? T("geprüft", "checked") : T("gelöscht", "deleted");
+        const char *st = zu == 2 ? T3("nicht gelöscht", "not deleted", "не удалено") : zu == 3 ? T3("unverändert", "unchanged", "без изменений") : zu == 4 ? T3("geschützt", "protected", "защищено")
+                       : sim ? T3("geprüft", "checked", "проверено") : T3("gelöscht", "deleted", "удалено");
         uint32_t sf = zu == 2 || zu == 4 ? S_GOLD : zu == 3 ? S_GRAU : S_GRUEN;
         int sw = textbreite(1, 26, st) + (zu <= 1 ? 36 : 0), sx = lx + lw - 32 - 20 - sw;
         if (zu <= 1) symbol(SYM_HAKEN, sx, cy - 14, 28, sf);
@@ -1245,39 +1245,39 @@ static void az_schirm_fertig(const cJSON *tv)   /* wie schirm_fertig */
         text(tx, cy - (unter[0] ? 4 : -10), 1, 28, S_TEXT_W, kuerzen_still(1, 28, n1, tb));
         if (unter[0]) text(tx, cy + 28, 0, 24, S_GRAU, kuerzen_still(0, 24, unter, tb));
     }
-    if (zeig < en) text(lx + 32 + 16, ly + zeig * (zh + 8) + 30, 0, 24, S_GRAU, a_fmt(fa, T("und %d weitere erledigt", "and %d more done"), en - zeig));
+    if (zeig < en) text(lx + 32 + 16, ly + zeig * (zh + 8) + 30, 0, 24, S_GRAU, a_fmt(fa, T3("und %d weitere erledigt", "and %d more done", "и ещё %d обработано"), en - zeig));
     if (!fehler) {
         int hh = 220; bool dn = az_b(x, "deinst");
         if (dn) deinst_info11(rx, y0, kw, hh);   /* NEU 1.4 */
         else { karte11(rx, y0, kw, hh, 20); int cx0 = rx + 24 + 32; ring(cx0, y0 + hh / 2, 31, 2, S_GRAU3); symbol(SYM_DOKUMENT, cx0 - 18, y0 + hh / 2 - 18, 36, S_SYM); }
         int cx = rx + 24 + 32, tx = cx + 32 + 24, tb = rx + kw - 24 - tx;
-        if (!dn) text(tx, y0 + 52, 3, 28, S_TEXT_W, T("Danach kurz Rückmeldung", "Then a quick feedback"));
+        if (!dn) text(tx, y0 + 52, 3, 28, S_TEXT_W, T3("Danach kurz Rückmeldung", "Then a quick feedback", "Затем короткий отзыв"));
         zeilen z = umbrechen(0, 24, dn ? ""
                                    : T("Nach Neu starten oder Beenden fragt PS5 Cleanup kurz nach – Senden mit einem Knopfdruck, freiwillig. Kein Handy nötig.",
                                       "After Restart or Quit, PS5 Cleanup asks briefly – send with one press, optional. No phone needed."), tb);
         for (int i = 0; i < z.n && i < 4; i++) text(tx, y0 + 94 + i * 34, 0, 24, S_TEXT2, z.z[i]);
         int bh = 130, by2 = unten - bh, by1 = by2 - 24 - bh;
-        halte_karte_entwurf(rx, by1, kw, bh, -1.f, false, T("PS5 neu starten", "Restart PS5"), sim ? T("Simulation: wird nur angezeigt", "Simulation: only shown") : T("empfohlen – lädt alles frisch", "recommended – loads everything fresh"));
+        halte_karte_entwurf(rx, by1, kw, bh, -1.f, false, T3("PS5 neu starten", "Restart PS5", "Перезапустить PS5"), sim ? T3("Simulation: wird nur angezeigt", "Simulation: only shown", "Симуляция: только отображение") : T3("empfohlen – lädt alles frisch", "recommended – loads everything fresh", "рекомендуется — обновляет состояние системы"));
         { flaeche f = F_NEBEN11(); f.d = 2; f.rand = 0x3B4A63; f.rand_oben = f.rand_unten = 1; flaeche_zeichnen(rx, by2, kw, bh, 24, &f); }
         ring(rx + 24 + 26, by2 + bh / 2, 25, 2, S_GRAU); ring(rx + 24 + 26, by2 + bh / 2, 9, 2, S_TEXT2);
-        text_passend(rx + 24 + 52 + 24, gl11(by2, bh, 30), 3, 30, 22, S_TEXT_W, az_b(x, "pflicht") ? T("Beenden (startet trotzdem neu)", "Quit (restarts anyway)") : T("Beenden", "Quit"), kw - (24 + 52 + 24) - 24);
-        fussknopf kn[2] = { { KN_X, T("Neu starten", "Restart"), false }, { KN_O, T("Beenden", "Quit"), false } };
+        text_passend(rx + 24 + 52 + 24, gl11(by2, bh, 30), 3, 30, 22, S_TEXT_W, az_b(x, "pflicht") ? T3("Beenden (startet trotzdem neu)", "Quit (restarts anyway)", "Выход (с перезапуском)") : T3("Beenden", "Quit", "Выход"), kw - (24 + 52 + 24) - 24);
+        fussknopf kn[2] = { { KN_X, T3("Neu starten", "Restart", "Перезапуск"), false }, { KN_O, T3("Beenden", "Quit", "Выход"), false } };
         fuss11(kn, 2, NULL);
     } else {
         int hh = 230; karte11(rx, y0, kw, hh, 20);
-        text_gesperrt(rx + 32, y0 + 32 + 22, 1, 24, S_GRAU2, T("WENN ES WIEDER NICHT KLAPPT", "IF IT FAILS AGAIN"), .14f);
+        text_gesperrt(rx + 32, y0 + 32 + 22, 1, 24, S_GRAU2, T3("WENN ES WIEDER NICHT KLAPPT", "IF IT FAILS AGAIN", "ЕСЛИ СНОВА НЕ УДАЛОСЬ"), .14f);
         zeilen z = umbrechen(0, 26, az_s(x, "wieder"), kw - 64);
         for (int i = 0; i < z.n && i < 4; i++) text(rx + 32, y0 + 32 + 22 + 48 + i * 38, 0, 26, S_TEXT, z.z[i]);
         int y2 = y0 + hh + 24, h2 = 230; karte11(rx, y2, kw, h2, 20);
         int cx = rx + 24 + 32; ring(cx, y2 + h2 / 2, 31, 2, S_GRAU3); symbol(SYM_DOKUMENT, cx - 18, y2 + h2 / 2 - 18, 36, S_SYM);
         int tx = cx + 32 + 24, tb = rx + kw - 24 - tx;
-        text(tx, y2 + 52, 3, 28, S_TEXT_W, T("Fehler melden", "Report a problem"));
+        text(tx, y2 + 52, 3, 28, S_TEXT_W, T3("Fehler melden", "Report a problem", "Сообщить о проблеме"));
         zeilen z2 = umbrechen(0, 24, T("Mit Internet direkt senden, ohne Internet per QR-Code – wie bei der Rückmeldung. Das Protokoll kommt mit, keine persönlichen Daten.",
                                        "With internet send directly, without per QR code – like the feedback. The log is included, no personal data."), tb);
         for (int i = 0; i < z2.n && i < 4; i++) text(tx, y2 + 94 + i * 34, 0, 24, S_TEXT2, z2.z[i]);
         int bh = 130;
-        halte_karte_entwurf(rx, unten - bh, kw, bh, -1.f, false, T("Noch einmal versuchen", "Try again"), T("nur das, was übrig ist", "only what is left"));
-        fussknopf kn[3] = { { KN_X, T("Noch einmal versuchen", "Try again"), false }, { KN_DREIECK, T("Fehler melden", "Report a problem"), false }, { KN_O, T("Beenden", "Quit"), false } };
+        halte_karte_entwurf(rx, unten - bh, kw, bh, -1.f, false, T3("Noch einmal versuchen", "Try again", "Повторить попытку"), T3("nur das, was übrig ist", "only what is left", "только оставшиеся элементы"));
+        fussknopf kn[3] = { { KN_X, T3("Noch einmal versuchen", "Try again", "Повторить попытку"), false }, { KN_DREIECK, T3("Fehler melden", "Report a problem", "Сообщить о проблеме"), false }, { KN_O, T3("Beenden", "Quit", "Выход"), false } };
         fuss11(kn, 3, NULL);
     }
 }
