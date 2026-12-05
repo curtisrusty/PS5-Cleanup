@@ -4797,14 +4797,6 @@ static int rueckmeldung_kasten(int x, int y, int w, int max_h)
  * bei jedem Eintrag gesetzt). Ob ein Eintrag mit Fehler endete, zeigen die Zähler des Kerns - nur Anzeige, maßgeblich bleibt das Protokoll.
  * Fertig: "X frei geräumt", die Meldung des Kerns, Karten "Übrig geblieben", "Protokoll" und "Rückmeldung" (QR), Knöpfe Beenden / Neu starten. */
 /* Codex-Prüfung 91: in einen festen Puffer kopieren - nie mitten in einem UTF-8-Zeichen abschneiden; gekürzt endet es mit "…" */
-static void utf8_kopie(char *ziel, size_t n, const char *q)
-{
-    size_t l = strlen(q);
-    if (l < n) { memcpy(ziel, q, l + 1); return; }
-    size_t m = n - 4;                                                /* Platz für "…" (3 Byte) und das Ende */
-    while (m > 0 && ((unsigned char)q[m] & 0xC0) == 0x80) m--;      /* q[m] ist das erste nicht kopierte Byte: kein Folgebyte */
-    memcpy(ziel, q, m); memcpy(ziel + m, "…", 4);
-}
 typedef struct { const eintrag *f; char name[200]; long long b; bool hat_b; int zustand; bool haupt; } lz_zeile;   /* haupt: NEU 1.1 - Kachel/Spiel, mit Bild */   /* zustand: 0 läuft, 1 erledigt, 2 Fehler, 3 unverändert */
 #define LZ_MAX 4   /* höchstens drei erledigte und der laufende */
 static lz_zeile lz[LZ_MAX]; static int lz_n = 0, lz_nr = 0, lz_fehler = 0, lz_unv = 0;
@@ -4866,6 +4858,7 @@ static const char *kuerzen_still(int f, int gr, const char *t, int breite)   /* 
 {
     if (textbreite(f, gr, t) <= breite) return t;
     int el = textbreite(f, gr, "…");
+    if (el > breite) return "";
     const char *q = t; int b = 0;
     while (*q) { const char *v = q; Glyph *g = glyph(f, gr, cp_naechstes(&q)); b += g ? g->vorschub : 0; if (b + el > breite) { q = v; break; } }
     return VERB(fa, a_kopie_n(fa, t, (size_t)(q - t)), "…");

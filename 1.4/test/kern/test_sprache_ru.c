@@ -30,5 +30,23 @@ int main(void)
     const unsigned char truncated[] = {0xD0, 0};
     p = truncated;
     assert(utf8_naechstes(&p) == 0xFFFD && *p == 0);
+    char buf[32];
+    utf8_kopie(buf, sizeof buf, "Привет");
+    assert(!strcmp(buf, "Привет"));
+    utf8_kopie(buf, 7, "Привет");
+    assert(!strcmp(buf, "П…"));
+    utf8_kopie(buf, 8, "Привет");
+    assert(!strcmp(buf, "Пр…"));
+    utf8_kopie(buf, 4, "Привет");
+    assert(!strcmp(buf, "…"));
+    utf8_kopie(buf, 3, "Привет");
+    assert(!strcmp(buf, ""));
+    utf8_kopie(buf, 1, "Привет");
+    assert(!strcmp(buf, ""));
+    buf[0] = 'X';
+    utf8_kopie(buf, 0, "Привет");
+    assert(buf[0] == 'X');
+    utf8_kopie(buf, 5, "😀abc");
+    assert(!strcmp(buf, "…"));
     return 0;
 }
