@@ -33,25 +33,25 @@ static void fd_chips(cJSON *t)
     bool fertig = GESUCHT && ablauf_verbunden(&A);
     #define CHIP(art_, sym_, bild_, ti_, un_) do { cJSON *z_ = cJSON_CreateObject(); fj_n(z_, "a", art_); fj_s(z_, "sym", sym_); fj_n(z_, "b", bild_); fj_s(z_, "t", ti_); fj_s(z_, "u", un_); cJSON_AddItemToArray(c, z_); } while (0)
     {
-        const char *reihe = K->MODELL_TYP[0] ? kern_modell_reihe(K->MODELL_TYP, K->MODELL_DIGITAL) : T("Unbekanntes Modell", "Unknown model");
+        const char *reihe = K->MODELL_TYP[0] ? kern_modell_reihe(K->MODELL_TYP, K->MODELL_DIGITAL) : T3("Unbekanntes Modell", "Unknown model", "Неизвестная модель");
         bool lw = strcmp(K->MODELL_TYP, "fat") ? kern_kopplungs_stufe(K) == KOPPLUNG_BESTAETIGT : false;
-        const char *titel = lw ? VERB(fa, reihe, T(" mit Laufwerk", " with disc drive")) : reihe;
-        const char *nr = KI.modell[0] ? a_kopie_n(fa, KI.modell, strcspn(KI.modell, " ")) : T("Modell nicht erkannt", "Model not detected");
+        const char *titel = lw ? VERB(fa, reihe, T3(" mit Laufwerk", " with disc drive", " с дисководом")) : reihe;
+        const char *nr = KI.modell[0] ? a_kopie_n(fa, KI.modell, strcspn(KI.modell, " ")) : T3("Modell nicht erkannt", "Model not detected", "Модель не определена");
         const bild11 *kb = konsole_bild11(); int bi = kb->px ? (int)(kb - b11_kon) : -1;
         CHIP(0, "KONSOLE", bi, titel, KI.firmware[0] ? VERB(fa, nr, " · Firmware ", KI.firmware) : nr);
     }
     {
         kopplungsart ks = kern_kopplungs_stufe(K);
-        if (ks == KOPPLUNG_BESTAETIGT) CHIP(1, "SCHILD_HAKEN", -1, T("Laufwerk gekoppelt", "Disc drive paired"), T("bleibt immer geschützt", "always stays protected"));
-        else { const char *tt = kern_laufwerk_text(K), *dp = strstr(tt, ": "); CHIP(ks == KOPPLUNG_KEINE ? 0 : 3, "SCHEIBE", -1, dp ? a_kopie_n(fa, tt, (size_t)(dp - tt)) : tt, T("wird nie verändert", "never changed")); }
+        if (ks == KOPPLUNG_BESTAETIGT) CHIP(1, "SCHILD_HAKEN", -1, T3("Laufwerk gekoppelt", "Disc drive paired", "Дисковод привязан"), T3("bleibt immer geschützt", "always stays protected", "Всегда защищён"));
+        else { const char *tt = kern_laufwerk_text(K), *dp = strstr(tt, ": "); CHIP(ks == KOPPLUNG_KEINE ? 0 : 3, "SCHEIBE", -1, dp ? a_kopie_n(fa, tt, (size_t)(dp - tt)) : tt, T3("wird nie verändert", "never changed", "Не изменяется")); }
     }
     {
         const char *warn = NULL, *jb = fertig && !G.beschaeftigt ? kern_jailbreak_erkannt(K, fa, &warn) : NULL;
-        if (!fertig || G.beschaeftigt) CHIP(3, G.beschaeftigt ? "LAEDT" : "JAILBREAK", -1, "Jailbreak", G.beschaeftigt ? T("wird erkannt …", "being detected …") : T("noch nicht geprüft", "not checked yet"));
-        else if (!jb) CHIP(0, "JAILBREAK", -1, "Jailbreak", T("kein Einstieg gefunden", "no entry found"));
+        if (!fertig || G.beschaeftigt) CHIP(3, G.beschaeftigt ? "LAEDT" : "JAILBREAK", -1, "Jailbreak", G.beschaeftigt ? T3("wird erkannt …", "being detected …", "Определение …") : T3("noch nicht geprüft", "not checked yet", "Ещё не проверено"));
+        else if (!jb) CHIP(0, "JAILBREAK", -1, "Jailbreak", T3("kein Einstieg gefunden", "no entry found", "Точка входа не найдена"));
         else {
             sliste nm = r_split(fa, jb, ", "); const char *erst = nm.n ? nm.e[0] : jb, *kurz, *ueber = jb_ueber11(erst, &kurz);
-            const char *unter = VERB(fa, kurz, " · ", nm.n > 1 ? a_fmt(fa, T("bleibt geschützt · %d weitere erkannt", "stays protected · %d more detected"), nm.n - 1) : T("bleibt geschützt", "stays protected"));
+            const char *unter = VERB(fa, kurz, " · ", nm.n > 1 ? a_fmt(fa, T3("bleibt geschützt · %d weitere erkannt", "stays protected · %d more detected", "Защищено · обнаружено ещё: %d"), nm.n - 1) : T3("bleibt geschützt", "stays protected", "Остаётся защищённым"));
             CHIP(2, "SCHILD_HAKEN", -1, VERB(fa, "Jailbreak ", ueber), unter);
         }
     }
@@ -65,8 +65,8 @@ static void fd_suche(cJSON *t)
     if (schritt < 0) schritt = 0; if (schritt > KERN_SUCHE_SCHRITTE) schritt = KERN_SUCHE_SCHRITTE;
     int pz = suche_pz11_jetzt;   /* NEU 1.1 (16.11.2026): wie am Fernseher (dort gemessen) */
     fj_n(s, "pz", pz); fj_n(s, "teil", K->SUCHE_TEIL); fj_b(s, "pruef", schritt == 0); fj_b(s, "ab", K->abbruch); fj_b(s, "abbr", A.abbrechbar);   /* NEU 1.3: TV-App zeigt "Abbrechen" wie am Fernseher */
-    Uint32 ms = SDL_GetTicks() - arbeit_seit; const char *rz = T("wird gezählt …", "estimating …");
-    if (suche_rest11_ok && pz >= 15 && ms > 1500) { long rest = (long)((double)ms * (100 - pz) / pz / 1000.0) + 1; rz = rest >= 60 ? a_fmt(fa, T("noch etwa %ld Min.", "about %ld min left"), (rest + 30) / 60) : a_fmt(fa, T("noch etwa %ld Sek.", "about %ld s left"), rest); }
+    Uint32 ms = SDL_GetTicks() - arbeit_seit; const char *rz = T3("wird gezählt …", "estimating …", "Оценка времени …");
+    if (suche_rest11_ok && pz >= 15 && ms > 1500) { long rest = (long)((double)ms * (100 - pz) / pz / 1000.0) + 1; rz = rest >= 60 ? a_fmt(fa, T3("noch etwa %ld Min.", "about %ld min left", "Осталось около %ld мин."), (rest + 30) / 60) : a_fmt(fa, T3("noch etwa %ld Sek.", "about %ld s left", "Осталось около %ld сек."), rest); }
     fj_s(s, "rest", rz);
     speicher11 sp = speicher11_holen();
     cJSON *lw = cJSON_AddArrayToObject(s, "lw");
@@ -101,16 +101,16 @@ static void fd_nachher(cJSON *t)
     }
     bool zl = zaehlen_laeuft();
     speicher11 sp = speicher11_holen(); const char *orte = NULL;
-    for (int o = 0; o < 4; o++) if (sp.da[o]) orte = orte ? VERB(fa, orte, o == 3 ? T(" und ", " and ") : ", ", ort_name11(o, sp.usb_n)) : ort_name11(o, sp.usb_n);
-    fj_s(x, "zusatz", VERB(fa, orte ? orte : "", T(" · nichts wurde verändert", " · nothing was changed")));
-    fj_s(x, "gross", VERB(fa, !alle_da && !zl ? T("mind. ", "min. ") : "", kern_groesse_text(fa, summe)));
+    for (int o = 0; o < 4; o++) if (sp.da[o]) orte = orte ? VERB(fa, orte, o == 3 ? T3(" und ", " and ", " и ") : ", ", ort_name11(o, sp.usb_n)) : ort_name11(o, sp.usb_n);
+    fj_s(x, "zusatz", VERB(fa, orte ? orte : "", T3(" · nichts wurde verändert", " · nothing was changed", " · ничего не изменено")));
+    fj_s(x, "gross", VERB(fa, !alle_da && !zl ? T3("mind. ", "min. ", "не менее ") : "", kern_groesse_text(fa, summe)));
     fj_b(x, "zaehlt", !alle_da && zl);
     cJSON *ka = cJSON_AddArrayToObject(x, "k");
     for (int ki = 0; ki < KAT_ANZ; ki++) {
         int k = ALLE_KAT[ki];
         cJSON *z = cJSON_CreateObject(); fj_n(z, "k", k); fj_n(z, "bi", kat_index11(k)); fj_s(z, "n", kern_kat_name(k));
-        fj_s(z, "g", !anz[k] ? "–" : (da_k[k] || !zl) ? kern_groesse_text(fa, ges[k]) : T("zählt …", "counting …"));
-        fj_s(z, "z", !anz[k] ? T("keine", "none") : a_fmt(fa, anz[k] == 1 ? T("%d Eintrag", "%d entry") : T("%d Einträge", "%d entries"), anz[k]));
+        fj_s(z, "g", !anz[k] ? "–" : (da_k[k] || !zl) ? kern_groesse_text(fa, ges[k]) : T3("zählt …", "counting …", "Подсчёт …"));
+        fj_s(z, "z", !anz[k] ? T3("keine", "none", "Нет") : a_fmt(fa, anz[k] == 1 ? T3("%d Eintrag", "%d entry", "Элементов: %d") : T3("%d Einträge", "%d entries", "Элементов: %d"), anz[k]));
         cJSON_AddItemToArray(ka, z);
     }
 }
@@ -124,31 +124,31 @@ static void fd_optionen(cJSON *t)
     for (int i = 0; i < n; i++) {
         const char *t1 = "", *t2 = ""; char a[64];
         switch (ids[i]) {
-        case OP_SPRACHE: t1 = T("Sprache", "Language"); t2 = SP_EN ? "English" : "Deutsch"; break;
-        case OP_TEST: t1 = T("Testmodus", "Test mode");
+        case OP_SPRACHE: t1 = T3("Sprache", "Language", "Язык"); t2 = T3("Deutsch", "English", "Русский"); break;
+        case OP_TEST: t1 = T3("Testmodus", "Test mode", "Тестовый режим");
 #ifdef NUR_LESEN
-            t2 = T("diese Testversion schaut immer nur nach", "this test version only ever looks");
+            t2 = T3("diese Testversion schaut immer nur nach", "this test version only ever looks", "Эта тестовая версия только сканирует");
 #else
-            t2 = testmodus ? T("an – es wird nur angeschaut", "on – only looking") : T("aus – Löschen ist möglich", "off – deleting is possible");
+            t2 = testmodus ? T3("an – es wird nur angeschaut", "on – only looking", "Вкл. — только сканирование") : T3("aus – Löschen ist möglich", "off – deleting is possible", "Выкл. — удаление возможно");
 #endif
             break;
-        case OP_NOCHMAL: t1 = T("Nochmal nachschauen", "Scan again"); t2 = T("sucht alles noch einmal", "searches everything again"); break;
-        case OP_SORT: t1 = T("Reihenfolge", "Order"); t2 = sortierung == SORT_AZ ? "A–Z" : T("größte zuerst", "largest first"); break;
-        case OP_ORDNER: t1 = T("Ordner anzeigen", "Show folders"); t2 = ordner_zeigen ? T("an – im Kasten rechts", "on – in the box on the right") : T("aus", "off"); break;
-        case OP_BROWSER: t1 = T("Bedienung im Browser", "Browser control"); if (fern_an()) { fern_adresse(a, sizeof a); t2 = VERB(fa, T("an · ", "on · "), txt_beginnt(a, "http://") ? a + 7 : a); } else t2 = T("nicht verfügbar", "not available"); break;
-        case OP_PROT: t1 = T("Protokoll speichern", "Save log");   /* 1.4 (da_Chris86 25.11.2026: ohne USB-Laufwerk stand trotzdem "auf das USB-Laufwerk") */
-            t2 = prot_stick_f ? T("schon auf dem USB-Laufwerk · □ ansehen", "already on the USB drive · □ view")
-               : plattform_stick_ordner() ? T("auf das USB-Laufwerk · □ ansehen", "to the USB drive · □ view")
-               : T("geht mit USB-Laufwerk – keins steckt · □ ansehen", "needs a USB drive – none plugged in · □ view"); break;
+        case OP_NOCHMAL: t1 = T3("Nochmal nachschauen", "Scan again", "Повторить сканирование"); t2 = T3("sucht alles noch einmal", "searches everything again", "Повторное сканирование всех данных"); break;
+        case OP_SORT: t1 = T3("Reihenfolge", "Order", "Порядок"); t2 = sortierung == SORT_AZ ? "A–Z" : T3("größte zuerst", "largest first", "Сначала крупные"); break;
+        case OP_ORDNER: t1 = T3("Ordner anzeigen", "Show folders", "Показать папки"); t2 = ordner_zeigen ? T3("an – im Kasten rechts", "on – in the box on the right", "Вкл. — в панели справа") : T3("aus", "off", "Выкл."); break;
+        case OP_BROWSER: t1 = T3("Bedienung im Browser", "Browser control", "Управление в браузере"); if (fern_an()) { fern_adresse(a, sizeof a); t2 = VERB(fa, T3("an · ", "on · ", "Вкл. · "), txt_beginnt(a, "http://") ? a + 7 : a); } else t2 = T3("nicht verfügbar", "not available", "Недоступно"); break;
+        case OP_PROT: t1 = T3("Protokoll speichern", "Save log", "Сохранить журнал");   /* 1.4 (da_Chris86 25.11.2026: ohne USB-Laufwerk stand trotzdem "auf das USB-Laufwerk") */
+            t2 = prot_stick_f ? T3("schon auf dem USB-Laufwerk · □ ansehen", "already on the USB drive · □ view", "Уже на USB-накопителе · □ просмотр")
+               : plattform_stick_ordner() ? T3("auf das USB-Laufwerk · □ ansehen", "to the USB drive · □ view", "На USB-накопитель · □ просмотр")
+               : T3("geht mit USB-Laufwerk – keins steckt · □ ansehen", "needs a USB drive – none plugged in · □ view", "Требуется USB-накопитель · □ просмотр"); break;
         case OP_APP: app_opt_texte(&t1, &t2); break;   /* NEU 1.4 */
-        case OP_DEINST: t1 = T("PS5 Cleanup deinstallieren", "Uninstall PS5 Cleanup"); t2 = (GESUCHT && ablauf_verbunden(&A)) ? T("Programm, eigene Daten, Kachel und App – mit Rückfrage", "program, its data, tile and app – asks first") : T("schaut zuerst kurz nach, dann kommt die Rückfrage", "scans first, then asks"); break;
-        default: t1 = T("Rückmeldung geben", "Give feedback"); t2 = T("Direkt senden · ohne Internet per QR-Code", "Send directly · without internet via QR code"); break;
+        case OP_DEINST: t1 = T3("PS5 Cleanup deinstallieren", "Uninstall PS5 Cleanup", "Удалить PS5 Cleanup"); t2 = (GESUCHT && ablauf_verbunden(&A)) ? T3("Programm, eigene Daten, Kachel und App – mit Rückfrage", "program, its data, tile and app – asks first", "Программа, её данные, плитка и приложение — с подтверждением") : T3("schaut zuerst kurz nach, dann kommt die Rückfrage", "scans first, then asks", "Сначала сканирование, затем подтверждение"); break;
+        default: t1 = T3("Rückmeldung geben", "Give feedback", "Оставить отзыв"); t2 = T3("Direkt senden · ohne Internet per QR-Code", "Send directly · without internet via QR code", "Отправить напрямую · без интернета через QR-код"); break;
         }
         cJSON *r = cJSON_CreateObject(); fj_n(r, "id", ids[i]); fj_s(r, "t1", t1); fj_s(r, "t2", t2); cJSON_AddItemToArray(z, r);
     }
     char un[32]; upd_holen(un, sizeof un);
-    fj_s(x, "info", VERB(fa, "Version ", VERSION_NUMMER, T(" · von da_Chris86", " · by da_Chris86")));
-    if (un[0]) { fj_s(x, "un", un); fj_s(x, "ort", VERB(fa, T("Kommt dorthin, wo PS5 Cleanup jetzt liegt: ", "Goes where PS5 Cleanup is now: "), upd_ort_name())); fj_s(x, "ortn", upd_ort_name()); }   /* ortn: Nachtprüfung 16.11.2026 - kurze Zeile wie am Fernseher */
+    fj_s(x, "info", VERB(fa, "Version ", VERSION_NUMMER, T3(" · von da_Chris86", " · by da_Chris86", " · автор da_Chris86")));
+    if (un[0]) { fj_s(x, "un", un); fj_s(x, "ort", VERB(fa, T3("Kommt dorthin, wo PS5 Cleanup jetzt liegt: ", "Goes where PS5 Cleanup is now: ", "Будет сохранено туда, где сейчас PS5 Cleanup: "), upd_ort_name())); fj_s(x, "ortn", upd_ort_name()); }   /* ortn: Nachtprüfung 16.11.2026 - kurze Zeile wie am Fernseher */
 }
 /* Update-Fenster (upd_dialog11) */
 static void fd_update(cJSON *t)
@@ -157,7 +157,7 @@ static void fd_update(cJSON *t)
     char un[32]; upd_holen(un, sizeof un);
     int st = __atomic_load_n(&UPD.stand, __ATOMIC_ACQUIRE);
     fj_n(x, "st", st); fj_n(x, "f", UPD.fokus); fj_s(x, "un", un); fj_s(x, "alt", VERSION_NUMMER);
-    fj_s(x, "ort", VERB(fa, upd_ort_name(), T(" – dort, wo PS5 Cleanup jetzt liegt", " – where PS5 Cleanup is now")));
+    fj_s(x, "ort", VERB(fa, upd_ort_name(), T3(" – dort, wo PS5 Cleanup jetzt liegt", " – where PS5 Cleanup is now", " — там, где сейчас PS5 Cleanup")));
     fj_b(x, "ab", upd_alte_elf(fa)[0] != 0);   /* NEU 1.3: alte Programmdatei eindeutig bekannt - nur dann "Ja, ersetzen" */
     if (st == 2) { fj_s(x, "ziel", UPD.ziel); fj_s(x, "datei", UPD.datei); fj_b(x, "da", UPD.schon_da); fj_s(x, "ai", UPD.altinfo); }
     if (st == 3) fj_s(x, "grund", UPD.grund);
@@ -174,9 +174,9 @@ static void fd_rm(cJSON *t)
     fj_n(x, "gr", RM.grund); fj_n(x, "gf", RM.gfokus);   /* NEU 1.3: Grund bei "Nein" */
     { cJSON *gn = cJSON_AddArrayToObject(x, "gn"); for (int i = 1; i <= 4; i++) cJSON_AddItemToArray(gn, cJSON_CreateString(rm_grund_name(i))); }
     fj_n(x, "netz", netz); fj_n(x, "sd", sd); fj_b(x, "offline", offline); fj_b(x, "neustart", neustart);
-    if (RM.aktion) fj_s(x, "chip", VERB(fa, komplett ? T("nach „Alles bereinigen“", "after \"Clean up everything\"") : T("nach „Selbst auswählen“", "after \"Choose yourself\""), " · ", neustart ? T("Neu starten", "Restart") : T("Beenden", "Quit")));
-    fj_s(x, "nt", netz == 0 ? T("Internet wird geprüft …", "Checking internet …") : offline && netz == 1 ? T("Senden ging nicht", "Sending failed") : netz == 1 ? T("Internet verbunden", "Internet connected") : T("Kein Internet", "No internet"));
-    const char *aktt = RM.aktion == 0 ? T("zurück", "back") : neustart ? T("neu starten", "restart") : T("beenden", "quit");
+    if (RM.aktion) fj_s(x, "chip", VERB(fa, komplett ? T("nach „Alles bereinigen“", "after \"Clean up everything\"") : T("nach „Selbst auswählen“", "after \"Choose yourself\""), " · ", neustart ? T3("Neu starten", "Restart", "Перезапустить") : T3("Beenden", "Quit", "Выйти")));
+    fj_s(x, "nt", netz == 0 ? T3("Internet wird geprüft …", "Checking internet …", "Проверка интернета …") : offline && netz == 1 ? T3("Senden ging nicht", "Sending failed", "Не удалось отправить") : netz == 1 ? T3("Internet verbunden", "Internet connected", "Интернет подключён") : T3("Kein Internet", "No internet", "Нет интернета"));
+    const char *aktt = RM.aktion == 0 ? T3("zurück", "back", "назад") : neustart ? T3("neu starten", "restart", "перезапустить") : T3("beenden", "quit", "выйти");
     fj_s(x, "aktt", aktt);
     bool kp = geloescht && komplett;
     if (!offline) {
@@ -201,7 +201,7 @@ static void fd_rm(cJSON *t)
                 for (int j = 0; j < qn; j++) { for (int i = 0; i < qn; i++) q[p++] = qrcodegen_getModule(qr_bild, i, j) ? '1' : '0'; q[p++] = j + 1 < qn ? '/' : 0; }
                 fj_s(x, "qr", q); }
         }
-        fj_s(x, "knopf", RM.aktion == 0 ? T("Zurück", "Back") : neustart ? T("Neu starten", "Restart") : T("Beenden", "Quit"));
+        fj_s(x, "knopf", RM.aktion == 0 ? T("Zurück", "Back") : neustart ? T3("Neu starten", "Restart", "Перезапустить") : T3("Beenden", "Quit", "Выйти"));
         fj_s(x, "qr_hw", neustart ? T("Das Protokoll ist zu groß für den Code – es bleibt auf dem USB-Laufwerk. Freiwillig – du kannst auch einfach neu starten.", "The log is too big for the code – it stays on the USB drive. Optional – you can simply restart.") : T("Das Protokoll ist zu groß für den Code – es bleibt auf dem USB-Laufwerk. Freiwillig – du kannst auch einfach weitermachen.", "The log is too big for the code – it stays on the USB drive. Optional – you can simply carry on."));
     }
     cJSON *kv = cJSON_AddArrayToObject(x, "kv");
@@ -251,7 +251,7 @@ static void fd_komplett(cJSON *t)
         int o = orte[i]; if (o != ORT_INTERN && !KB.da[o]) continue;
         int an_n = 0, sp_n = 0; long long b = o == ORT_INTERN ? komplett_bytes_wahl(o, &an_n, &sp_n) : komplett_bytes(o, &an_n, &sp_n);   /* 1.3: wie app.c */
         bool an = o == ORT_INTERN || KB.leeren[o];
-        if (an) { int wn = 0; long long wb = komplett_bytes_wahl(o, &wn, NULL); frei_ges += wb; anz_ges += wn; weg[o] = wb; if (o != ORT_INTERN) wo = VERB(fa, wo, T(" und ", " and "), ort_name11(o, sp.usb_n)); }   /* 1.1: wie am Fernseher */
+        if (an) { int wn = 0; long long wb = komplett_bytes_wahl(o, &wn, NULL); frei_ges += wb; anz_ges += wn; weg[o] = wb; if (o != ORT_INTERN) wo = VERB(fa, wo, T3(" und ", " and ", " и "), ort_name11(o, sp.usb_n)); }   /* 1.1: wie am Fernseher */
         cJSON *z = cJSON_CreateObject(); fj_s(z, "n", ort_name11(o, sp.usb_n)); fj_b(z, "fest", o == ORT_INTERN); fj_b(z, "an", an);
         fj_s(z, "u", komplett_unter(o, an_n, sp_n, b));   /* 1.1: wie am Fernseher (mit den Spielen) */
         cJSON_AddItemToArray(ol, z); n++;
