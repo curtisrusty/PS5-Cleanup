@@ -4908,8 +4908,8 @@ static const char *sony_warte_text(void)
     long ende = plattform_sony_warte_ende; int v = plattform_sony_versuch;
     if (ende <= 0) return NULL;
     long r = ende - (long)time(NULL); if (r < 0) r = 0;
-    const char *t = a_fmt(fa, T("Warte auf die Konsole · höchstens noch %ld:%02ld", "Waiting for the console · at most %ld:%02ld left"), r / 60, r % 60);
-    return v > 1 ? VERB(fa, t, a_fmt(fa, T(" · Versuch %d von 3", " · attempt %d of 3"), v)) : t;
+    const char *t = a_fmt(fa, T3("Warte auf die Konsole · höchstens noch %ld:%02ld", "Waiting for the console · at most %ld:%02ld left", "Ожидание консоли · не более %ld:%02ld"), r / 60, r % 60);
+    return v > 1 ? VERB(fa, t, a_fmt(fa, T3(" · Versuch %d von 3", " · attempt %d of 3", " · попытка %d из 3"), v)) : t;
 }
 static void schirm_loeschen(void)
 {
@@ -4981,8 +4981,8 @@ static void schirm_loeschen(void)
         uint32_t zf = wartet ? S_GRAU : laeuft ? S_TUERKIS : lz[i].zustand == 1 ? S_GRUEN : lz[i].zustand == 2 ? N_ROT : S_GRAU;
         text_rechts(x + w - 20, cy + 9, 1, 24, zf, zt);
         int tx = sx + 19 + 20, tb = x + w - 20 - textbreite(1, 24, zt) - 20 - tx;
-        const char *nm = wartet ? (rest == 1 ? T("Noch 1 Eintrag", "1 more entry") : a_fmt(fa, T("Noch %d Einträge", "%d more entries"), rest)) : lz[i].name;
-        const char *u = wartet ? T("kommt danach", "comes next") : lz[i].hat_b ? groesse_von(fa, lz[i].b, false) : "";
+        const char *nm = wartet ? (rest == 1 ? T3("Noch 1 Eintrag", "1 more entry", "Остался 1 элемент") : a_fmt(fa, T3("Noch %d Einträge", "%d more entries", "Осталось элементов: %d"), rest)) : lz[i].name;
+        const char *u = wartet ? T3("kommt danach", "comes next", "Следующий") : lz[i].hat_b ? groesse_von(fa, lz[i].b, false) : "";
         text(tx, cy - (u[0] ? 4 : -10), 1, 28, wartet ? S_TEXT2 : S_TEXT_W, kuerzen_still(1, 28, nm, tb));
         if (u[0]) text(tx, cy + 28, 0, 24, S_GRAU, u);
         zy += zh + 8;
@@ -5362,7 +5362,7 @@ static void schirm_rueckmeldung(void)
         else if (sd == 3) { ring(cx, cy, 36, 3, S_GOLD); text_mitte(cx, cy + 14, 3, 40, S_GOLD, "!"); }
         else { ring(cx, cy, 30, 5, 0x2A3644); ring_teil(cx, cy, 30, 5, (float)(SDL_GetTicks() % 1200) / 1200.f, S_TUERKIS); lauf_aktiv = true; }
         const char *t1 = sd == 2 ? T("Rückmeldung gesendet – danke!", "Feedback sent – thank you!") : sd == 3 ? T("Senden hat nicht geklappt", "Sending did not work") : T("Wird gesendet …", "Sending …");
-        const char *t2 = sd == 2 ? (RM.aktion == 2 || neustart ? T("Die PS5 startet in 3 Sekunden neu …", "The PS5 restarts in 3 seconds …") : RM.aktion == 1 ? T("PS5 Cleanup beendet sich gleich …", "PS5 Cleanup quits in a moment …") : T("Gleich geht es zurück.", "Returning in a moment."))
+        const char *t2 = sd == 2 ? (RM.aktion == 2 || neustart ? T3("Die PS5 startet in 3 Sekunden neu …", "The PS5 restarts in 3 seconds …", "PS5 перезапустится через 3 секунды …") : RM.aktion == 1 ? T3("PS5 Cleanup beendet sich gleich …", "PS5 Cleanup quits in a moment …", "PS5 Cleanup скоро завершит работу …") : T3("Gleich geht es zurück.", "Returning in a moment.", "Скоро вернёмся назад."))
                        : sd == 3 ? T("Kein Problem – gleich erscheint der QR-Code fürs Handy.", "No problem – the QR code for your phone appears in a moment.") : T3("Bitte kurz warten.", "Please wait a moment.", "Подождите немного.");
         text(cx + 38 + 28, cy - 6, 3, 34, S_TEXT_W, t1);
         text_passend(cx + 38 + 28, cy + 32, 0, 26, 22, S_TEXT2, t2, x + w - 36 - (cx + 38 + 28));
@@ -5539,9 +5539,9 @@ static void nochmal_anhaken(void)   /* aus der Hauptschleife, wenn nach "Noch ei
         for (int j = 0; j < nochmal_n; j++) if (!strcmp(z, nochmal_namen[j]) && !f->Gesperrt) { if (!f->Wahl) eintrag_umschalten(f); n++; break; }
     }
     AUSWAHL_OFFEN = true; fokus_zone = 1; fokus_bereich = 0; AL.k = -1; al_b = 0; al_t = -1; al_py = 0;
-    kurz(n == 1 ? T("Der übrige Eintrag ist angehakt – □ löscht ihn noch einmal.", "The remaining entry is ticked – □ deletes it again.")
-         : n ? a_fmt(fa, T("%d übrige Einträge sind angehakt – □ löscht sie noch einmal.", "%d remaining entries are ticked – □ deletes them again."), n)
-           : T("Nach dem Nachschauen ist nichts mehr davon da.", "After checking again, none of it is left."));
+    kurz(n == 1 ? T3("Der übrige Eintrag ist angehakt – □ löscht ihn noch einmal.", "The remaining entry is ticked – □ deletes it again.", "Оставшийся элемент отмечен — □ повторит удаление.")
+         : n ? a_fmt(fa, T3("%d übrige Einträge sind angehakt – □ löscht sie noch einmal.", "%d remaining entries are ticked – □ deletes them again.", "Отмечено оставшихся элементов: %d — □ повторит удаление."), n)
+           : T3("Nach dem Nachschauen ist nichts mehr davon da.", "After checking again, none of it is left.", "После повторной проверки ничего не осталось."));
     hinweis_dauer(8000);
 }
 /* =================================================================== NEU 1.0.8 (Arbeitsplan 4.5, K5): Fragen und Fehler als eigene Seite
