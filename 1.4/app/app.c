@@ -4519,7 +4519,7 @@ static void schirm_arbeit(void)
     sliste lg = {0}; for (int i = von; i < G.log_n; i++) sl_add(fa, &lg, a_kopie(fa, G.log[i]));
     pthread_mutex_unlock(&G.m);
     int bw = BREITE - 2 * RAND_X, y = 280;   /* wie "Löschen läuft" */
-    const char *titel = ab ? T3("Wird abgebrochen …", "Cancelling …", "Отмена …") : nach_loeschen ? T("Schaue nach, was übrig ist …", "Checking what is left …") : suchen ? T3("Schaue nach …", "Scanning …", "Сканирование …")
+    const char *titel = ab ? T3("Wird abgebrochen …", "Cancelling …", "Отмена …") : nach_loeschen ? T3("Schaue nach, was übrig ist …", "Checking what is left …", "Проверка оставшихся данных …") : suchen ? T3("Schaue nach …", "Scanning …", "Сканирование …")
                       : txt_beginnt(st, T3("Zähle", "Only counting", "Только подсчёт")) ? T3("Zähle die Größe …", "Counting the size …", "Подсчёт размера …") : T3("Einen Moment …", "One moment …", "Подождите …");
     text(RAND_X, y, 1, 48, N_TEXT, titel);
     int sek = arbeit_seit ? (int)((SDL_GetTicks() - arbeit_seit) / 1000) : 0;
@@ -5453,8 +5453,8 @@ static void schirm_fertig(void)
         const char *ti = fehler ? (nf == 1 ? T("Eins ist noch nicht weg.", "One thing is not gone yet.") : nf > 1 ? a_fmt(fa, T("%d sind noch nicht weg.", "%d are not gone yet."), nf) : T3("Nicht alles hat geklappt.", "Not everything worked.", "Не все операции выполнены успешно."))
                             : sim ? T3("Simulation fertig.", "Simulation done.", "Симуляция завершена.") : T3("Alles gelöscht.", "All deleted.", "Всё удалено.");
         int tx = R11_X + 150 + 40;
-        const char *s1 = fehler ? T("Alles andere ist gelöscht · ", "Everything else is deleted · ") : "";
-        const char *s3 = fehler ? T(" freigeräumt", " freed") : sim ? T(" würden frei · es wurde nichts gelöscht", " would be freed · nothing was deleted") : T(" freigeräumt · nichts ist übrig geblieben", " freed · nothing is left over");
+        const char *s1 = fehler ? T3("Alles andere ist gelöscht · ", "Everything else is deleted · ", "Остальное удалено · ") : "";
+        const char *s3 = fehler ? T3(" freigeräumt", " freed", " освобождено") : sim ? T3(" würden frei · es wurde nichts gelöscht", " would be freed · nothing was deleted", " будет освобождено · ничего не удалено") : T3(" freigeräumt · nichts ist übrig geblieben", " freed · nothing is left over", " освобождено · ничего не осталось");
         /* NEU 1.4 (PS5-Test 25.11.2026 21:40: angehalten, bevor etwas gelöscht war - da stand "Alles andere ist gelöscht · 0 Byte freigeräumt") */
         if (fehler && nf > 0 && nf >= en) { s1 = T3("Es wurde nichts gelöscht.", "Nothing was deleted.", "Ничего не удалено."); gt = ""; s3 = ""; }
         if (auftrag_jetzt == AUF_DEINST) { ti = deinst_titel(fehler, sim); s1 = ""; gt = ""; s3 = deinst_satz(fehler, sim); }   /* NEU 1.4 */
@@ -5920,7 +5920,7 @@ static void vor_selbstweg_app(void *c)
     const char *wo = prot_stick_f ? VERB(K->a, prot_stick_pfad) : prot_f ? VERB(K->a, prot_intern_pfad) : NULL;
     pthread_mutex_unlock(&G.m);
     ui_log(NULL, wo ? VERB(K->a, T("Das Protokoll bleibt erhalten: ", "The log is kept: "), wo)
-                    : T("Das Protokoll ließ sich nicht als Datei speichern – es steht nur in der Ansicht.", "The log could not be saved as a file – it is only in the log view."));
+                    : T3("Das Protokoll ließ sich nicht als Datei speichern – es steht nur in der Ansicht.", "The log could not be saved as a file – it is only in the log view.", "Не удалось сохранить журнал в файл — он доступен только для просмотра."));
 }
 
 /* =================================================================== NEU 1.0.9: Bedienung im Browser (fern.c) - am Fernseher
@@ -6725,7 +6725,7 @@ static void taste(int t)
         taste_dialog(t); return;
     }
     if (G.beschaeftigt) {
-        if (t == T_KREIS && A.abbrechbar) { K->abbruch = true; ui_stand(NULL, T("Breche ab ...", "Cancelling ..."), ABLAUF_BALKEN_GLEICH); }
+        if (t == T_KREIS && A.abbrechbar) { K->abbruch = true; ui_stand(NULL, T3("Breche ab ...", "Cancelling ...", "Отмена ..."), ABLAUF_BALKEN_GLEICH); }
         else if (t == T_KREIS && A.loescht && A.anhaltbar && !anhalten_gewuenscht) kurz(T3("Zum Anhalten ○ eine Sekunde gedrückt halten.", "To stop, hold ○ for one second.", "Для остановки удерживайте ○ одну секунду."));   /* NEU 1.0.8 (4.5) */
         else if (t == T_OPTIONS) { protokoll_offen = true; prot_scroll = 1 << 20; }
         return;
@@ -7057,7 +7057,7 @@ static char *fd_zustand_json(void)
             fj_s(x, "unten", sim ? T3("Simulation: Es wird nichts gelöscht.", "Simulation: nothing is deleted.", "Симуляция: ничего не удаляется.")
                                : VERB(fa, T3("Bitte die Konsole nicht ausschalten.", "Please do not turn off the console.", "Не выключайте консоль."), wo[0] ? VERB(fa, T(" Das Protokoll wird ", " The log is being written "), wo, T(" mitgeschrieben.", ".")) : ""));
         } else {
-            fj_s(x, "titel", ab ? T3("Wird abgebrochen …", "Cancelling …", "Отмена …") : nach_loeschen ? T("Schaue nach, was übrig ist …", "Checking what is left …") : suchen ? T3("Schaue nach …", "Scanning …", "Сканирование …")
+            fj_s(x, "titel", ab ? T3("Wird abgebrochen …", "Cancelling …", "Отмена …") : nach_loeschen ? T3("Schaue nach, was übrig ist …", "Checking what is left …", "Проверка оставшихся данных …") : suchen ? T3("Schaue nach …", "Scanning …", "Сканирование …")
                          : txt_beginnt(st, T3("Zähle", "Only counting", "Только подсчёт")) ? T3("Zähle die Größe …", "Counting the size …", "Подсчёт размера …") : T3("Einen Moment …", "One moment …", "Подождите …"));
             fj_s(x, "stand", st[0] ? st : T3("Wird vorbereitet …", "Preparing …", "Подготовка …"));
             fj_s(x, "unten", nach_loeschen ? T("Das Löschen ist fertig – jetzt wird nur noch nachgeschaut.", "Deleting is done – now it only checks what is left.") : suchen ? T3("Nur lesen – es wird nichts verändert.", "Read only – nothing is changed.", "Только чтение — ничего не изменяется.") : T3("Es wird noch nichts gelöscht – vorher kommt immer die Abschlussfrage.", "Nothing is deleted yet – the final question always comes first.", "Пока ничего не удаляется — сначала требуется окончательное подтверждение."));
@@ -7170,9 +7170,9 @@ static char *fd_zustand_json(void)
                 fj_s(x, "titel2", fe ? (nf == 1 ? T("Eins ist noch nicht weg.", "One thing is not gone yet.") : nf > 1 ? a_fmt(fa, T("%d sind noch nicht weg.", "%d are not gone yet."), nf) : T3("Nicht alles hat geklappt.", "Not everything worked.", "Не все операции выполнены успешно."))
                                      : sim ? T3("Simulation fertig.", "Simulation done.", "Симуляция завершена.") : T3("Alles gelöscht.", "All deleted.", "Всё удалено."));
                 bool nichts = fe && nf > 0 && nf >= erg_n;   /* NEU 1.4: angehalten, bevor etwas gelöscht war */
-                fj_s(x, "s1", nichts ? T3("Es wurde nichts gelöscht.", "Nothing was deleted.", "Ничего не удалено.") : fe ? T("Alles andere ist gelöscht · ", "Everything else is deleted · ") : "");
+                fj_s(x, "s1", nichts ? T3("Es wurde nichts gelöscht.", "Nothing was deleted.", "Ничего не удалено.") : fe ? T3("Alles andere ist gelöscht · ", "Everything else is deleted · ", "Остальное удалено · ") : "");
                 fj_s(x, "gt", nichts ? "" : gt);
-                fj_s(x, "s3", nichts ? "" : fe ? T(" freigeräumt", " freed") : sim ? T(" würden frei · es wurde nichts gelöscht", " would be freed · nothing was deleted") : T(" freigeräumt · nichts ist übrig geblieben", " freed · nothing is left over"));
+                fj_s(x, "s3", nichts ? "" : fe ? T3(" freigeräumt", " freed", " освобождено") : sim ? T3(" würden frei · es wurde nichts gelöscht", " would be freed · nothing was deleted", " будет освобождено · ничего не удалено") : T3(" freigeräumt · nichts ist übrig geblieben", " freed · nothing is left over", " освобождено · ничего не осталось"));
                 }
             }
         }
@@ -7408,7 +7408,7 @@ static void fd_befehl(const cJSON *j)
 #endif
             if (fd_antworten(nr, D_FERTIG, false, false, NULL)) nach_aktion = na; }
     }
-    else if (!strcmp(b, "abbrechen")) { if (G.beschaeftigt && G.art == D_KEINER && A.abbrechbar && !K->abbruch) { K->abbruch = true; ui_stand(NULL, T("Breche ab ...", "Cancelling ..."), ABLAUF_BALKEN_GLEICH); } }
+    else if (!strcmp(b, "abbrechen")) { if (G.beschaeftigt && G.art == D_KEINER && A.abbrechbar && !K->abbruch) { K->abbruch = true; ui_stand(NULL, T3("Breche ab ...", "Cancelling ...", "Отмена ..."), ABLAUF_BALKEN_GLEICH); } }
     else if (!strcmp(b, "anhalten")) { if (A.loescht && A.anhaltbar && G.art == D_KEINER && !anhalten_gewuenscht && ablauf_loeschen_anhalten(&A)) { anhalten_gewuenscht = true; kurz(T3("Wird nach diesem Eintrag angehalten.", "Stopping after this entry.", "Остановка после этого элемента.")); } }
     else if (!strcmp(b, "beenden")) { if (frei && !A.loescht) { ui_log(NULL, T3("PS5 Cleanup beendet sich (im Browser gewählt).", "PS5 Cleanup quits (chosen in the browser).", "PS5 Cleanup завершает работу (команда из браузера).")); laeuft = false; } }
 }
