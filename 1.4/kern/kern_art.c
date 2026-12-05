@@ -804,12 +804,12 @@ static const char *spiel_von(arena *a, const char *t)
 static const char *pkg_was(arena *a, const eintrag *f)
 {
     if (f->PkgAnzahl > 1)
-        return a_fmt(a, f->PkgArt == PKG_UPDATE ? T("Updates (%d PKG-Dateien)", "Updates (%d PKG files)") : f->PkgArt == PKG_DLC ? T("Zusatzinhalte (%d PKG-Dateien)", "Add-ons (%d PKG files)")
-                                                : T("Installationsdateien (%d PKG-Dateien)", "Install files (%d PKG files)"), f->PkgAnzahl);
+        return a_fmt(a, f->PkgArt == PKG_UPDATE ? T3("Updates (%d PKG-Dateien)", "Updates (%d PKG files)", "Обновления (файлов PKG: %d)") : f->PkgArt == PKG_DLC ? T3("Zusatzinhalte (%d PKG-Dateien)", "Add-ons (%d PKG files)", "Дополнения (файлов PKG: %d)")
+                                                : T3("Installationsdateien (%d PKG-Dateien)", "Install files (%d PKG files)", "Установочные файлы (PKG: %d)"), f->PkgAnzahl);
     const char *v = f->PkgVer ? f->PkgVer : "";
-    if (f->PkgArt == PKG_UPDATE) return VERB(a, T("Update-Datei", "Update file"), v[0] ? " " : "", v);
-    if (f->PkgArt == PKG_DLC) return VERB(a, T("Zusatzinhalt-Datei", "Add-on file"), v[0] ? ": " : "", v);
-    return T("Installationsdatei", "Install file");
+    if (f->PkgArt == PKG_UPDATE) return VERB(a, T3("Update-Datei", "Update file", "Файл обновления"), v[0] ? " " : "", v);
+    if (f->PkgArt == PKG_DLC) return VERB(a, T3("Zusatzinhalt-Datei", "Add-on file", "Файл дополнения"), v[0] ? ": " : "", v);
+    return T3("Installationsdatei", "Install file", "Установочный файл");
 }
 static const char *pkg_block(arena *a, const eintrag *f)
 {
@@ -821,11 +821,11 @@ static const char *pkg_block(arena *a, const eintrag *f)
 static const char *store_was(const eintrag *f)
 {
     const char *p = f->PfadeBasis.n > 0 ? f->PfadeBasis.e[0] : "";
-    if (f->StoreTeil == STORE_BELEG) return T("Beleg von ProsperoStore", "receipt of ProsperoStore");
-    if (f->StoreTeil == STORE_FASSUNG) return r_m(p, "/prosperostore/backup/") ? T("Sicherung von ProsperoStore aus einem Update", "backup of ProsperoStore from an update")
-                                                                             : T("ältere Fassung, von ProsperoStore aufgehoben", "older version kept by ProsperoStore");
-    return r_m(p, "/prosperostore/trash/") ? T("Rest einer Deinstallation durch ProsperoStore", "leftover of an uninstall by ProsperoStore")
-                                           : T("angefangener Download von ProsperoStore", "unfinished download of ProsperoStore");
+    if (f->StoreTeil == STORE_BELEG) return T3("Beleg von ProsperoStore", "receipt of ProsperoStore", "Квитанция ProsperoStore");
+    if (f->StoreTeil == STORE_FASSUNG) return r_m(p, "/prosperostore/backup/") ? T3("Sicherung von ProsperoStore aus einem Update", "backup of ProsperoStore from an update", "Резервная копия ProsperoStore после обновления")
+                                                                             : T3("ältere Fassung, von ProsperoStore aufgehoben", "older version kept by ProsperoStore", "Предыдущая версия, сохранённая ProsperoStore");
+    return r_m(p, "/prosperostore/trash/") ? T3("Rest einer Deinstallation durch ProsperoStore", "leftover of an uninstall by ProsperoStore", "Остатки удаления через ProsperoStore")
+                                           : T3("angefangener Download von ProsperoStore", "unfinished download of ProsperoStore", "Незавершённая загрузка ProsperoStore");
 }
 /* NEU 1.3 (PS5-Test da_Chris86 21.11.2026 15:23/15:59: in der Liste und auf der Ergebnisseite stand "ps4mount-Daten: CUSA00003 (DRIVECLUB™)" und
  * "Web-Zwischenspeicher: PPSA01650 (YouTube)" - überall sonst steht der Name ohne Kennung): Daten je App im Block der App (MitApp) heißen wie
@@ -901,33 +901,33 @@ static const char *zeile_ohne_warnung(arena *a, const eintrag *f)
         const char *pk = zusatz_von(a, t, "PKG: ");   /* NEU 1.0.8: Spielname aus dem PKG (2.2) */
         return VERB(a, o, m ? a_kopie_n(a, t, (size_t)(m - t)) : t, pk ? VERB(a, " – PKG: ", pk) : "");
     }
-    case ART_SPIEL:          return VERB(a, o, name_von(a, t, NULL), T(" – Spiel", " – game"));
-    case ART_APP:            return VERB(a, o, name_von(a, t, NULL), T(" – App", " – app"));
+    case ART_SPIEL:          return VERB(a, o, name_von(a, t, NULL), T3(" – Spiel", " – game", " — игра"));
+    case ART_APP:            return VERB(a, o, name_von(a, t, NULL), T3(" – App", " – app", " — приложение"));
     case ART_UPDATE:         return VERB(a, o, name_von(a, t, NULL), " – Update");
     case ART_DLC: {
         int p = txt_index(t, T(" - Zusatzinhalt: ", " - add-on: "));
-        return VERB(a, o, name_von(a, t, NULL), T(" – Zusatzinhalt", " – add-on"), p >= 0 ? VERB(a, ": ", t + p + strlen(T(" - Zusatzinhalt: ", " - add-on: "))) : "");
+        return VERB(a, o, name_von(a, t, NULL), T3(" – Zusatzinhalt", " – add-on", " — дополнение"), p >= 0 ? VERB(a, ": ", t + p + strlen(T(" - Zusatzinhalt: ", " - add-on: "))) : "");
     }
-    case ART_SM_KACHEL:      return VERB(a, o, name_von(a, t, NULL), T(" – ShadowMount-Kachel", " – ShadowMount tile"));
-    case ART_SM_DATEI:       return VERB(a, o, name_von(a, t, NULL), playden_starter(f) ? T(" – Starter (Playden)", " – launcher (Playden)") : T(" – Spieldatei", " – game file"));
-    case ART_SM_TOT:         return VERB(a, T("Kachel ohne Spiel: ", "Tile without game: "), name_von(a, t, NULL));
+    case ART_SM_KACHEL:      return VERB(a, o, name_von(a, t, NULL), T3(" – ShadowMount-Kachel", " – ShadowMount tile", " — плитка ShadowMount"));
+    case ART_SM_DATEI:       return VERB(a, o, name_von(a, t, NULL), playden_starter(f) ? T3(" – Starter (Playden)", " – launcher (Playden)", " — лаунчер (Playden)") : T3(" – Spieldatei", " – game file", " — файл игры"));
+    case ART_SM_TOT:         return VERB(a, T3("Kachel ohne Spiel: ", "Tile without game: ", "Плитка без игры: "), name_von(a, t, NULL));
     case ART_ABBILD: {       /* NEU 1.0.8: Spielname aus dem Abbild (2.1) vorne, der Dateiname dahinter */
         /* NEU 1.0.10 (da_Chris86 14.11.2026 07:58, Codex-Pruefung 260): PS3-ISO - der Spielname ohne Kennung und Endung, davor was es ist */
         if (f->BlockName && (strstr(t, "[PS3-Spiel, ISO]") || strstr(t, "[PS3 game, ISO]"))) return VERB(a, o, T("PS3-Spiel (ISO): ", "PS3 game (ISO): "), f->BlockName);
         const char *sp = spiel_von(a, t);
-        return sp ? VERB(a, o, T("Spieldatei ohne Kachel: ", "Game file without tile: "), sp, " (", name_von(a, t, NULL), ")")
-                  : VERB(a, o, T("Spieldatei ohne Kachel: ", "Game file without tile: "), name_von(a, t, NULL));
+        return sp ? VERB(a, o, T3("Spieldatei ohne Kachel: ", "Game file without tile: ", "Файл игры без плитки: "), sp, " (", name_von(a, t, NULL), ")")
+                  : VERB(a, o, T3("Spieldatei ohne Kachel: ", "Game file without tile: ", "Файл игры без плитки: "), name_von(a, t, NULL));
     }
     case ART_SPIELSTAND:     return VERB(a, name_von(a, t, T("Spielstand ", "Saved data ")), T(" – Spielstände", " – saved data"));
-    case ART_TR_FORTSCHRITT: return VERB(a, name_von(a, t, T("Trophäen-Fortschritt: ", "Trophy progress: ")), T(" – dein Trophäen-Fortschritt", " – your trophy progress"),
-                                         f->ListeNr > 0 ? a_fmt(a, T(" (Liste %d)", " (list %d)"), f->ListeNr) : "",
-                                         zusatz_von(a, t, T("Kopie: ", "copy: ")) ? T(" (Kopie)", " (copy)") : "");   /* NEU 1.0.8: "<Liste>_BK" */
-    case ART_TR_ZAEHLER:     return T("Trophäen-Gesamtzähler", "Trophy totals");
+    case ART_TR_FORTSCHRITT: return VERB(a, name_von(a, t, T("Trophäen-Fortschritt: ", "Trophy progress: ")), T3(" – dein Trophäen-Fortschritt", " – your trophy progress", " — ваш прогресс трофеев"),
+                                         f->ListeNr > 0 ? a_fmt(a, T3(" (Liste %d)", " (list %d)", " (список %d)"), f->ListeNr) : "",
+                                         zusatz_von(a, t, T("Kopie: ", "copy: ")) ? T3(" (Kopie)", " (copy)", " (копия)") : "");   /* NEU 1.0.8: "<Liste>_BK" */
+    case ART_TR_ZAEHLER:     return T3("Trophäen-Gesamtzähler", "Trophy totals", "Общие счётчики трофеев");
     case ART_TR_LISTE:
-    case ART_TR_LISTE_REST:  return VERB(a, name_von(a, t, T("Trophäen-Liste: ", "Trophy list: ")), T(" – Trophäen-Liste", " – trophy list"),
+    case ART_TR_LISTE_REST:  return VERB(a, name_von(a, t, T("Trophäen-Liste: ", "Trophy list: ")), T3(" – Trophäen-Liste", " – trophy list", " — список трофеев"),
                                          f->ListeNr > 0 ? a_fmt(a, " %d", f->ListeNr) : "");   /* NEU 1.0.7 (02.11.2026): mehrere Listen eines Spiels */
-    case ART_TOOL_KACHEL:    return VERB(a, name_von(a, t, T("Tool-Kachel: ", "Tool tile: ")), T(" – Kachel", " – tile"));
-    case ART_SPIEL_SICHERUNG: { const char *m = strstr(t, "  ["); return VERB(a, o, T("Spiel-Sicherung: ", "Game backup: "), m ? a_kopie_n(a, t, (size_t)(m - t)) : t); }
+    case ART_TOOL_KACHEL:    return VERB(a, name_von(a, t, T("Tool-Kachel: ", "Tool tile: ")), T3(" – Kachel", " – tile", " — плитка"));
+    case ART_SPIEL_SICHERUNG: { const char *m = strstr(t, "  ["); return VERB(a, o, T3("Spiel-Sicherung: ", "Game backup: ", "Резервная копия игры: "), m ? a_kopie_n(a, t, (size_t)(m - t)) : t); }
     case ART_JAILBREAK: {
         const char *w = kern_jb_weg_eintrag(f);
         const char *n = txt_beginnt(t, T("Spielstand ", "Saved data ")) ? VERB(a, name_von(a, t, T("Spielstand ", "Saved data ")), T(" – Spielstand", " – saved data"))
