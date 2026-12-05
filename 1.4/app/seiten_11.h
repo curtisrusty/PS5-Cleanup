@@ -88,7 +88,7 @@ static int version_pille11(int xr, int cy, int xl)   /* xl: bis dahin reichen di
 {
     char un[32]; upd_holen(un, sizeof un);
     if (un[0]) {
-        const char *b = a_fmt(fa, T("Update %s verfügbar", "Update %s available"), un);
+        const char *b = a_fmt(fa, T3("Update %s verfügbar", "Update %s available", "Доступно обновление %s"), un);
 #ifdef VERSION_BAU   /* NEU 1.1 (da_Chris86 15.11.2026 23:24): Testfassungen zeigen hier die Bauzeit statt der Versionsnummer - sonst ist sie bei verfügbarem Update nirgends zu sehen */
         const char *a = VERB(fa, SP_EN ? VERSION_BAU_EN : VERSION_BAU, " · ");
         if (12 + 22 + 10 + textbreite(2, 24, a) + textbreite(1, 24, b) + 16 > xr - xl) a = VERB(fa, SP_EN ? "Build " : "Bau ", __TIME__, " · ");   /* zu eng neben den Tasten: nur die Uhrzeit */
@@ -159,7 +159,7 @@ static void fuss11(const fussknopf *kn, int n, const char *rechts_zusatz)
         const char *t = kn[i].t;
         if (halt && kn[i].k == KN_O) {
             /* ○ halten beendet (kreis_gehalten) - "Beenden …", wenn es in die Pille passt (sonst bleibt der Text, nichts verschiebt sich) */
-            const char *nt = T("Beenden …", "Quitting …");
+            const char *nt = T3("Beenden …", "Quitting …", "Выход …");
             if (textbreite(1, 24, nt) <= textbreite(1, 24, t)) t = nt;
         }
         text(x + FUSS_PILLE_L + knopf11_breite(kn[i].k) + 12, gl11(FUSS11_Y, 44, 24), 1, 24, S_TEXT_W, t); x += w + 12;
@@ -185,13 +185,13 @@ static int warn_pillen11(int x, int cy)
     const char *h[2] = { NULL, NULL }; int n = 0;
 #ifndef KERN_LOESCHEN
 #ifdef NUR_LESEN
-    h[n++] = T("TEST: NUR LESEN", "TEST: READ ONLY");
+    h[n++] = T3("TEST: NUR LESEN", "TEST: READ ONLY", "ТЕСТ: ТОЛЬКО ЧТЕНИЕ");
 #else
     h[n++] = "SIMULATION";
 #endif
 #endif
 #ifndef NUR_LESEN
-    if (testmodus) h[n++] = T("TESTMODUS", "TEST MODE");
+    if (testmodus) h[n++] = T3("TESTMODUS", "TEST MODE", "ТЕСТОВЫЙ РЕЖИМ");
 #endif
     for (int i = 0; i < n; i++) {
         int w = textbreite(1, 22, h[i]) + 28; gold11(x, cy - 18, w, 36, 18, 1); text(x + 14, gl11(cy - 18, 36, 22), 1, 22, S_GOLD, h[i]); x += w + 12;
@@ -203,13 +203,13 @@ static int warn_pillen11(int x, int cy)
  * nur als Kreis - so passen Schritte und Optionen-Knopf nebeneinander. Gleiche Regel in fern_seite.html (schritte/schritteBreite). */
 static int schritte11_breite_k(int schritt, bool kurz)
 {
-    const char *sn[3] = { T("Prüfen", "Scan"), T("Auswählen", "Select"), T("Löschen", "Delete") };
+    const char *sn[3] = { T3("Prüfen", "Scan", "Сканировать"), T3("Auswählen", "Select", "Выбрать"), T3("Löschen", "Delete", "Удалить") };
     int ges = 0; for (int i = 0; i < 3; i++) { bool nm = !kurz || i + 1 == schritt; ges += 40 + (nm ? 10 + textbreite(i + 1 == schritt ? 1 : 0, 24, sn[i]) : 0) + (i < 2 ? 12 + 40 + 12 : 0); }
     return ges;
 }
 static void schritte11_k(int xr, int cy, int schritt, bool kurz)
 {
-    const char *sn[3] = { T("Prüfen", "Scan"), T("Auswählen", "Select"), T("Löschen", "Delete") };
+    const char *sn[3] = { T3("Prüfen", "Scan", "Сканировать"), T3("Auswählen", "Select", "Выбрать"), T3("Löschen", "Delete", "Удалить") };
     int x = xr - schritte11_breite_k(schritt, kurz);
     for (int i = 0; i < 3; i++) {
         int nr = i + 1; char z[4]; snprintf(z, sizeof z, "%d", nr);
@@ -267,13 +267,13 @@ static const char *jb_ueber11(const char *n, const char **kurz)
 {
     *kurz = n;
     if (!n) return "";
-    if (strstr(n, "YouTube") || strstr(n, "Y2JB")) { *kurz = "Y2JB"; return T("über YouTube", "via YouTube"); }
-    if (strstr(n, "Netflix")) { *kurz = "NFNH"; return T("über Netflix", "via Netflix"); }
-    if (strstr(n, "Ren'Py") || strstr(n, "yarpe")) { *kurz = "YARPE"; return T("über ein Ren'Py-Spiel", "via a Ren'Py game"); }
-    if (strstr(n, "PS2")) { *kurz = "mast1c0re / Luac0re"; return T("über einen PS2-Spielstand", "via a PS2 save"); }
-    if (strstr(n, "Lua")) { *kurz = "Lua"; return T("über ein Lua-Spiel", "via a Lua game"); }
-    if (strstr(n, "Autoloader")) { *kurz = "WebKit-Autoloader"; return T("über den Browser", "via the browser"); }
-    if (strstr(n, "WebKit") || strstr(n, "Browser")) { *kurz = "WebKit"; return strstr(n, T("möglich", "possible")) ? T("über den Browser (möglich)", "via the browser (possible)") : T("über den Browser", "via the browser"); }
+    if (strstr(n, "YouTube") || strstr(n, "Y2JB")) { *kurz = "Y2JB"; return T3("über YouTube", "via YouTube", "через YouTube"); }
+    if (strstr(n, "Netflix")) { *kurz = "NFNH"; return T3("über Netflix", "via Netflix", "через Netflix"); }
+    if (strstr(n, "Ren'Py") || strstr(n, "yarpe")) { *kurz = "YARPE"; return T3("über ein Ren'Py-Spiel", "via a Ren'Py game", "через игру Ren'Py"); }
+    if (strstr(n, "PS2")) { *kurz = "mast1c0re / Luac0re"; return T3("über einen PS2-Spielstand", "via a PS2 save", "через сохранение PS2"); }
+    if (strstr(n, "Lua")) { *kurz = "Lua"; return T3("über ein Lua-Spiel", "via a Lua game", "через игру Lua"); }
+    if (strstr(n, "Autoloader")) { *kurz = "WebKit-Autoloader"; return T3("über den Browser", "via the browser", "через браузер"); }
+    if (strstr(n, "WebKit") || strstr(n, "Browser")) { *kurz = "WebKit"; return strstr(n, T("möglich", "possible")) ? T3("über den Browser (möglich)", "via the browser (possible)", "через браузер (возможно)") : T3("über den Browser", "via the browser", "через браузер"); }
     return n;
 }
 /* erster erkannter Jailbreak-Weg ("WebKit im Browser (möglich)"), NULL = keiner bzw. noch nicht nachgeschaut */
@@ -295,31 +295,31 @@ static void start_oben11(bool fertig)
     { flaeche r = { false, V1(0, 0), 0x1E4A73, 1, 1, 1, 0, 0 }; flaeche_zeichnen(R11_X, y, bw, h, 24, &r); }
     int cx = R11_X + bw + 24, cw = BREITE - R11_X - cx, chh = (h - 32) / 3;
     /* Konsole: steht sofort fest (liest das System) */
-    const char *reihe = K->MODELL_TYP[0] ? kern_modell_reihe(K->MODELL_TYP, K->MODELL_DIGITAL) : T("Unbekanntes Modell", "Unknown model");
+    const char *reihe = K->MODELL_TYP[0] ? kern_modell_reihe(K->MODELL_TYP, K->MODELL_DIGITAL) : T3("Unbekanntes Modell", "Unknown model", "Неизвестная модель");
     bool lw = strcmp(K->MODELL_TYP, "fat") ? kern_kopplungs_stufe(K) == KOPPLUNG_BESTAETIGT : false;
-    const char *titel = lw ? VERB(fa, reihe, T(" mit Laufwerk", " with disc drive")) : reihe;
-    const char *nr = KI.modell[0] ? a_kopie_n(fa, KI.modell, strcspn(KI.modell, " ")) : T("Modell nicht erkannt", "Model not detected");
+    const char *titel = lw ? VERB(fa, reihe, T3(" mit Laufwerk", " with disc drive", " с дисководом")) : reihe;
+    const char *nr = KI.modell[0] ? a_kopie_n(fa, KI.modell, strcspn(KI.modell, " ")) : T3("Modell nicht erkannt", "Model not detected", "Модель не определена");
     chip11(cx, y, cw, chh, 0, SYM_KONSOLE, konsole_bild11(), titel, KI.firmware[0] ? VERB(fa, nr, " · Firmware ", KI.firmware) : nr);
     /* Laufwerks-Kopplung: liest PS5 Cleanup beim Start (nur lesen) */
     {
         kopplungsart ks = kern_kopplungs_stufe(K);
-        if (ks == KOPPLUNG_BESTAETIGT) chip11(cx, y + chh + 16, cw, chh, 1, SYM_SCHILD_HAKEN, NULL, T("Laufwerk gekoppelt", "Disc drive paired"), T("bleibt immer geschützt", "always stays protected"));
+        if (ks == KOPPLUNG_BESTAETIGT) chip11(cx, y + chh + 16, cw, chh, 1, SYM_SCHILD_HAKEN, NULL, T3("Laufwerk gekoppelt", "Disc drive paired", "Дисковод привязан"), T3("bleibt immer geschützt", "always stays protected", "всегда под защитой"));
         else {
             const char *t = kern_laufwerk_text(K), *dp = strstr(t, ": ");
-            chip11(cx, y + chh + 16, cw, chh, ks == KOPPLUNG_KEINE ? 0 : 3, SYM_SCHEIBE, NULL, dp ? a_kopie_n(fa, t, (size_t)(dp - t)) : t, T("wird nie verändert", "never changed"));
+            chip11(cx, y + chh + 16, cw, chh, ks == KOPPLUNG_KEINE ? 0 : 3, SYM_SCHEIBE, NULL, dp ? a_kopie_n(fa, t, (size_t)(dp - t)) : t, T3("wird nie verändert", "never changed", "не изменяется"));
         }
     }
     /* Jailbreak: erst nach dem Nachschauen bekannt */
     {
         int jy = y + 2 * (chh + 16);
         const char *warn = NULL, *jb = fertig && !G.beschaeftigt ? kern_jailbreak_erkannt(K, fa, &warn) : NULL;
-        if (!fertig || G.beschaeftigt) chip11(cx, jy, cw, chh, 3, G.beschaeftigt ? SYM_LAEDT : SYM_JAILBREAK, NULL, "Jailbreak",   /* PS5-Test 15.11.2026: der stehende Dreh-Kreis sah aus wie ein halber Balken */ G.beschaeftigt ? T("wird erkannt …", "being detected …") : T("noch nicht geprüft", "not checked yet"));
-        else if (!jb) chip11(cx, jy, cw, chh, 0, SYM_JAILBREAK, NULL, "Jailbreak", T("kein Einstieg gefunden", "no entry found"));
+        if (!fertig || G.beschaeftigt) chip11(cx, jy, cw, chh, 3, G.beschaeftigt ? SYM_LAEDT : SYM_JAILBREAK, NULL, "Jailbreak",   /* PS5-Test 15.11.2026: der stehende Dreh-Kreis sah aus wie ein halber Balken */ G.beschaeftigt ? T3("wird erkannt …", "being detected …", "определяется …") : T3("noch nicht geprüft", "not checked yet", "ещё не проверено"));
+        else if (!jb) chip11(cx, jy, cw, chh, 0, SYM_JAILBREAK, NULL, "Jailbreak", T3("kein Einstieg gefunden", "no entry found", "точка входа не найдена"));
         else {
             sliste nm = r_split(fa, jb, ", ");
             const char *erst = nm.n ? nm.e[0] : jb;
             const char *kurz, *ueber = jb_ueber11(erst, &kurz);
-            const char *unter = VERB(fa, kurz, " · ", nm.n > 1 ? a_fmt(fa, T("bleibt geschützt · %d weitere erkannt", "stays protected · %d more detected"), nm.n - 1) : T("bleibt geschützt", "stays protected"));
+            const char *unter = VERB(fa, kurz, " · ", nm.n > 1 ? a_fmt(fa, T3("bleibt geschützt · %d weitere erkannt", "stays protected · %d more detected", "под защитой · найдено ещё %d"), nm.n - 1) : T3("bleibt geschützt", "stays protected", "под защитой"));
             chip11(cx, jy, cw, chh, 2, SYM_SCHILD_HAKEN, NULL, VERB(fa, "Jailbreak ", ueber), unter);
         }
     }
@@ -372,8 +372,8 @@ static speicher11 speicher11_holen(void)
 }
 static const char *ort_name11(int o, int usb_n)
 {
-    switch (o) { case 0: return T("Interne SSD", "Internal SSD"); case 1: return T("M.2-SSD", "M.2 SSD"); case 2: return T("Erweiterter Speicher", "Extended storage");
-    default: return usb_n > 1 ? a_fmt(fa, T("USB-Laufwerke (%d)", "USB drives (%d)"), usb_n) : T("USB-Laufwerk", "USB drive"); }
+    switch (o) { case 0: return T3("Interne SSD", "Internal SSD", "Внутренний SSD"); case 1: return T3("M.2-SSD", "M.2 SSD", "SSD M.2"); case 2: return T3("Erweiterter Speicher", "Extended storage", "Расширенное хранилище");
+    default: return usb_n > 1 ? a_fmt(fa, T3("USB-Laufwerke (%d)", "USB drives (%d)", "USB-накопители (%d)"), usb_n) : T3("USB-Laufwerk", "USB drive", "USB-накопитель"); }
 }
 
 /* ------------------------------------------------------------------ Startseite (vor dem Nachschauen, beim Nachschauen, danach) */
@@ -388,9 +388,9 @@ static void start_neu11(int x, int y, int w, int h)
     char (*p)[UPD_NEU_LAENGE] = a_hole(fa, sizeof(char[UPD_PUNKTE][UPD_NEU_LAENGE]));
     int n = upd_punkte_holen(p);
     gold11(x, y, w, h, 16, 1);
-    text(x + 24, y + 36, 1, 22, S_GOLD, a_fmt(fa, T("NEU IN %s", "NEW IN %s"), un));
-    const char *li = T("Alles dazu: github.com/xXBneutzerNameXx/PS5-Cleanup", "Details: github.com/xXBneutzerNameXx/PS5-Cleanup");
-    if (n == 0) li = T("Was neu ist: github.com/xXBneutzerNameXx/PS5-Cleanup", "What's new: github.com/xXBneutzerNameXx/PS5-Cleanup");
+    text(x + 24, y + 36, 1, 22, S_GOLD, a_fmt(fa, T3("NEU IN %s", "NEW IN %s", "НОВОЕ В %s"), un));
+    const char *li = T3("Alles dazu: github.com/xXBneutzerNameXx/PS5-Cleanup", "Details: github.com/xXBneutzerNameXx/PS5-Cleanup", "Подробнее: github.com/xXBneutzerNameXx/PS5-Cleanup");
+    if (n == 0) li = T3("Was neu ist: github.com/xXBneutzerNameXx/PS5-Cleanup", "What's new: github.com/xXBneutzerNameXx/PS5-Cleanup", "Что нового: github.com/xXBneutzerNameXx/PS5-Cleanup");
     text_passend(x + 24, y + h - 20, 0, 20, 16, S_GRAU, li, w - 48);
     int py = y + 36 + 40, unten = y + h - 20 - 32;   /* Grundlinie der ersten Zeile; tiefer darf keine Zeile stehen */
     if (SP_EN) {   /* ganze Sätze des englischen Kurztexts, solange sie passen */
@@ -417,18 +417,17 @@ static void start_vorher11(int y, int h)
     /* links: Nachschauen; rechts: So geht's */
     int lw = 620, rx = R11_X + lw + 24, rw = BREITE - R11_X - rx;
     karte11(R11_X, y, lw, h, 20);
-    text(R11_X + 32, y + 32 + 40, 3, 40, S_TEXT_W, T("Bereit zum Nachschauen", "Ready to scan"));
-    int ah = absatz_max(R11_X + 32, y + 32 + 40 + 44, 0, 26, S_TEXT2, T("PS5 Cleanup schaut nach, was auf deiner PS5 liegt. Dabei wird nur gelesen – nichts wird verändert.",
-                                                                       "PS5 Cleanup looks at what is on your PS5. It only reads – nothing is changed."), lw - 64, 36, 3);
+    text(R11_X + 32, y + 32 + 40, 3, 40, S_TEXT_W, T3("Bereit zum Nachschauen", "Ready to scan", "Готово к сканированию"));
+    int ah = absatz_max(R11_X + 32, y + 32 + 40 + 44, 0, 26, S_TEXT2, T3("PS5 Cleanup schaut nach, was auf deiner PS5 liegt. Dabei wird nur gelesen – nichts wird verändert.", "PS5 Cleanup looks at what is on your PS5. It only reads – nothing is changed.", "PS5 Cleanup проверяет содержимое PS5. Только чтение — ничего не изменяется."), lw - 64, 36, 3);
     { int oben = y + 32 + 40 + 44 + ah - 6, by = y + h - 32 - 76; start_neu11(R11_X + 32, oben, lw - 64, by - 24 - oben); }   /* NEU 1.3 */
     { int by = y + h - 32 - 76; leuchten(R11_X + 32, by, lw - 64, 76, 18, 20, S_BLAU, .45f); flaeche f = F_HAUPT11(); flaeche_zeichnen(R11_X + 32, by, lw - 64, 76, 18, &f);
-      const char *t = T("Nachschauen", "Scan"); int tw = textbreite(3, 30, t), gx = R11_X + 32 + (lw - 64 - (42 + 14 + tw)) / 2;
+      const char *t = T3("Nachschauen", "Scan", "Сканировать"); int tw = textbreite(3, 30, t), gx = R11_X + 32 + (lw - 64 - (42 + 14 + tw)) / 2;
       knopf11(KN_X, gx, by + 38, S_TEXT_W); text(gx + 56, gl11(by, 76, 30), 3, 30, S_TEXT_W, t); }
     karte11(rx, y, rw, h, 20);
-    text(rx + 32, y + 32 + 24, 1, 24, S_GRAU2, T("SO GEHT ES", "HOW IT WORKS"));
-    const char *st[3][2] = { { T("Nachschauen", "Scan"), T("Nur lesen, nichts wird verändert.", "Read only, nothing is changed.") },
-                             { T("Auswählen", "Select"), T("Du entscheidest, was weg soll – nichts ist vorher angehakt.", "You decide what should go – nothing is ticked beforehand.") },
-                             { T("Löschen", "Delete"), T("Erst nach deiner Bestätigung.", "Only after you confirm.") } };
+    text(rx + 32, y + 32 + 24, 1, 24, S_GRAU2, T3("SO GEHT ES", "HOW IT WORKS", "КАК ЭТО РАБОТАЕТ"));
+    const char *st[3][2] = { { T3("Nachschauen", "Scan", "Сканировать"), T3("Nur lesen, nichts wird verändert.", "Read only, nothing is changed.", "Только чтение, ничего не изменяется.") },
+                             { T3("Auswählen", "Select", "Выбрать"), T3("Du entscheidest, was weg soll – nichts ist vorher angehakt.", "You decide what should go – nothing is ticked beforehand.", "Вы сами выбираете, что удалить. Изначально ничего не отмечено.") },
+                             { T3("Löschen", "Delete", "Удалить"), T3("Erst nach deiner Bestätigung.", "Only after you confirm.", "Только после вашего подтверждения.") } };
     int sy = y + 32 + 24 + 24;
     for (int i = 0; i < 3; i++) {
         char z[4]; snprintf(z, sizeof z, "%d", i + 1);
@@ -442,8 +441,8 @@ static void start_vorher11(int y, int h)
     int gy = y + h - 32 - 72;
     gold11(rx + 32, gy, rw - 64, 72, 14, 1);
     symbol(SYM_WARNUNG, rx + 32 + 18, gy + 22, 28, S_GOLD);
-    text(rx + 32 + 60, gy + 30, 1, 24, S_GOLD_T, kuerzen(1, 24, T("Vorher alle Programme schließen, die weg sollen.", "First close all programs you want to remove."), rw - 64 - 80));
-    text(rx + 32 + 60, gy + 58, 0, 22, S_TEXT2, kuerzen(0, 22, T("Am sichersten: PS5 neu starten und nur Jailbreak und PS5 Cleanup laden.", "Safest: restart the PS5 and load only the jailbreak and PS5 Cleanup."), rw - 64 - 80));
+    text(rx + 32 + 60, gy + 30, 1, 24, S_GOLD_T, kuerzen(1, 24, T3("Vorher alle Programme schließen, die weg sollen.", "First close all programs you want to remove.", "Сначала закройте все программы, которые хотите удалить."), rw - 64 - 80));
+    text(rx + 32 + 60, gy + 58, 0, 22, S_TEXT2, kuerzen(0, 22, T3("Am sichersten: PS5 neu starten und nur Jailbreak und PS5 Cleanup laden.", "Safest: restart the PS5 and load only the jailbreak and PS5 Cleanup.", "Безопаснее всего перезапустить PS5 и запустить только джейлбрейк и PS5 Cleanup."), rw - 64 - 80));
 }
 static Uint32 suche_seit11;   /* wann das Nachschauen begann (für "noch etwa …") */
 /* NEU 1.1 (da_Chris86 16.11.2026: "Das soll schon der Echtzeit entsprechen"): Prozent beim Nachschauen. Die Sicherheitsprüfung (Schritt 0)
@@ -481,7 +480,7 @@ static void start_suche11(int y, int h)
     int lw = 560, rx = R11_X + lw + 24, rw = BREITE - R11_X - rx;
     karte11(R11_X, y, lw, h, 20);
     {
-        zeilen z = umbrechen(1, 30, ab ? T("Wird abgebrochen …", "Cancelling …") : T("Ich schaue nach, was auf deiner PS5 liegt", "Looking at what is on your PS5"), lw - 64);
+        zeilen z = umbrechen(1, 30, ab ? T3("Wird abgebrochen …", "Cancelling …", "Отмена …") : T3("Ich schaue nach, was auf deiner PS5 liegt", "Looking at what is on your PS5", "Проверка содержимого PS5"), lw - 64);
         for (int i = 0; i < z.n && i < 2; i++) text_mitte(R11_X + lw / 2, y + 32 + 34 + i * 38, 1, 30, S_TEXT_W, z.z[i]);
     }
     float cx = R11_X + lw / 2.f, cy = y + 32 + 76 + 30 + 135;
@@ -491,8 +490,8 @@ static void start_suche11(int y, int h)
     kreis(cx, cy, 117, 0x161E28);
     text_mitte((int)cx, (int)cy + 20, 3, 72, S_TEXT_W, a_fmt(fa, "%d %%", pz));
     {
-        Uint32 ms = SDL_GetTicks() - arbeit_seit; const char *rz = T("wird gezählt …", "estimating …");   /* 1.1: seit diesem Nachschauen (suche_seit11 galt nur für das erste) */
-        if (suche_rest11_ok && pz >= 15 && ms > 1500) { long rest = (long)((double)ms * (100 - pz) / pz / 1000.0) + 1; rz = rest >= 60 ? a_fmt(fa, T("noch etwa %ld Min.", "about %ld min left"), (rest + 30) / 60) : a_fmt(fa, T("noch etwa %ld Sek.", "about %ld s left"), rest); }
+        Uint32 ms = SDL_GetTicks() - arbeit_seit; const char *rz = T3("wird gezählt …", "estimating …", "оценка …");   /* 1.1: seit diesem Nachschauen (suche_seit11 galt nur für das erste) */
+        if (suche_rest11_ok && pz >= 15 && ms > 1500) { long rest = (long)((double)ms * (100 - pz) / pz / 1000.0) + 1; rz = rest >= 60 ? a_fmt(fa, T3("noch etwa %ld Min.", "about %ld min left", "осталось около %ld мин."), (rest + 30) / 60) : a_fmt(fa, T3("noch etwa %ld Sek.", "about %ld s left", "осталось около %ld сек."), rest); }
         text_mitte((int)cx, (int)cy + 62, 0, 24, S_GRAU, rz);
     }
     lauf_aktiv = true; lauf_naechst = SDL_GetTicks() + 200;
@@ -500,12 +499,12 @@ static void start_suche11(int y, int h)
         int gh = 96, gy = y + h - 32 - gh;
         gruen11(R11_X + 32, gy, lw - 64, gh, 14);
         symbol(SYM_SCHILD_HAKEN, R11_X + 32 + 20, gy + gh / 2 - 14, 28, S_GRUEN);
-        zeilen z = umbrechen(0, 26, T("Es wird nur nachgeschaut – nichts wird verändert.", "Only looking – nothing is changed."), lw - 64 - 20 - 28 - 16 - 16);
+        zeilen z = umbrechen(0, 26, T3("Es wird nur nachgeschaut – nichts wird verändert.", "Only looking – nothing is changed.", "Только проверка — ничего не изменяется."), lw - 64 - 20 - 28 - 16 - 16);
         for (int i = 0; i < z.n && i < 2; i++) text(R11_X + 32 + 20 + 28 + 16, gy + gh / 2 - (z.n - 1) * 17 + 9 + i * 34, 0, 26, S_TEXT, z.z[i]);
     }
     /* rechts: Laufwerke */
     karte11(rx, y, rw, h, 20);
-    text_gesperrt(rx + 28, y + 28 + 24, 1, 24, S_GRAU2, T("LAUFWERKE", "DRIVES"), .14f);
+    text_gesperrt(rx + 28, y + 28 + 24, 1, 24, S_GRAU2, T3("LAUFWERKE", "DRIVES", "НАКОПИТЕЛИ"), .14f);
     speicher11 sp = speicher11_holen();
     int ly = y + 28 + 24 + 20;
     for (int o = 0; o < 4; o++) if (sp.da[o]) {
@@ -526,7 +525,7 @@ static void start_suche11(int y, int h)
         const char *nm = ort_name11(o, sp.usb_n);
         text(rx + 28 + 20, ly + 40, 1, 28, S_TEXT_W, nm);
         text(rx + 28 + 20 + textbreite(1, 28, nm) + 16, ly + 40, 0, 24, S_GRAU, kern_groesse_text(fa, sp.ges[o]));
-        const char *st = zu == 2 ? T("fertig", "done") : zu == 1 ? T("läuft …", "running …") : T("wartet", "waiting");
+        const char *st = zu == 2 ? T3("fertig", "done", "готово") : zu == 1 ? T3("läuft …", "running …", "выполняется …") : T3("wartet", "waiting", "ожидание");
         text_rechts(rx + rw - 28 - 20, ly + 40, 1, 26, zu == 2 ? S_GRUEN : zu == 1 ? S_TUERKIS : S_GRAU, st);
         int bx = rx + 28 + 20, bw = rw - 56 - 40;
         { flaeche sb = { false, V1(0xFFFFFF, .08f), 0, 0, 0, 0, 0, 0 }; flaeche_zeichnen(bx, ly + 58, bw, 10, 5, &sb); }
@@ -537,9 +536,9 @@ static void start_suche11(int y, int h)
     {
         int n = K->bau.n > 0 ? K->bau.n : 0, by = y + h - 36;
         /* NEU 1.1 (16.11.2026): während der Sicherheitsprüfung steht in K->bau noch die Liste vom letzten Nachschauen - keine alte Zahl zeigen */
-        if (schritt == 0) text(rx + 28, by, 0, 28, S_TEXT2, T("Zuerst die Sicherheitsprüfung: was geschützt bleiben muss …", "First the safety check: what must stay protected …"));
+        if (schritt == 0) text(rx + 28, by, 0, 28, S_TEXT2, T3("Zuerst die Sicherheitsprüfung: was geschützt bleiben muss …", "First the safety check: what must stay protected …", "Сначала проверка безопасности: какие данные должны остаться под защитой …"));
         else {
-        const char *t1 = T("Bisher gefunden:", "Found so far:"), *t2 = a_fmt(fa, "%d", (int)(weich(7, n) + .5)), *t3 = EINTRAEGE(n);   /* 1.4: zählt hoch */
+        const char *t1 = T3("Bisher gefunden:", "Found so far:", "Найдено:"), *t2 = a_fmt(fa, "%d", (int)(weich(7, n) + .5)), *t3 = EINTRAEGE(n);   /* 1.4: zählt hoch */
         int x = rx + 28; text(x, by, 0, 28, S_TEXT2, t1); x += textbreite(0, 28, t1) + 16;
         text(x, by + 4, 3, 40, S_TEXT_W, t2); x += textbreite(3, 40, t2); text(x, by, 3, 28, S_TEXT_W, t3);
         }
@@ -557,19 +556,19 @@ static void start_nachher11(int y, int h)
     }
     bool zl = zaehlen_laeuft();
     int tx = R11_X + 32, ty = y + 28;
-    text(tx, ty + 30, 1, 30, S_TEXT_W, T("Das liegt auf deiner PS5", "This is on your PS5"));
+    text(tx, ty + 30, 1, 30, S_TEXT_W, T3("Das liegt auf deiner PS5", "This is on your PS5", "Содержимое вашей PS5"));
     speicher11 sp = speicher11_holen(); const char *orte = NULL;
-    for (int o = 0; o < 4; o++) if (sp.da[o]) orte = orte ? VERB(fa, orte, o == 3 ? T(" und ", " and ") : ", ", ort_name11(o, sp.usb_n)) : ort_name11(o, sp.usb_n);
-    const char *zusatz = VERB(fa, orte ? orte : "", T(" · nichts wurde verändert", " · nothing was changed"));
-    text(tx + textbreite(1, 30, T("Das liegt auf deiner PS5", "This is on your PS5")) + 20, ty + 30, 0, 24, S_GRAU, kuerzen(0, 24, zusatz, 900));
-    const char *gross = VERB(fa, !alle_da && !zl ? T("mind. ", "min. ") : "", kern_groesse_text(fa, summe));
+    for (int o = 0; o < 4; o++) if (sp.da[o]) orte = orte ? VERB(fa, orte, o == 3 ? T3(" und ", " and ", " и ") : ", ", ort_name11(o, sp.usb_n)) : ort_name11(o, sp.usb_n);
+    const char *zusatz = VERB(fa, orte ? orte : "", T3(" · nichts wurde verändert", " · nothing was changed", " · ничего не изменено"));
+    text(tx + textbreite(1, 30, T3("Das liegt auf deiner PS5", "This is on your PS5", "Содержимое вашей PS5")) + 20, ty + 30, 0, 24, S_GRAU, kuerzen(0, 24, zusatz, 900));
+    const char *gross = VERB(fa, !alle_da && !zl ? T3("mind. ", "min. ", "мин. ") : "", kern_groesse_text(fa, summe));
     text_rechts(BREITE - R11_X - 32, ty + 36, 3, 52, S_TEXT_W, gross);
-    if (!alle_da && zl) text_rechts(BREITE - R11_X - 32 - textbreite(3, 52, gross) - 16, ty + 36, 0, 24, S_GRAU, T("wird noch gezählt …", "still counting …"));
+    if (!alle_da && zl) text_rechts(BREITE - R11_X - 32 - textbreite(3, 52, gross) - 16, ty + 36, 0, 24, S_GRAU, T3("wird noch gezählt …", "still counting …", "подсчёт продолжается …"));
     int ky = ty + 60 + 16, kh = y + h - 24 - ky, gap = 16, kw = (BREITE - 2 * R11_X - 64 - 6 * gap) / 7;
     for (int ki = 0; ki < KAT_ANZ; ki++) {
         int k = ALLE_KAT[ki];
-        const char *gt = !anz[k] ? "–" : (da_k[k] || !zl) ? kern_groesse_text(fa, ges[k]) : T("zählt …", "counting …");
-        const char *zahl = !anz[k] ? T("keine", "none") : a_fmt(fa, anz[k] == 1 ? T("%d Eintrag", "%d entry") : T("%d Einträge", "%d entries"), anz[k]);
+        const char *gt = !anz[k] ? "–" : (da_k[k] || !zl) ? kern_groesse_text(fa, ges[k]) : T3("zählt …", "counting …", "подсчёт …");
+        const char *zahl = !anz[k] ? T3("keine", "none", "нет") : a_fmt(fa, anz[k] == 1 ? T3("%d Eintrag", "%d entry", "%d элемент") : T3("%d Einträge", "%d entries", "%d эл."), anz[k]);
         bereichskachel11(tx + ki * (kw + gap), ky, kw, kh, k, gt, zahl);
     }
 }
@@ -583,26 +582,26 @@ static void schirm_start11(void)
         int h = FUSS11_Y - 24 - y;
         if (suche) start_suche11(y, h); else start_vorher11(y, h);
         fussknopf kn[4]; int n = 0;
-        if (suche) { if (A.abbrechbar && !K->abbruch) kn[n++] = (fussknopf){ KN_O, T("Abbrechen", "Cancel"), false }; }   /* 1.1 (Entwurf): nur Abbrechen - ≡ zeigt weiter das Protokoll */
+        if (suche) { if (A.abbrechbar && !K->abbruch) kn[n++] = (fussknopf){ KN_O, T3("Abbrechen", "Cancel", "Отмена"), false }; }   /* 1.1 (Entwurf): nur Abbrechen - ≡ zeigt weiter das Protokoll */
         else {
             suche_seit11 = 0;
-            kn[n++] = (fussknopf){ KN_X, T("Nachschauen", "Scan"), false };
+            kn[n++] = (fussknopf){ KN_X, T3("Nachschauen", "Scan", "Сканировать"), false };
             kn[n++] = (fussknopf){ KN_QUADRAT, SP_EN ? "Deutsch" : "English", false };
-            kn[n++] = (fussknopf){ KN_OPT, T("Optionen", "Options"), false };
-            kn[n++] = (fussknopf){ KN_O, T("halten: Beenden", "hold: Quit"), false };
+            kn[n++] = (fussknopf){ KN_OPT, T3("Optionen", "Options", "Настройки"), false };
+            kn[n++] = (fussknopf){ KN_O, T3("halten: Beenden", "hold: Quit", "удерживать: выход"), false };
         }
         fuss11(kn, n, NULL);
     } else {
         int wh = 150, wy = FUSS11_Y - 24 - wh, h = wy - 24 - y;
         start_nachher11(y, h);
         int ww = (BREITE - 2 * R11_X - 24) / 2;
-        weg11(R11_X, wy, ww, wh, true, KN_X, T("Selbst auswählen", "Choose yourself"), T("Du hakst an, was weg soll. Nichts ist vorher angehakt.", "You tick what should go. Nothing is ticked beforehand."));
-        weg11(R11_X + ww + 24, wy, ww, wh, false, KN_DREIECK, T("Alles bereinigen", "Clean up everything"), T("Alles auf einmal – wie frisch eingerichtet, ohne Reset. Geschütztes bleibt.", "Everything at once – like freshly set up, without a reset. Protected data stays."));
+        weg11(R11_X, wy, ww, wh, true, KN_X, T3("Selbst auswählen", "Choose yourself", "Выбрать вручную"), T3("Du hakst an, was weg soll. Nichts ist vorher angehakt.", "You tick what should go. Nothing is ticked beforehand.", "Отметьте, что нужно удалить. Изначально ничего не отмечено."));
+        weg11(R11_X + ww + 24, wy, ww, wh, false, KN_DREIECK, T3("Alles bereinigen", "Clean up everything", "Полная очистка"), T3("Alles auf einmal – wie frisch eingerichtet, ohne Reset. Geschütztes bleibt.", "Everything at once – like freshly set up, without a reset. Protected data stays.", "Всё сразу — как после первоначальной настройки, без сброса. Защищённые данные сохраняются."));
         /* NEU 1.1 (da_Chris86 16.11.2026 17:58): ✕ und △ stehen schon als große Knöpfe darüber - die Leiste bietet, was sonst nur in den
          * Optionen steht: □ Sprache (schaut danach neu nach), R1 Nochmal nachschauen. Den Testmodus bewusst nicht auf eine Taste (ein
          * versehentlicher Druck schaltete den Schutz aus) */
-        fussknopf kn[4] = { { KN_QUADRAT, SP_EN ? "Deutsch" : "English", false }, { KN_R1, T("Nochmal nachschauen", "Scan again"), false },
-                            { KN_O, T("halten: Beenden", "hold: Quit"), false }, { KN_OPT, T("Optionen", "Options"), false } };
+        fussknopf kn[4] = { { KN_QUADRAT, SP_EN ? "Deutsch" : "English", false }, { KN_R1, T3("Nochmal nachschauen", "Scan again", "Сканировать снова"), false },
+                            { KN_O, T3("halten: Beenden", "hold: Quit", "удерживать: выход"), false }, { KN_OPT, T3("Optionen", "Options", "Настройки"), false } };
         char a[64]; a[0] = 0; if (fern_an()) fern_adresse(a, sizeof a);
         fuss11(kn, 4, a[0] ? a_kopie(fa, strncmp(a, "http://", 7) ? a : a + 7) : NULL);
     }
@@ -614,7 +613,7 @@ static const char *seite11_titel = NULL;   /* setzt die Seite vor kopf_neu (sons
 static void kopf_neu11(int schritt, const char *satz)
 {
     (void)satz;
-    const char *t = seite11_titel ? seite11_titel : schritt <= 1 ? T("Nachschauen", "Scan") : schritt == 2 ? T("Was soll weg?", "What should go?") : T("Noch einmal prüfen", "Check once more");
+    const char *t = seite11_titel ? seite11_titel : schritt <= 1 ? T3("Nachschauen", "Scan", "Сканировать") : schritt == 2 ? T3("Was soll weg?", "What should go?", "Что удалить?") : T3("Noch einmal prüfen", "Check once more", "Проверьте ещё раз");
     kopf11(t, schritt);
     seite11_titel = NULL;
 }
@@ -637,10 +636,10 @@ static void zeile11(int x, int y, int w, int h, const float *sym, uint32_t sf, c
 static void deinst_zeilen11(int x, int y, int w, int h)
 {
     int g = 12, rh = (h - 3 * g) / 4; if (rh > 104) rh = 104;
-    zeile11(x, y, w, rh, SYM_HAKEN, S_GRUEN, T("Eigene Daten", "Its own data"), T("sind schon entfernt", "are already removed"));
-    zeile11(x, y + (rh + g), w, rh, SYM_INFO, S_TEXT2, T("Programm, App und Kachel", "Program, app and tile"), T("gehen weg, sobald du beendest oder neu startest", "go away as soon as you quit or restart"));
-    zeile11(x, y + 2 * (rh + g), w, rh, SYM_INFO, S_TEXT2, T("Protokolle auf der Konsole", "Logs on the console"), T("werden mit entfernt – auf einem USB-Laufwerk bleiben sie", "are removed too – on a USB drive they stay"));
-    zeile11(x, y + 3 * (rh + g), w, rh, SYM_SCHILD_HAKEN, S_GRUEN, T("Deine Spiele, Spielstände und Daten", "Your games, saves and data"), T("bleiben, wie sie sind", "stay as they are"));
+    zeile11(x, y, w, rh, SYM_HAKEN, S_GRUEN, T3("Eigene Daten", "Its own data", "Собственные данные"), T3("sind schon entfernt", "are already removed", "уже удалены"));
+    zeile11(x, y + (rh + g), w, rh, SYM_INFO, S_TEXT2, T3("Programm, App und Kachel", "Program, app and tile", "Программа, приложение и плитка"), T3("gehen weg, sobald du beendest oder neu startest", "go away as soon as you quit or restart", "исчезнут после выхода или перезапуска"));
+    zeile11(x, y + 2 * (rh + g), w, rh, SYM_INFO, S_TEXT2, T3("Protokolle auf der Konsole", "Logs on the console", "Журналы на консоли"), T3("werden mit entfernt – auf einem USB-Laufwerk bleiben sie", "are removed too – on a USB drive they stay", "также удаляются — на USB-накопителе сохраняются"));
+    zeile11(x, y + 3 * (rh + g), w, rh, SYM_SCHILD_HAKEN, S_GRUEN, T3("Deine Spiele, Spielstände und Daten", "Your games, saves and data", "Ваши игры, сохранения и данные"), T3("bleiben, wie sie sind", "stay as they are", "остаются без изменений"));
 }
 /* NEU 1.4: rechts daneben - was die beiden Knöpfe bewirken (statt die Überschrift zu wiederholen) */
 static void deinst_info11(int x, int y, int w, int h)
@@ -648,8 +647,7 @@ static void deinst_info11(int x, int y, int w, int h)
     karte11_ruhig(x, y, w, h, 20);
     int cx = x + 24 + 32; ring(cx, y + h / 2, 31, 2, S_TEXT2); symbol(SYM_INFO, cx - 18, y + h / 2 - 18, 36, S_TEXT_W);
     int tx = cx + 32 + 24, tb = x + w - 24 - tx;
-    text(tx, y + 52, 3, 28, S_TEXT_W, T("Neu starten oder Beenden?", "Restart or quit?"));
-    zeilen z = umbrechen(0, 24, T("Neu starten lädt alles frisch – den Jailbreak danach neu laden. Beenden lässt den Jailbreak geladen.",
-                                  "Restart loads everything fresh – load the jailbreak again afterwards. Quit keeps the jailbreak loaded."), tb);
+    text(tx, y + 52, 3, 28, S_TEXT_W, T3("Neu starten oder Beenden?", "Restart or quit?", "Перезапустить или выйти?"));
+    zeilen z = umbrechen(0, 24, T3("Neu starten lädt alles frisch – den Jailbreak danach neu laden. Beenden lässt den Jailbreak geladen.", "Restart loads everything fresh – load the jailbreak again afterwards. Quit keeps the jailbreak loaded.", "Перезапуск заново загружает систему — затем снова запустите джейлбрейк. При выходе джейлбрейк остаётся активным."), tb);
     for (int i = 0; i < z.n && i < 4; i++) text(tx, y + 94 + i * 34, 0, 24, S_TEXT2, z.z[i]);
 }
