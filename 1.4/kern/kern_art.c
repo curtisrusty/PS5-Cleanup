@@ -879,7 +879,7 @@ static const char *zeile_ohne_warnung(arena *a, const eintrag *f)
     }
     if (f->HochName && kern_selbst_hochgeladen(f)) {   /* NEU 1.3: selbst Hochgeladenes heißt wie seine Programmdatei, dahinter wo es liegt */
         htreffer hv = h_mt(a, f->PfadeBasis.e[0], "^/user/data/([^/]+)/payloads/local/");
-        return VERB(a, o, f->HochName, T(" – von dir hochgeladen", " – uploaded by you"), hv.ok ? VERB(a, " (", hv.gr[1], ")") : "");
+        return VERB(a, o, f->HochName, T3(" – von dir hochgeladen", " – uploaded by you", " — загружено вами"), hv.ok ? VERB(a, " (", hv.gr[1], ")") : "");
     }
     if (f->KrakenId)   /* NEU 1.3: "Krakentest – Spieldatei (Kraken Mount)" - das Spiel selbst, kein Installationsrest */
         return VERB(a, o, f->KrakenName ? f->KrakenName : f->KrakenId, T(" – Spieldatei (", " – game file ("), f->KrakenWer ? f->KrakenWer : "Kraken Mount", ")");
@@ -958,7 +958,7 @@ static const char *zeile_ohne_warnung(arena *a, const eintrag *f)
         const char *app = (dn && !f->ToolKachel && r_m(pp, "^/user/data/[^/]+$")) ? kern_bekannte_app(dn, NULL, NULL) : NULL;   /* NEU 1.0.9 (#146): ohne ihre Kachel - wem es gehört (nur /data/<Ordner>, Codex-Prüfung 137) */
         if (app) r = f->Erkannt ? VERB(a, r, T(" – erkannt, nicht bewiesen", " – detected, not proven"))   /* im Block der App: der Name steht darüber */
                    : f->Begleit ? r   /* NEU 1.3: steht im Block seines Programms (payload_dateien) - der Name steht darüber */
-                               : VERB(a, r, T(" – gehört zu ", " – belongs to "), app);
+                               : VERB(a, r, T3(" – gehört zu ", " – belongs to ", " — относится к "), app);
         else if (f->Erkannt && f->Begleit) r = VERB(a, r, T(" – erkannt, nicht bewiesen", " – detected, not proven"));   /* Codex-Prüfung 584 (P3) */
         arena_frei(b);
         return r;

@@ -3114,25 +3114,41 @@ static void kachel_klein(int x, int y, int gr, const eintrag *f, int k, uint32_t
     symbol(f == &RESTE_ZEILE ? SYM_SONSTIGES : kat_symbol(k), x + gr / 4, y + gr / 4, gr / 2, k == 7 ? N_ORANGE : N_GRAU);
 }
 /* NEU 1.1 (Entwurf): Bild eines Eintrags - das Kachelbild, sonst ein Kürzel aus dem Namen auf einer Farbe ("PS5 Cleanup" -> "PC") */
+static bool kuerzel_buchstabe11(uint32_t c)
+{
+    return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') ||
+           (c >= '0' && c <= '9') || (c >= 0x410 && c <= 0x44F) || c == 0x401 || c == 0x451;
+}
+static int kuerzel_schreiben11(char *out, uint32_t c)
+{
+    if (c >= 'a' && c <= 'z') c -= 32;
+    if (c >= 0x430 && c <= 0x44F) c -= 32;
+    if (c == 0x451) c = 0x401;
+    if (c < 128) { out[0] = (char)c; return 1; }
+    out[0] = (char)(0xC0 | (c >> 6)); out[1] = (char)(0x80 | (c & 63)); return 2;
+}
 static const char *kuerzel11(const char *n)
 {
-    static char k[8]; int j = 0; bool neu = true;
-    for (const unsigned char *p = (const unsigned char *)(n ? n : ""); *p && j < 2; p++) {
-        unsigned char c = *p;
-        bool trenn = c == ' ' || c == '_' || c == '-' || c == '.' || c == '(' || c == '[' || c == '/';
-        if (trenn) { neu = true; continue; }
-        if (neu && ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9'))) { k[j++] = (char)(c >= 'a' && c <= 'z' ? c - 32 : c); }
+    static char k[8]; int j = 0, len = 0; bool neu = true;
+    const unsigned char *p = (const unsigned char *)(n ? n : "");
+    while (*p && j < 2) {
+        uint32_t c = utf8_naechstes(&p);
+        if (c == ' ' || c == '_' || c == '-' || c == '.' || c == '(' || c == '[' || c == '/') { neu = true; continue; }
+        if (neu && kuerzel_buchstabe11(c)) { len += kuerzel_schreiben11(k + len, c); j++; }
         neu = false;
     }
-    if (j == 1) {   /* ein Wort: die ersten beiden Buchstaben */
-        for (const unsigned char *p = (const unsigned char *)n; *p; p++) if ((*p >= 'A' && *p <= 'Z') || (*p >= 'a' && *p <= 'z') || (*p >= '0' && *p <= '9')) {
-            const unsigned char *q = p + 1;
-            if ((*q >= 'A' && *q <= 'Z') || (*q >= 'a' && *q <= 'z') || (*q >= '0' && *q <= '9')) { k[1] = (char)(*q >= 'a' && *q <= 'z' ? *q - 32 : *q); j = 2; }
-            break;
+    if (j == 1) {
+        p = (const unsigned char *)n;
+        while (*p) {
+            uint32_t c = utf8_naechstes(&p);
+            if (kuerzel_buchstabe11(c)) {
+                if (*p) { c = utf8_naechstes(&p); if (kuerzel_buchstabe11(c)) len += kuerzel_schreiben11(k + len, c); }
+                break;
+            }
         }
     }
-    k[j] = 0;
-    return j ? k : "?";
+    k[len] = 0;
+    return len ? k : "?";
 }
 static uint32_t kuerzel_farbe11(const char *n, int k)
 {
@@ -3149,7 +3165,9 @@ static void bild_kachel11(int x, int y, int s, int r, const eintrag *f, int k, c
         if (deck < 1.f) { flaeche d = { false, V1(S_HG, 1.f - deck), 0, 0, 0, 0, 0, 0 }; flaeche_zeichnen(x, y, s, s, r, &d); }   /* gesperrt: abgedunkelt */
         return;
     }
-    uint32_t c = kuerzel_farbe11(name, k);
+    const char *icon_name = name;
+    if (name && !strcmp(name, "Данные браузера")) icon_name = "Browser storage";
+    uint32_t c = kuerzel_farbe11(icon_name, k);
     if (deck < 1.f) c = farbmisch(c, S_HG, deck);
     rund(x, y, s, s, r, c);
     const char *kz = kuerzel11(name); int gr = s * 30 / 76; if (gr < 18) gr = 18;
@@ -3311,7 +3329,7 @@ static void kasten_zeichnen(int x, int y, int w, int h, const eintrag *bild_f, i
     int platz = unten - ty, off = 0;
     if (wer != kasten_wer) { kasten_wer = wer; kasten_seit = SDL_GetTicks(); }
     if (inhalt > platz) {
-        off = lauf_versatz(kasten_seit, inhalt - platz + 8, 28, 3000);   /* 1.0.8 (4.7): langsam durchlaufen */
+        off = lauf_versatz(kasten_seit, inhalt - platz + 8, 28, 6500);   /* 1.0.8 (4.7): langsam durchlaufen */
         clip_y0 = ty - 2; clip_y1 = unten;
     }
     kasten_absaetze(tx, ty - off, bw, ab, n, true);
