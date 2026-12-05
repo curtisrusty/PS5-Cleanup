@@ -180,20 +180,20 @@ static void fd_rm(cJSON *t)
     fj_s(x, "aktt", aktt);
     bool kp = geloescht && komplett;
     if (!offline) {
-        fj_s(x, "titel", !geloescht ? T("Wie läuft PS5 Cleanup bei dir?", "How is PS5 Cleanup doing for you?") : komplett ? T("Ist die PS5 jetzt sauber?", "Is the PS5 clean now?") : T("Hat alles geklappt?", "Did everything work?"));
-        const char *sz = !geloescht ? T("Bis jetzt wurde nichts gelöscht.", "Nothing has been deleted so far.") : komplett ? VERB(fa, T("Du hast die interne SSD", "You cleaned the internal SSD"), A.leeren_m2 ? T(" und die M.2-SSD", " and the M.2 SSD") : "", T(" komplett bereinigt.", " completely."))
+        fj_s(x, "titel", !geloescht ? T3("Wie läuft PS5 Cleanup bei dir?", "How is PS5 Cleanup doing for you?", "Как у вас работает PS5 Cleanup?") : komplett ? T3("Ist die PS5 jetzt sauber?", "Is the PS5 clean now?", "PS5 теперь очищена?") : T3("Hat alles geklappt?", "Did everything work?", "Всё получилось?"));
+        const char *sz = !geloescht ? T3("Bis jetzt wurde nichts gelöscht.", "Nothing has been deleted so far.", "Пока ничего не удалено.") : komplett ? VERB(fa, T3("Du hast die interne SSD", "You cleaned the internal SSD", "Вы очистили внутренний SSD"), A.leeren_m2 ? T3(" und die M.2-SSD", " and the M.2 SSD", " и SSD M.2") : "", T3(" komplett bereinigt.", " completely.", " полностью."))
                                   : rm_satz_selbst(&r);
-        fj_s(x, "satz", VERB(fa, sz, T(" Deine Rückmeldung zeigt, wie PS5 Cleanup auf anderen Konsolen läuft – auch wenn alles gut ging.", " Your feedback shows how PS5 Cleanup runs on other consoles – even if everything went well.")));
-        fj_s(x, "ja", kp ? T("Ja, alles sauber", "Yes, all clean") : T("Ja, alles gut", "Yes, all good"));
-        fj_s(x, "ja2", kp ? T("Auf den gewählten Laufwerken ist alles weg", "Everything on the chosen drives is gone") : T("Alles Ausgewählte ist weg", "Everything selected is gone"));
-        fj_s(x, "nein", kp ? T("Nein, etwas ist noch da", "No, something is still there") : T("Nein, etwas hat nicht geklappt", "No, something did not work"));
-        fj_s(x, "hw", RM.aktion == 0 ? T("Danach geht es zurück zum Ergebnis.", "Afterwards you return to the result.")
+        fj_s(x, "satz", VERB(fa, sz, T3(" Deine Rückmeldung zeigt, wie PS5 Cleanup auf anderen Konsolen läuft – auch wenn alles gut ging.", " Your feedback shows how PS5 Cleanup runs on other consoles – even if everything went well.", " Ваш отзыв поможет понять, как PS5 Cleanup работает на других консолях, даже если всё прошло успешно.")));
+        fj_s(x, "ja", kp ? T3("Ja, alles sauber", "Yes, all clean", "Да, всё очищено") : T3("Ja, alles gut", "Yes, all good", "Да, всё хорошо"));
+        fj_s(x, "ja2", kp ? T3("Auf den gewählten Laufwerken ist alles weg", "Everything on the chosen drives is gone", "Все данные на выбранных накопителях удалены") : T3("Alles Ausgewählte ist weg", "Everything selected is gone", "Всё выбранное удалено"));
+        fj_s(x, "nein", kp ? T3("Nein, etwas ist noch da", "No, something is still there", "Нет, что-то осталось") : T3("Nein, etwas hat nicht geklappt", "No, something did not work", "Нет, что-то не получилось"));
+        fj_s(x, "hw", RM.aktion == 0 ? T3("Danach geht es zurück zum Ergebnis.", "Afterwards you return to the result.", "Затем вы вернётесь к результатам.")
                       : neustart ? T("Du hast „Neu starten“ gewählt – die PS5 startet danach neu, mit oder ohne Rückmeldung.", "You chose \"Restart\" – the PS5 restarts afterwards, with or without feedback.")
                                  : T("Du hast „Beenden“ gewählt – PS5 Cleanup beendet sich danach, mit oder ohne Rückmeldung.", "You chose \"Quit\" – PS5 Cleanup quits afterwards, with or without feedback."));
     } else {
-        fj_s(x, "titel", T("Rückmeldung per Handy", "Feedback via phone"));
-        fj_s(x, "satz", RM.offline && netz == 1 ? T("Direkt senden hat gerade nicht geklappt. Deine Rückmeldung geht trotzdem – über dein Handy.", "Sending directly did not work just now. Your feedback still works – via your phone.")
-                                                : T("Die PS5 ist gerade nicht mit dem Internet verbunden. Deine Rückmeldung geht trotzdem – über dein Handy.", "The PS5 is not connected to the internet right now. Your feedback still works – via your phone."));
+        fj_s(x, "titel", T3("Rückmeldung per Handy", "Feedback via phone", "Отзыв через телефон"));
+        fj_s(x, "satz", RM.offline && netz == 1 ? T3("Direkt senden hat gerade nicht geklappt. Deine Rückmeldung geht trotzdem – über dein Handy.", "Sending directly did not work just now. Your feedback still works – via your phone.", "Не удалось отправить отзыв напрямую. Вы можете отправить его через телефон.")
+                                                : T3("Die PS5 ist gerade nicht mit dem Internet verbunden. Deine Rückmeldung geht trotzdem – über dein Handy.", "The PS5 is not connected to the internet right now. Your feedback still works – via your phone.", "PS5 сейчас не подключена к интернету. Вы можете отправить отзыв через телефон."));
         fj_s(x, "link", rueckmeldung_link(fa, &r));
         {   /* derselbe QR-Code wie am Fernseher (rueckmeldung_qr): Zeilen aus 0/1 */
             int qn = rueckmeldung_qr(&r);
@@ -201,27 +201,27 @@ static void fd_rm(cJSON *t)
                 for (int j = 0; j < qn; j++) { for (int i = 0; i < qn; i++) q[p++] = qrcodegen_getModule(qr_bild, i, j) ? '1' : '0'; q[p++] = j + 1 < qn ? '/' : 0; }
                 fj_s(x, "qr", q); }
         }
-        fj_s(x, "knopf", RM.aktion == 0 ? T("Zurück", "Back") : neustart ? T3("Neu starten", "Restart", "Перезапустить") : T3("Beenden", "Quit", "Выйти"));
+        fj_s(x, "knopf", RM.aktion == 0 ? T3("Zurück", "Back", "Назад") : neustart ? T3("Neu starten", "Restart", "Перезапустить") : T3("Beenden", "Quit", "Выйти"));
         fj_s(x, "qr_hw", neustart ? T("Das Protokoll ist zu groß für den Code – es bleibt auf dem USB-Laufwerk. Freiwillig – du kannst auch einfach neu starten.", "The log is too big for the code – it stays on the USB drive. Optional – you can simply restart.") : T("Das Protokoll ist zu groß für den Code – es bleibt auf dem USB-Laufwerk. Freiwillig – du kannst auch einfach weitermachen.", "The log is too big for the code – it stays on the USB drive. Optional – you can simply carry on."));
     }
     cJSON *kv = cJSON_AddArrayToObject(x, "kv");
     const char *reihe = K->MODELL_TYP[0] ? kern_modell_reihe(K->MODELL_TYP, K->MODELL_DIGITAL) : "PS5";
-    fj_paar(kv, T("Konsole", "Console"), VERB(fa, reihe, r.modell[0] ? VERB(fa, " · ", r.modell) : ""));
-    fj_paar(kv, "Firmware", VERB(fa, r.fw[0] ? r.fw : T("unbekannt", "unknown"), r.sl[0] ? T(" · Sprache ", " · language ") : "", r.sl));   /* NEU 1.4: Systemsprache */
+    fj_paar(kv, T3("Konsole", "Console", "Консоль"), VERB(fa, reihe, r.modell[0] ? VERB(fa, " · ", r.modell) : ""));
+    fj_paar(kv, "Firmware", VERB(fa, r.fw[0] ? r.fw : T3("unbekannt", "unknown", "неизвестно"), r.sl[0] ? T3(" · Sprache ", " · language ", " · язык ") : "", r.sl));   /* NEU 1.4: Systemsprache */
     fj_paar(kv, "PS5 Cleanup", VERB(fa, "Version ", VERSION_NUMMER, " · ", rm_bt_text(r.bt[0])));   /* NEU 1.4: Bedienung */
-    fj_paar(kv, T("Art", "Type"), komplett ? T("Alles bereinigen", "Clean up everything") : T("Selbst ausgewählt", "Selected yourself"));
-    if (komplett) fj_paar(kv, T("Laufwerke", "Drives"), VERB(fa, T("Interne SSD", "Internal SSD"), A.leeren_m2 ? ", M.2-SSD" : "", A.leeren_usb ? T(", erweiterter Speicher", ", extended storage") : ""));
-    fj_paar(kv, T("Ergebnis", "Result"), a_fmt(fa, T("%d gelöscht · %d Fehler", "%d deleted · %d errors"), rm_geloescht(&r), r.f));
-    fj_paar(kv, T("Freigeräumt", "Freed"), groesse_von(fa, A.rm_frei.Bytes, A.rm_frei.Gekappt));
-    fj_paar(kv, T("Nachschauen", "Scan"), dauer_text(r.t));   /* 1.3: Dauer des Nachschauens (wie app.c) */
-    if (!offline) fj_paar(kv, T("Protokoll", "Log"), VERB(fa, T("mit Spiel-/App-Namen · ", "with game/app names · "), kern_groesse_text(fa, (long long)RM.prot_bytes)));
-    if (!offline) fj_paar(kv, T("Deine Antwort", "Your answer"), RM.wertung ? (RM.grund ? VERB(fa, T("Nein · ", "No · "), rm_grund_name(RM.grund)) : kp ? T("Nein, etwas ist noch da", "No, something is still there") : T("Nein, etwas hat nicht geklappt", "No, something did not work")) : (kp ? T("Ja, alles sauber", "Yes, all clean") : T("Ja, alles gut", "Yes, all good")));
-    if (!offline && RM.text[0]) fj_paar(kv, T("Dein Text", "Your note"), text_geschwaerzt(fa, RM.text));   /* Codex-Prüfung 359: wie gesendet */
-    if (!offline && r.hg[0]) fj_paar(kv, T("Im Hintergrund", "In background"), r_r(fa, r.hg, ",", ", "));   /* NEU 1.3 (wie app.c) */
+    fj_paar(kv, T3("Art", "Type", "Тип"), komplett ? T3("Alles bereinigen", "Clean up everything", "Очистить всё") : T3("Selbst ausgewählt", "Selected yourself", "Выбрано вручную"));
+    if (komplett) fj_paar(kv, T3("Laufwerke", "Drives", "Накопители"), VERB(fa, T3("Interne SSD", "Internal SSD", "Внутренний SSD"), A.leeren_m2 ? ", M.2-SSD" : "", A.leeren_usb ? T3(", erweiterter Speicher", ", extended storage", ", расширенное хранилище") : ""));
+    fj_paar(kv, T3("Ergebnis", "Result", "Результат"), a_fmt(fa, T3("%d gelöscht · %d Fehler", "%d deleted · %d errors", "Удалено: %d · Ошибок: %d"), rm_geloescht(&r), r.f));
+    fj_paar(kv, T3("Freigeräumt", "Freed", "Освобождено"), groesse_von(fa, A.rm_frei.Bytes, A.rm_frei.Gekappt));
+    fj_paar(kv, T3("Nachschauen", "Scan", "Сканирование"), dauer_text(r.t));   /* 1.3: Dauer des Nachschauens (wie app.c) */
+    if (!offline) fj_paar(kv, T3("Protokoll", "Log", "Журнал"), VERB(fa, T3("mit Spiel-/App-Namen · ", "with game/app names · ", "с названиями игр и приложений · "), kern_groesse_text(fa, (long long)RM.prot_bytes)));
+    if (!offline) fj_paar(kv, T3("Deine Antwort", "Your answer", "Ваш ответ"), RM.wertung ? (RM.grund ? VERB(fa, T3("Nein · ", "No · ", "Нет · "), rm_grund_name(RM.grund)) : kp ? T3("Nein, etwas ist noch da", "No, something is still there", "Нет, что-то осталось") : T3("Nein, etwas hat nicht geklappt", "No, something did not work", "Нет, что-то не получилось")) : (kp ? T3("Ja, alles sauber", "Yes, all clean", "Да, всё очищено") : T3("Ja, alles gut", "Yes, all good", "Да, всё хорошо")));
+    if (!offline && RM.text[0]) fj_paar(kv, T3("Dein Text", "Your note", "Ваш комментарий"), text_geschwaerzt(fa, RM.text));   /* Codex-Prüfung 359: wie gesendet */
+    if (!offline && r.hg[0]) fj_paar(kv, T3("Im Hintergrund", "In background", "В фоновом режиме"), r_r(fa, r.hg, ",", ", "));   /* NEU 1.3 (wie app.c) */
     if (sd) {
-        fj_s(x, "s1", sd == 2 ? T("Rückmeldung gesendet – danke!", "Feedback sent – thank you!") : sd == 3 ? T("Senden hat nicht geklappt", "Sending did not work") : T("Wird gesendet …", "Sending …"));
-        fj_s(x, "s2", sd == 2 ? (RM.aktion == 2 || neustart ? T("Die PS5 startet in 3 Sekunden neu …", "The PS5 restarts in 3 seconds …") : RM.aktion == 1 ? T("PS5 Cleanup beendet sich gleich …", "PS5 Cleanup quits in a moment …") : T("Gleich geht es zurück.", "Returning in a moment."))
-                       : sd == 3 ? T("Kein Problem – gleich erscheint der QR-Code fürs Handy.", "No problem – the QR code for your phone appears in a moment.") : T("Bitte kurz warten.", "Please wait a moment."));
+        fj_s(x, "s1", sd == 2 ? T3("Rückmeldung gesendet – danke!", "Feedback sent – thank you!", "Отзыв отправлен — спасибо!") : sd == 3 ? T3("Senden hat nicht geklappt", "Sending did not work", "Не удалось отправить") : T3("Wird gesendet …", "Sending …", "Отправка …"));
+        fj_s(x, "s2", sd == 2 ? (RM.aktion == 2 || neustart ? T3("Die PS5 startet in 3 Sekunden neu …", "The PS5 restarts in 3 seconds …", "PS5 перезапустится через 3 секунды …") : RM.aktion == 1 ? T3("PS5 Cleanup beendet sich gleich …", "PS5 Cleanup quits in a moment …", "PS5 Cleanup скоро завершит работу …") : T3("Gleich geht es zurück.", "Returning in a moment.", "Скоро вернёмся назад."))
+                       : sd == 3 ? T3("Kein Problem – gleich erscheint der QR-Code fürs Handy.", "No problem – the QR code for your phone appears in a moment.", "Сейчас появится QR-код для телефона.") : T3("Bitte kurz warten.", "Please wait a moment.", "Подождите немного."));
     }
 }
 /* Speicher danach (speicher_danach11): je Laufwerk Name, gesamt, frei danach, was frei wird */
@@ -244,7 +244,7 @@ static void fd_komplett(cJSON *t)
     cJSON *x = cJSON_AddObjectToObject(t, "kb");
     speicher11 sp = speicher11_holen();
     int orte[3] = { ORT_INTERN, ORT_M2, ORT_USB }, n = 0;
-    long long frei_ges = 0; int anz_ges = 0; const char *wo = T("Interne SSD", "Internal SSD");
+    long long frei_ges = 0; int anz_ges = 0; const char *wo = T3("Interne SSD", "Internal SSD", "Внутренний SSD");
     long long weg[4] = { 0, 0, 0, 0 };
     cJSON *ol = cJSON_AddArrayToObject(x, "orte");
     for (int i = 0; i < 3; i++) {
@@ -257,7 +257,7 @@ static void fd_komplett(cJSON *t)
         cJSON_AddItemToArray(ol, z); n++;
     }
     fj_n(x, "f", KB.fokus); fj_s(x, "warn", komplett_warnung());   /* 1.1 */
-    fj_s(x, "frei", VERB(fa, kv_voll ? T("etwa ", "about ") : T("mindestens ", "at least "), kern_groesse_text(fa, frei_ges)));
+    fj_s(x, "frei", VERB(fa, kv_voll ? T3("etwa ", "about ", "около ") : T3("mindestens ", "at least ", "не менее "), kern_groesse_text(fa, frei_ges)));
     fj_s(x, "wo", VERB(fa, wo, " · ", a_fmt(fa, "%d", anz_ges), EINTRAEGE(anz_ges)));
     const char *jn = kopf_jb_name();
     fj_s(x, "bleibt", VERB(fa, T("Laufwerkskopplung, Lizenzen und Konten, Systemsoftware", "Disc drive pairing, licenses and accounts, system software"),
@@ -283,7 +283,7 @@ static void fd_best(cJSON *t)
         gz[g][gn[g]++] = (b_zeile){ f, gr ? gr->Bytes : -1, gr != NULL, gr ? gr->Gekappt : false };
         if (gr) { int o = anzeige_ort(f); if (o >= 0 && o < 4) weg[o] += gr->Bytes; }
     }
-    fj_s(x, "titel", tippen_aktiv() ? T("Alles wird gelöscht", "Everything will be deleted") : T("Das wird gelöscht", "This will be deleted"));
+    fj_s(x, "titel", tippen_aktiv() ? T3("Alles wird gelöscht", "Everything will be deleted", "Всё будет удалено") : T3("Das wird gelöscht", "This will be deleted", "Будет удалено следующее"));
     if (A.GROSS.Bytes > 0) fj_s(x, "gt", groesse_von(fa, A.GROSS.Bytes, A.GROSS.Gekappt));
     cJSON *ga = cJSON_AddArrayToObject(x, "g");
     for (int g = 0; g < 8; g++) {
@@ -302,10 +302,10 @@ static void fd_best(cJSON *t)
         cJSON_AddItemToArray(ga, y);
     }
     cJSON *bl = cJSON_AddArrayToObject(x, "bleibt");
-    cJSON_AddItemToArray(bl, cJSON_CreateString(T("Laufwerkskopplung", "Disc drive pairing"))); cJSON_AddItemToArray(bl, cJSON_CreateString(T("Lizenzen und Konten", "Licenses and accounts")));
-    cJSON_AddItemToArray(bl, cJSON_CreateString(T("Systemsoftware", "System software")));
+    cJSON_AddItemToArray(bl, cJSON_CreateString(T3("Laufwerkskopplung", "Disc drive pairing", "Привязка дисковода"))); cJSON_AddItemToArray(bl, cJSON_CreateString(T3("Lizenzen und Konten", "Licenses and accounts", "Лицензии и учётные записи")));
+    cJSON_AddItemToArray(bl, cJSON_CreateString(T3("Systemsoftware", "System software", "Системное ПО")));
     if (jb_da && !jb_gew) { const char *jn = kopf_jb_name(); cJSON_AddItemToArray(bl, cJSON_CreateString(jn && jn[0] ? VERB(fa, "Jailbreak ", jn) : "Jailbreak")); }
-    cJSON_AddItemToArray(bl, cJSON_CreateString(T("Alles nicht Angehakte", "Everything not ticked")));
+    cJSON_AddItemToArray(bl, cJSON_CreateString(T3("Alles nicht Angehakte", "Everything not ticked", "Всё неотмеченное")));
     fd_speicher_danach(x, weg);
     if (tippen_aktiv()) { fj_b(x, "tippen", true); fj_b(x, "tast", tastatur_offen); pthread_mutex_lock(&G.m); fj_s(x, "eingabe", G.eingabe); pthread_mutex_unlock(&G.m); fj_b(x, "passt", eingabe_passt()); }
 }
@@ -426,12 +426,12 @@ static void fd_tv(cJSON *o)
     if (!strcmp(s, "fertig")) fd_fertig(t);
     if (protokoll_offen) {   /* wo das Protokoll liegt und der Kasten "Rückmeldung (freiwillig)" - wie schirm_protokoll */
         pthread_mutex_lock(&G.m);
-        const char *wo = prot_stick_f ? VERB(fa, T("Gespeichert auf dem USB-Laufwerk: ", "Saved on the USB drive: "), prot_stick_pfad)
-                       : prot_f ? VERB(fa, T("Gespeichert auf der PS5: ", "Saved on the PS5: "), prot_intern_pfad, T("  ·  □ = zusätzlich auf das USB-Laufwerk", "  ·  □ = also save to the USB drive"))
+        const char *wo = prot_stick_f ? VERB(fa, T3("Gespeichert auf dem USB-Laufwerk: ", "Saved on the USB drive: ", "Сохранено на USB-накопителе: "), prot_stick_pfad)
+                       : prot_f ? VERB(fa, T3("Gespeichert auf der PS5: ", "Saved on the PS5: ", "Сохранено на PS5: "), prot_intern_pfad, T3("  ·  □ = zusätzlich auf das USB-Laufwerk", "  ·  □ = also save to the USB drive", "  ·  □ = также сохранить на USB"))
 #ifdef KERN_LOESCHEN
-                       : T("Nur hier in der Ansicht  ·  □ = auf das USB-Laufwerk speichern", "Only in this view  ·  □ = save to the USB drive");
+                       : T3("Nur hier in der Ansicht  ·  □ = auf das USB-Laufwerk speichern", "Only in this view  ·  □ = save to the USB drive", "Только на этом экране  ·  □ = сохранить на USB");
 #else
-                       : T("Nur hier in der Ansicht – die Testfassung speichert nichts", "Only in this view – the test version saves nothing");
+                       : T3("Nur hier in der Ansicht – die Testfassung speichert nichts", "Only in this view – the test version saves nothing", "Только на этом экране — тестовая версия ничего не сохраняет");
 #endif
         pthread_mutex_unlock(&G.m);
         fj_s(t, "prot_wo", prot_meldung[0] ? prot_meldung : wo); fj_b(t, "prot_gelb", prot_meldung[0] != 0);
@@ -444,13 +444,12 @@ static void fd_tv(cJSON *o)
             char *q = a_hole(fa, (size_t)qn * (size_t)(qn + 1) + 1); size_t p = 0;
             for (int j = 0; j < qn; j++) { for (int i = 0; i < qn; i++) q[p++] = qrcodegen_getModule(qr_bild, i, j) ? '1' : '0'; q[p++] = j + 1 < qn ? '/' : 0; }
             fj_s(k, "qr", q);
-            fj_s(k, "info", VERB(fa, T("Mit dem Handy scannen und sagen, ob es geklappt hat.\nIm Code: ", "Scan with your phone and tell us whether it worked.\nIn the code: "),
-                                 rueckmeldung_werte(fa, &r), T(" – dazu Jailbreak-Einstieg, Speicher, ShadowMount, Zahlen je Bereich", " – plus jailbreak entry, storage, ShadowMount, numbers per area"),
-                                 r.fe_n ? T(" und Fehlercodes", " and error codes") : "", T(". Das Handy zeigt alles vor dem Senden.", ". Your phone shows everything before sending.")));
-            fj_s(k, "schutz", T("Keine Namen von Spielen oder Apps, kein Konto, keine Dateien. Gesendet wird erst mit \"Senden\" am Handy.",
-                                "No game or app names, no account, no files. Nothing is sent until you tap \"Send\" on your phone."));
+            fj_s(k, "info", VERB(fa, T3("Mit dem Handy scannen und sagen, ob es geklappt hat.\nIm Code: ", "Scan with your phone and tell us whether it worked.\nIn the code: ", "Отсканируйте телефоном и сообщите, всё ли получилось.\nВ коде: "),
+                                 rueckmeldung_werte(fa, &r), T3(" – dazu Jailbreak-Einstieg, Speicher, ShadowMount, Zahlen je Bereich", " – plus jailbreak entry, storage, ShadowMount, numbers per area", " — также способ запуска джейлбрейка, хранилище, ShadowMount и показатели по разделам"),
+                                 r.fe_n ? T3(" und Fehlercodes", " and error codes", " и коды ошибок") : "", T3(". Das Handy zeigt alles vor dem Senden.", ". Your phone shows everything before sending.", ". Перед отправкой все данные будут показаны на телефоне.")));
+            fj_s(k, "schutz", T3("Keine Namen von Spielen oder Apps, kein Konto, keine Dateien. Gesendet wird erst mit \"Senden\" am Handy.", "No game or app names, no account, no files. Nothing is sent until you tap \"Send\" on your phone.", "Без названий игр и приложений, учётных записей и файлов. Данные отправляются только после нажатия «Отправить» на телефоне."));
             const char *adr = RUECKMELDUNG_ADRESSE; if (!strncmp(adr, "https://", 8)) adr += 8;
-            fj_s(k, "adr", VERB(fa, T("Ohne Scannen: ", "Without scanning: "), adr));
+            fj_s(k, "adr", VERB(fa, T3("Ohne Scannen: ", "Without scanning: ", "Без сканирования: "), adr));
             fj_s(k, "link", rueckmeldung_link(fa, &r));
         }
     }
