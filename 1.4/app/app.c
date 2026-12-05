@@ -2685,7 +2685,7 @@ static void schirm_start(void)
     /* drei Karten: Konsole, Laufwerks-Kopplung, Jailbreak */
     int ky = RAND_O + 78 + 32, kh = 146, kw = (BREITE - 2 * RAND_X - 48) / 3;
     const char *reihe = K->MODELL_TYP[0] ? kern_modell_reihe(K->MODELL_TYP, K->MODELL_DIGITAL) : T3("Unbekanntes Modell", "Unknown model", "Неизвестная модель");
-    const char *fw = KI.firmware[0] ? VERB(fa, reihe, " · Firmware ", KI.firmware) : reihe;
+    const char *fw = KI.firmware[0] ? VERB(fa, reihe, T3(" · Firmware ", " · Firmware ", " · Прошивка "), KI.firmware) : reihe;
     info_karte(RAND_X, ky, kw, kh, SYM_KONSOLE, N_GRAU, N_FELD, N_RAND, N_KARTE, T3("Konsole", "Console", "Консоль"), N_GRAU2, fw, N_TEXT, NULL,
                KI.modell[0] ? kern_modell_zeile(fa, KI.modell) : T3("Modell nicht erkannt", "Model not detected", "Модель не определена"), NULL);
     {
@@ -3311,7 +3311,7 @@ static void kasten_zeichnen(int x, int y, int w, int h, const eintrag *bild_f, i
     if (inhalt > platz) {
         if (wer != kasten_wer) { kasten_wer = wer; kasten_seit = SDL_GetTicks(); }
         off = lauf_versatz(kasten_seit, inhalt - platz + 8, 28, 3000);   /* 1.0.8 (4.7): langsam durchlaufen */
-        clip_y0 = ty - 2; clip_y1 = unten + 6;
+        clip_y0 = ty - 2; clip_y1 = unten;
     }
     kasten_absaetze(tx, ty - off, bw, ab, n, true);
     clip_y0 = 0; clip_y1 = 1 << 30;
@@ -3385,9 +3385,9 @@ static void al_kasten_daten(int w, int k, kasten_d *d)
             /* Codex-Prüfung 343 (5): ein Update oder Zusatzinhalt, das nur mit dem Spiel geht, kommt über das Spiel mit - es steht dabei;
              * Codex-Prüfung 344: nicht, wenn es selbst gesperrt ist (Selbstschutz) - das nimmt kern_abhaengige_mitnehmen nie mit */
             if (nur_frei && ((ablauf_eintrag_gesperrt(&A, e, &g) && (e->Gesperrt || !kern_nur_mit_spiel(K, e))) || nur_einzeln_teil(b, e))) continue;
-            teile = VERB(fa, teile, z ? (z == m - 1 ? T(" und ", " and ") : ", ") : "", teil_name(b, e)); z++;
+            teile = VERB(fa, teile, z ? (z == m - 1 ? T3(" und ", " and ", " и ") : ", ") : "", teil_name(b, e)); z++;
         }
-        if (m > 6) teile = VERB(fa, teile, a_fmt(fa, T(" und %d weitere", " and %d more"), m - 6));
+        if (m > 6) teile = VERB(fa, teile, a_fmt(fa, T3(" und %d weitere", " and %d more", " и ещё %d"), m - 6));
         const char *da = kern_art_info(fa, bl->kopf); int a = kern_ampel(bl->kopf); const eintrag *sk = bl->kopf;
         if (!da[0]) da = kern_folge(bl->kopf);
         /* NEU 1.4 (PS5-Prüfung 26.11.2026, Jailbreak "YouTube": "Das wird gelöscht: Web-Zwischenspeicher", darunter aber "Jailbreak startet nicht
@@ -3527,7 +3527,7 @@ static const char *al_was_gleich(int k)
 /* NEU 1.1 (Entwurf "2 – Auswählen", da_Chris86 15.11.2026 "Die Vorlage ist das neue Design"): Zeile mit Haken (42), Bild (76, sonst Kürzel
  * auf Farbe), Name (28) und darunter grau, was es ist und was danach passiert; rechts der Ort als Kästchen und die Größe. Angehakt und
  * danach endgültig weg: goldener (Jailbreak) bzw. roter Rahmen mit Warnung unter der Zeile (Entwurf 2b). Gesperrt: ausgegraut mit Schloss. */
-static const char *ort_lang(int o) { return o == ORT_M2 ? "M.2" : o == ORT_USB ? T("USB-Platte", "USB HDD") : o == ORT_STICK ? "USB" : T("Intern", "Internal"); }
+static const char *ort_lang(int o) { return o == ORT_M2 ? "M.2" : o == ORT_USB ? T("USB-Platte", "USB HDD") : o == ORT_STICK ? "USB" : T3("Intern", "Internal", "SSD"); }
 static const char *al_orte(int b)   /* "Intern + USB" */
 {
     bool da[4] = { false, false, false, false }; const char *t = "";
@@ -3602,7 +3602,7 @@ static void al_kopf_zeile(int ox, int ow, int ry, int b, int k, bool fok, const 
     /* Name und Unterzeile */
     const char *name, *was;
     if (einzeln) zeile_teilen(f0, k, &name, &was);
-    else { name = bl->name ? bl->name : ""; was = a_fmt(fa, bl->ohne_kachel ? T("%d Teile · ohne Kachel", "%d parts · no tile") : T("%d Teile", "%d parts"), bl->teile.n); }
+    else { name = bl->name ? bl->name : ""; was = a_fmt(fa, bl->ohne_kachel ? T3("%d Teile · ohne Kachel", "%d parts · no tile", "Элементов: %d · без плитки") : T3("%d Teile", "%d parts", "Элементов: %d"), bl->teile.n); }
     const char *folge = reste ? T("nichts geht verloren", "nothing is lost") : schild_text(einzeln ? f0 : bl->kopf, k);
     const char *unter = gesp && g && g[0] ? VERB(fa, T("Gesperrt: ", "Locked: "), g)
                       : was[0] && folge && folge[0] && strcmp(was, folge) ? VERB(fa, was, " · ", folge) : was[0] ? was : folge ? folge : "";
@@ -3644,7 +3644,7 @@ static void al_teil_zeile(int ox, int ow, int ry, int b, int t, int k, bool fok,
     /* NEU 1.3 (auf der PS5 gesehen 21.11.2026 18:22: "Gesperrt: Geht nur zusammen mit dem Spiel we…", bei langen Namen "Geht nur zusammen m…"):
      * passt der Sperrgrund "nur mit dem Spiel" nicht neben den Namen, steht er in der Zeile kurz da - der ganze Satz steht im Kasten rechts. */
     if (gesp && zb && kern_nur_mit_spiel(K, f) && textbreite(2, 26, name) + 14 + zb > rechts - nx) {
-        zu = T("Gesperrt: nur mit dem Spiel", "Locked: only with the game"); zb = textbreite(0, 24, zu);
+        zu = T3("Gesperrt: nur mit dem Spiel", "Locked: only with the game", "Только с игрой"); zb = textbreite(0, 24, zu);
     }
     int nmax = rechts - nx - (zb ? zb + 14 : 0); if (nmax < (rechts - nx) / 2) nmax = (rechts - nx) / 2;
     /* NEU 1.3 (PS5-Test da_Chris86 21.11.2026 13:3x: "PS5-Cooling-Center – Einstellungen – erkannt, nicht be…"): der Name geht vor - passt er
@@ -3742,7 +3742,7 @@ static void schirm_liste(void)
     int ox = lx + 16, ow = lw - 16 - 30, oy = y0 + 56, oh = y0 + ph - 8 - oy;
     {
         int n = bereich_anzahl(k);
-        const char *rf = k == 7 ? T("was der Jailbreak zum Starten braucht", "what the jailbreak needs to start") : sortierung == SORT_AZ ? "A–Z" : T("größte zuerst", "largest first");
+        const char *rf = k == 7 ? T("was der Jailbreak zum Starten braucht", "what the jailbreak needs to start") : sortierung == SORT_AZ ? "A–Z" : T3("größte zuerst", "largest first", "Сначала крупные");
         const char *zt = VERB(fa, a_fmt(fa, "%d", n), EINTRAEGE(n), " · ", rf);
         if (A.hintergrund && A.hg_gesamt > 0 && A.hg_n < A.hg_gesamt) zt = VERB(fa, zt, a_fmt(fa, T3(" · Größen werden gezählt (%d von %d)", " · counting sizes (%d of %d)", " · подсчёт размеров (%d из %d)"), A.hg_n, A.hg_gesamt));
         text_passend(lx + 24, y0 + 40, 0, 24, 20, S_GRAU, zt, lw - 48 - 260);
@@ -3774,7 +3774,7 @@ static void schirm_liste(void)
     }
     {   /* oben rechts in der Karte: welche Zeilen zu sehen sind */
         const char *bz = AL.n == 0 || erster < 0 ? "" : erster == 0 && letzter == AL.n - 1 ? (AL.n == 1 ? T("1 Zeile", "1 row") : a_fmt(fa, T("%d Zeilen", "%d rows"), AL.n))
-                                                       : a_fmt(fa, T("Zeile %d–%d von %d", "rows %d–%d of %d"), erster + 1, letzter + 1, AL.n);
+                                                       : a_fmt(fa, T3("Zeile %d–%d von %d", "rows %d–%d of %d", "Строки %d–%d из %d"), erster + 1, letzter + 1, AL.n);
         text_rechts(lx + lw - 38, y0 + 40, 0, 24, S_GRAU, bz);
     }
     /* rechts: Kasten zum markierten Eintrag (Entwurf: ganze Höhe; was danach passiert, steht unten im Kasten) */
@@ -3787,7 +3787,7 @@ static void schirm_liste(void)
 #endif
     if (testmodus) auswahl = false;
     {
-        const char *wt = T3("Weiter zum Löschen", "Continue to delete", "Перейти к удалению");
+        const char *wt = T3("Weiter zum Löschen", "Continue to delete", "К удалению");
         int bw = 24 + 32 + 16 + textbreite(1, 26, wt) + 24, bh = 60, bx = BREITE - R11_X - bw, by = FUSS11_Y + 22 - bh / 2;
         if (auswahl) { leuchten(bx, by, bw, bh, 16, 20, S_BLAU, .45f); flaeche f = F_HAUPT11(); flaeche_zeichnen(bx, by, bw, bh, 16, &f); }
         else { flaeche f = F_NEBEN11(); flaeche_zeichnen(bx, by, bw, bh, 16, &f); }
@@ -3796,13 +3796,15 @@ static void schirm_liste(void)
     }
     {   /* Tasten links */
         int cy = FUSS11_Y + 22, x = R11_X;
+        const char *wt = T3("Weiter zum Löschen", "Continue to delete", "К удалению");
+        int limit = BREITE - R11_X - (24 + 32 + 16 + textbreite(1, 26, wt) + 24) - 12;
         /* NEU 1.1 (da_Chris86 16.11.2026 17:55: "Teile zeigen ... springt er nur auf die Kachel. Sonst macht er gar nichts"): die Teile eines
          * Blocks stehen schon offen da, sobald er markiert ist - → führt hinein, ← wieder hinaus. Die Leiste sagt jetzt, was die Taste dort
          * wirklich tut: auf dem Kopf eines Blocks mit Teilen "Teile wählen", in einem Block "Zurück zum Block", sonst nichts */
         bool im_block = AL.n > 0 && al_t >= 0, teile = AL.n > 0 && al_t < 0 && al_mehr(al_b);
         struct { int art; const char *k, *t; } tn[6] = {
-            { KN_X, NULL, T3("Haken setzen", "Tick", "Отметить") }, { im_block ? -3 : teile ? -2 : 0, NULL, im_block ? T3("Zurück zum Block", "Back to block", "Назад к группе") : teile ? T3("Teile wählen", "Choose parts", "Выбрать элементы") : NULL },
-            { KN_DREIECK, NULL, T3("Alle an/aus", "All on/off", "Выбрать всё / снять выбор") },
+            { KN_X, NULL, T3("Haken setzen", "Tick", "Отметить") }, { im_block ? -3 : teile ? -2 : 0, NULL, im_block ? T3("Zurück zum Block", "Back to block", "Назад к группе") : teile ? T3("Teile wählen", "Choose parts", "Элементы") : NULL },
+            { KN_DREIECK, NULL, T3("Alle an/aus", "All on/off", "Все / снять") },
             { -1, "L1R1", T3("Bereich", "Area", "Раздел") }, { -1, "L2R2", T3("Seite", "Page", "Страница") }, { KN_O, NULL, T3("Zurück", "Back", "Назад") } };
         for (int i = 0; i < 6; i++) {
             if (!tn[i].t) continue;
@@ -3810,11 +3812,15 @@ static void schirm_liste(void)
             int kw = tn[i].art >= 0 || tn[i].art <= -2 ? 42 : 0;
             char a[3] = { 0 }, b[3] = { 0 };
             if (tn[i].art == -1) { a[0] = tn[i].k[0]; a[1] = tn[i].k[1]; b[0] = tn[i].k[2]; b[1] = tn[i].k[3]; kw = textbreite(1, 22, a) + 14 + 12 + textbreite(1, 22, b) + 14; }
-            int w = fuss_pille11(x, cy, kw + 12 + textbreite(1, 24, tn[i].t)), xi = x + FUSS_PILLE_L;
+            int gr = 24;
+            if (SP_RU) gr = 20;
+            int inhalt = kw + 12 + textbreite(1, gr, tn[i].t);
+            if (x + FUSS_PILLE_L + inhalt + FUSS_PILLE_R > limit) break;
+            int w = fuss_pille11(x, cy, inhalt), xi = x + FUSS_PILLE_L;
             if (tn[i].art == -2 || tn[i].art == -3) { ring(xi + 21, cy, 19.5f, 1.6f, S_TEXT_W); symbol(tn[i].art == -2 ? SYM_RECHTS : SYM_LINKS, xi + 11, cy - 10, 20, S_TEXT_W); }
             else if (tn[i].art >= 0) knopf11((knopfart)tn[i].art, xi, cy, S_TEXT_W);
             else { int wa = kappe11(xi, cy, a, S_TEXT_W); kappe11(xi + wa + 12, cy, b, S_TEXT_W); }
-            text(xi + kw + 12, gl11(FUSS11_Y, 44, 24), 1, 24, S_TEXT_W, tn[i].t); x += w + 12;
+            text(xi + kw + 12, gl11(FUSS11_Y, 44, gr), 1, gr, S_TEXT_W, tn[i].t); x += w + 12;
         }
     }
     hinweis_ueber = FUSS11_Y - 16;
@@ -4333,7 +4339,7 @@ static const char *komplett_warnung(void)
         if (!KB.da[o] || !KB.leeren[o]) continue;
         int s = 0; long long x = komplett_bytes_wahl(o, NULL, &s);
         if (s <= 0) continue;
-        sp += s; b += x; wo = wo[0] ? VERB(fa, wo, T(" und ", " and "), ort_name11(o, 0)) : ort_name11(o, 0);
+        sp += s; b += x; wo = wo[0] ? VERB(fa, wo, T3(" und ", " and ", " и "), ort_name11(o, 0)) : ort_name11(o, 0);
     }
     if (sp > 0) w = VERB(fa, T("Auch die Spiele auf ", "The games on "), wo, T(" werden gelöscht: ", " are deleted too: "), a_fmt(fa, "%d", sp), sp == 1 ? T(" Spiel", " game") : T(" Spiele", " games"),
                           " · ", kv_voll ? "" : T3("mindestens ", "at least ", "не менее "), kern_groesse_text(fa, b), ". ");
@@ -4371,7 +4377,7 @@ static void schirm_komplett11(void)
          * internen Teilen der M.2-Spiele). M.2/erweiterter Speicher zeigen weiter, was sie mit Schalter AN hergeben. */
         int an_n = 0, sp_n = 0; long long b = o == ORT_INTERN ? komplett_bytes_wahl(o, &an_n, &sp_n) : komplett_bytes(o, &an_n, &sp_n);
         bool an = o == ORT_INTERN || KB.leeren[o], fok = KB.fokus == n;
-        if (an) { int wn = 0; frei_ges += komplett_bytes_wahl(o, &wn, NULL); anz_ges += wn; if (o != ORT_INTERN) wo = VERB(fa, wo, T(" und ", " and "), ort_name11(o, sp.usb_n)); }
+        if (an) { int wn = 0; frei_ges += komplett_bytes_wahl(o, &wn, NULL); anz_ges += wn; if (o != ORT_INTERN) wo = VERB(fa, wo, T3(" und ", " and ", " и "), ort_name11(o, sp.usb_n)); }
         if (fok && o != ORT_INTERN) fokus11(lx + 32, ry, lw - 64, rh, 16, 2);
         else { flaeche f = F_FELD11(); flaeche_zeichnen(lx + 32, ry, lw - 64, rh, 16, &f); }
         text(lx + 32 + 24, ry + 46, 1, 30, S_TEXT_W, ort_name11(o, sp.usb_n));
@@ -6427,22 +6433,22 @@ static void optionen11(void)
         case OP_SPRACHE: t1 = T3("Sprache", "Language", "Язык"); t2 = T3("Deutsch", "English", "Русский"); break;
         case OP_TEST: t1 = T3("Testmodus", "Test mode", "Тестовый режим");
 #ifdef NUR_LESEN
-            t2 = T("diese Testversion schaut immer nur nach", "this test version only ever looks");
+            t2 = T3("diese Testversion schaut immer nur nach", "this test version only ever looks", "Только чтение данных");
 #else
             t2 = testmodus ? T("an – es wird nur angeschaut", "on – only looking") : T("aus – Löschen ist möglich", "off – deleting is possible");
 #endif
             break;
-        case OP_NOCHMAL: t1 = T3("Nochmal nachschauen", "Scan again", "Сканировать снова"); t2 = T("sucht alles noch einmal", "searches everything again"); break;
-        case OP_SORT: t1 = T("Reihenfolge", "Order"); t2 = sortierung == SORT_AZ ? "A–Z" : T("größte zuerst", "largest first"); break;
+        case OP_NOCHMAL: t1 = T3("Nochmal nachschauen", "Scan again", "Сканировать снова"); t2 = T3("sucht alles noch einmal", "searches everything again", "Повторное сканирование"); break;
+        case OP_SORT: t1 = T("Reihenfolge", "Order"); t2 = sortierung == SORT_AZ ? "A–Z" : T3("größte zuerst", "largest first", "Сначала крупные"); break;
         case OP_ORDNER: t1 = T3("Ordner anzeigen", "Show folders", "Показать папки"); t2 = ordner_zeigen ? T("an – im Kasten rechts", "on – in the box on the right") : T("aus", "off"); break;
-        case OP_BROWSER: t1 = T3("Bedienung im Browser", "Browser control", "Управление через браузер"); if (fern_an()) { fern_adresse(a, sizeof a); t2 = VERB(fa, T("an · ", "on · "), txt_beginnt(a, "http://") ? a + 7 : a); } else t2 = T("nicht verfügbar", "not available"); break;
+        case OP_BROWSER: t1 = T3("Bedienung im Browser", "Browser control", "Управление через браузер"); if (fern_an()) { fern_adresse(a, sizeof a); t2 = VERB(fa, T3("an · ", "on · ", "Вкл. · "), txt_beginnt(a, "http://") ? a + 7 : a); } else t2 = T("nicht verfügbar", "not available"); break;
         case OP_PROT: t1 = T3("Protokoll speichern", "Save log", "Сохранить журнал");   /* 1.4 (da_Chris86 25.11.2026: ohne USB-Laufwerk stand trotzdem "auf das USB-Laufwerk") */
-            t2 = prot_stick_f ? T("schon auf dem USB-Laufwerk · □ ansehen", "already on the USB drive · □ view")
-               : plattform_stick_ordner() ? T("auf das USB-Laufwerk · □ ansehen", "to the USB drive · □ view")
-               : T("geht mit USB-Laufwerk – keins steckt · □ ansehen", "needs a USB drive – none plugged in · □ view"); break;
+            t2 = prot_stick_f ? T3("schon auf dem USB-Laufwerk · □ ansehen", "already on the USB drive · □ view", "Уже на USB · □ просмотр")
+               : plattform_stick_ordner() ? T3("auf das USB-Laufwerk · □ ansehen", "to the USB drive · □ view", "На USB · □ просмотр")
+               : T3("geht mit USB-Laufwerk – keins steckt · □ ansehen", "needs a USB drive – none plugged in · □ view", "Нет USB · □ просмотр"); break;
         case OP_APP: app_opt_texte(&t1, &t2); break;   /* NEU 1.4 */
         case OP_DEINST: t1 = T("PS5 Cleanup deinstallieren", "Uninstall PS5 Cleanup"); t2 = (GESUCHT && ablauf_verbunden(&A)) ? T("Programm, eigene Daten, Kachel und App – mit Rückfrage", "program, its data, tile and app – asks first") : T("schaut zuerst kurz nach, dann kommt die Rückfrage", "scans first, then asks"); break;
-        default: t1 = T3("Rückmeldung geben", "Give feedback", "Оставить отзыв"); t2 = T("Direkt senden · ohne Internet per QR-Code", "Send directly · without internet via QR code"); break;
+        default: t1 = T3("Rückmeldung geben", "Give feedback", "Оставить отзыв"); t2 = T3("Direkt senden · ohne Internet per QR-Code", "Send directly · without internet via QR code", "Напрямую или через QR-код без интернета"); break;
         }
         bool zwei = rh >= 76, zwei_klein = !zwei && rh >= 52;
         if (zwei_klein) {   /* NEU 1.4: zweizeilig, kleinere Schrift - nichts abgeschnitten */
@@ -6461,8 +6467,8 @@ static void optionen11(void)
     /* Info */
     if (un[0]) gold11(x + 32, iy, w - 64, ih, 18, 2); else { flaeche f = F_FELD11(); flaeche_zeichnen(x + 32, iy, w - 64, ih, 18, &f); }
     symbol(SYM_INFO, x + 32 + 24, iy + (eng ? 24 : 36), 34, un[0] ? S_GOLD : S_TEXT2);
-    text(x + 32 + 24 + 34 + 22, iy + (eng ? 38 : 52), 3, 28, S_TEXT_W, "Info");
-    text(x + 32 + 24 + 34 + 22, iy + (eng ? 68 : 86), 0, 24, S_TEXT2, VERB(fa, "Version ", VERSION_NUMMER, T(" · von da_Chris86", " · by da_Chris86")));
+    text(x + 32 + 24 + 34 + 22, iy + (eng ? 38 : 52), 3, 28, S_TEXT_W, T3("Info", "Info", "О программе"));
+    text(x + 32 + 24 + 34 + 22, iy + (eng ? 68 : 86), 0, 24, S_TEXT2, VERB(fa, T3("Version ", "Version ", "Версия "), VERSION_NUMMER, T3(" · von da_Chris86", " · by da_Chris86", " · автор da_Chris86")));
     if (un[0] && !voll) {   /* kompakt: nur der Hinweis auf △ */
         const char *bt = VERB(fa, T("Neues Update: ", "New update: "), un); int bw2 = textbreite(1, 24, bt) + 32, bx2 = x + w - 32 - 24 - bw2;
         rund(bx2, iy + 18, bw2, 40, 20, S_GOLD); text(bx2 + 16, gl11(iy + 18, 40, 24), 1, 24, 0x241A05, bt);   /* NEU 1.1 (PS5-Test 15.11.2026): über der Versionszeile, nicht darauf */
@@ -6892,7 +6898,7 @@ static char *fd_zustand_json(void)
     {
         cJSON *x = cJSON_AddObjectToObject(o, "konsole");
         const char *reihe = K->MODELL_TYP[0] ? kern_modell_reihe(K->MODELL_TYP, K->MODELL_DIGITAL) : T3("Unbekanntes Modell", "Unknown model", "Неизвестная модель");
-        fj_s(x, "titel", KI.firmware[0] ? VERB(fa, reihe, " · Firmware ", KI.firmware) : reihe);
+        fj_s(x, "titel", KI.firmware[0] ? VERB(fa, reihe, T3(" · Firmware ", " · Firmware ", " · Прошивка "), KI.firmware) : reihe);
         fj_s(x, "unter", KI.modell[0] ? kern_modell_zeile(fa, KI.modell) : T3("Modell nicht erkannt", "Model not detected", "Модель не определена"));
         kopplungsart ks = kern_kopplungs_stufe(K);
         const char *t = kern_laufwerk_text(K), *dp = strstr(t, ": ");

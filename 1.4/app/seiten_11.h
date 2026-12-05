@@ -104,7 +104,11 @@ static int version_pille11(int xr, int cy, int xl)   /* xl: bis dahin reichen di
         return w;
     }
     /* NEU 1.4 (da_Chris86 25.11.2026: "völlig verschiedene Farbgestaltungen"): dieselbe Pille wie die Tasten links, Text in der Info-Farbe */
-    const char *v = VERB(fa, KENNZ11 " · ", VERSION_ANZEIGE); int w = textbreite(0, 24, v) + 36, x = xr - w;
+    const char *version = VERSION_ANZEIGE;
+#if defined(NUR_LESEN) && !defined(PRUEFLAUF)
+    version = T3(VERSION_TEXT, "1.4 Test (read only)", "1.4 Тест (чтение)");
+#endif
+    const char *v = VERB(fa, KENNZ11 " · ", version); int w = textbreite(0, 24, v) + 36, x = xr - w;
     flaeche r = { false, V1(0xFFFFFF, .07f), 0x3B4A63, 1, 1, 1, 0, 0 }; flaeche_zeichnen(x, cy - 26, w, 52, 26, &r);
     text(x + 18, gl11(cy - 26, 52, 24), 0, 24, S_TEXT2, v);
     return w;
@@ -299,7 +303,7 @@ static void start_oben11(bool fertig)
     bool lw = strcmp(K->MODELL_TYP, "fat") ? kern_kopplungs_stufe(K) == KOPPLUNG_BESTAETIGT : false;
     const char *titel = lw ? VERB(fa, reihe, T3(" mit Laufwerk", " with disc drive", " с дисководом")) : reihe;
     const char *nr = KI.modell[0] ? a_kopie_n(fa, KI.modell, strcspn(KI.modell, " ")) : T3("Modell nicht erkannt", "Model not detected", "Модель не определена");
-    chip11(cx, y, cw, chh, 0, SYM_KONSOLE, konsole_bild11(), titel, KI.firmware[0] ? VERB(fa, nr, " · Firmware ", KI.firmware) : nr);
+    chip11(cx, y, cw, chh, 0, SYM_KONSOLE, konsole_bild11(), titel, KI.firmware[0] ? VERB(fa, nr, T3(" · Firmware ", " · Firmware ", " · Прошивка "), KI.firmware) : nr);
     /* Laufwerks-Kopplung: liest PS5 Cleanup beim Start (nur lesen) */
     {
         kopplungsart ks = kern_kopplungs_stufe(K);
@@ -320,7 +324,7 @@ static void start_oben11(bool fertig)
             const char *erst = nm.n ? nm.e[0] : jb;
             const char *kurz, *ueber = jb_ueber11(erst, &kurz);
             const char *unter = VERB(fa, kurz, " · ", nm.n > 1 ? a_fmt(fa, T3("bleibt geschützt · %d weitere erkannt", "stays protected · %d more detected", "под защитой · найдено ещё %d"), nm.n - 1) : T3("bleibt geschützt", "stays protected", "под защитой"));
-            chip11(cx, jy, cw, chh, 2, SYM_SCHILD_HAKEN, NULL, VERB(fa, "Jailbreak ", ueber), unter);
+            chip11(cx, jy, cw, chh, 2, SYM_SCHILD_HAKEN, NULL, VERB(fa, T3("Jailbreak ", "Jailbreak ", "Джейлбрейк "), ueber), unter);
         }
     }
 }
@@ -586,7 +590,7 @@ static void schirm_start11(void)
         else {
             suche_seit11 = 0;
             kn[n++] = (fussknopf){ KN_X, T3("Nachschauen", "Scan", "Сканировать"), false };
-            kn[n++] = (fussknopf){ KN_QUADRAT, SP_EN ? "Deutsch" : "English", false };
+            kn[n++] = (fussknopf){ KN_QUADRAT, T3("English", "Русский", "Deutsch"), false };
             kn[n++] = (fussknopf){ KN_OPT, T3("Optionen", "Options", "Настройки"), false };
             kn[n++] = (fussknopf){ KN_O, T3("halten: Beenden", "hold: Quit", "удерживать: выход"), false };
         }
@@ -600,7 +604,7 @@ static void schirm_start11(void)
         /* NEU 1.1 (da_Chris86 16.11.2026 17:58): ✕ und △ stehen schon als große Knöpfe darüber - die Leiste bietet, was sonst nur in den
          * Optionen steht: □ Sprache (schaut danach neu nach), R1 Nochmal nachschauen. Den Testmodus bewusst nicht auf eine Taste (ein
          * versehentlicher Druck schaltete den Schutz aus) */
-        fussknopf kn[4] = { { KN_QUADRAT, SP_EN ? "Deutsch" : "English", false }, { KN_R1, T3("Nochmal nachschauen", "Scan again", "Сканировать снова"), false },
+        fussknopf kn[4] = { { KN_QUADRAT, T3("English", "Русский", "Deutsch"), false }, { KN_R1, T3("Nochmal nachschauen", "Scan again", "Сканировать снова"), false },
                             { KN_O, T3("halten: Beenden", "hold: Quit", "удерживать: выход"), false }, { KN_OPT, T3("Optionen", "Options", "Настройки"), false } };
         char a[64]; a[0] = 0; if (fern_an()) fern_adresse(a, sizeof a);
         fuss11(kn, 4, a[0] ? a_kopie(fa, strncmp(a, "http://", 7) ? a : a + 7) : NULL);

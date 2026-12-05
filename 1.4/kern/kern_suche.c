@@ -53,9 +53,9 @@ const char *kern_kat_name(int k)
 {
     switch (k) {
     case 1: return T3("Spiele", "Games", "Игры");
-    case 2: return T3("Spielstände", "Saved data", "Сохранённые данные");
+    case 2: return T3("Spielstände", "Saved data", "Сохранения");
     case 3: return T3("Trophäen", "Trophies", "Трофеи");
-    case 4: return T3("Bilder & Videos", "Screenshots & videos", "Снимки экрана и видео");
+    case 4: return T3("Bilder & Videos", "Screenshots & videos", "Фото и видео");
     case 5: return T3("Sonstiges", "Other", "Прочее");
     case 6: return T3("Apps", "Apps", "Приложения");
     case 7: return T3("Jailbreak", "Jailbreak", "Джейлбрейк");
