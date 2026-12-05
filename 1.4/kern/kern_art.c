@@ -773,7 +773,7 @@ static const char *name_von(arena *a, const char *t, const char *vorsatz)
     int p = txt_index(t, ") - ");
     if (p >= 0) t = a_kopie_n(a, t, (size_t)p + 1);
     htreffer mn = h_mt(a, t, "^[A-Z]{4}\\d{5} \\((.+)\\)$");   /* "PPSA01326 (ASTRO PLAYROOM)" -> "ASTRO PLAYROOM" */
-    if (mn.ok && strcmp(mn.gr[1], T("Spiel/App unbekannt", "game/app unknown")) != 0) t = mn.gr[1];   /* NEU 1.0.7: unbekannt -> Kennung bleibt sichtbar */
+    if (mn.ok && strcmp(mn.gr[1], T3("Spiel/App unbekannt", "game/app unknown", "игра/приложение неизвестны")) != 0) t = mn.gr[1];   /* NEU 1.0.7: unbekannt -> Kennung bleibt sichtbar */
     t = r_r(a, t, " \\([A-Z]{4}\\d{5}\\)", "");
     t = r_r(a, t, " \\(NPWR\\d{5}_\\d{2}\\)", "");
     t = r_r(a, t, " - (Spiel|game) (noch da|still installed|nicht mehr da|removed).*$", "");
@@ -838,7 +838,7 @@ static const char *mitapp_name(arena *a, const eintrag *f, const char **was)
     const char *d = strstr(t, ": ");
     if (!d || d == t) return NULL;
     htreffer m = h_mt(a, d + 2, "^[A-Z]{4}\\d{5} \\((.+)\\)$");
-    if (!m.ok || !strcmp(m.gr[1], T("Spiel/App unbekannt", "game/app unknown"))) return NULL;
+    if (!m.ok || !strcmp(m.gr[1], T3("Spiel/App unbekannt", "game/app unknown", "игра/приложение неизвестны"))) return NULL;
     if (was) *was = a_kopie_n(a, t, (size_t)(d - t));
     return h_trim(a, r_r(a, m.gr[1], T(", nicht mehr auf der Konsole$", ", no longer on the console$"), ""));
 }
@@ -918,7 +918,7 @@ static const char *zeile_ohne_warnung(arena *a, const eintrag *f)
         return sp ? VERB(a, o, T3("Spieldatei ohne Kachel: ", "Game file without tile: ", "Файл игры без плитки: "), sp, " (", name_von(a, t, NULL), ")")
                   : VERB(a, o, T3("Spieldatei ohne Kachel: ", "Game file without tile: ", "Файл игры без плитки: "), name_von(a, t, NULL));
     }
-    case ART_SPIELSTAND:     return VERB(a, name_von(a, t, T("Spielstand ", "Saved data ")), T(" – Spielstände", " – saved data"));
+    case ART_SPIELSTAND:     return VERB(a, name_von(a, t, T("Spielstand ", "Saved data ")), T3(" – Spielstände", " – saved data", " — сохранённые данные"));
     case ART_TR_FORTSCHRITT: return VERB(a, name_von(a, t, T("Trophäen-Fortschritt: ", "Trophy progress: ")), T3(" – dein Trophäen-Fortschritt", " – your trophy progress", " — ваш прогресс трофеев"),
                                          f->ListeNr > 0 ? a_fmt(a, T3(" (Liste %d)", " (list %d)", " (список %d)"), f->ListeNr) : "",
                                          zusatz_von(a, t, T("Kopie: ", "copy: ")) ? T3(" (Kopie)", " (copy)", " (копия)") : "");   /* NEU 1.0.8: "<Liste>_BK" */
@@ -930,11 +930,11 @@ static const char *zeile_ohne_warnung(arena *a, const eintrag *f)
     case ART_SPIEL_SICHERUNG: { const char *m = strstr(t, "  ["); return VERB(a, o, T3("Spiel-Sicherung: ", "Game backup: ", "Резервная копия игры: "), m ? a_kopie_n(a, t, (size_t)(m - t)) : t); }
     case ART_JAILBREAK: {
         const char *w = kern_jb_weg_eintrag(f);
-        const char *n = txt_beginnt(t, T("Spielstand ", "Saved data ")) ? VERB(a, name_von(a, t, T("Spielstand ", "Saved data ")), T(" – Spielstand", " – saved data"))
-                      : txt_beginnt(t, T("Browserspeicher", "Browser storage")) ? T("Browserspeicher", "Browser storage")
+        const char *n = txt_beginnt(t, T("Spielstand ", "Saved data ")) ? VERB(a, name_von(a, t, T("Spielstand ", "Saved data ")), T3(" – Spielstand", " – saved data", " — сохранённые данные"))
+                      : txt_beginnt(t, T("Browserspeicher", "Browser storage")) ? T3("Browserspeicher", "Browser storage", "Данные браузера")
                       /* NEU 1.0.8 (Befund 14): die Kachel eines Jailbreak-Tools wie jede Tool-Kachel ("WebKit Autoloader v0.4.0 – Kachel") - sie ist
                        * jetzt Kopf eines Blocks mit ihren ELF-Dateien, bis hier stand "Tool-Kachel: " im Namen */
-                      : (txt_beginnt(t, T("Tool-Kachel: ", "Tool tile: "))) ? VERB(a, name_von(a, t, T("Tool-Kachel: ", "Tool tile: ")), T(" – Kachel", " – tile"))
+                      : (txt_beginnt(t, T("Tool-Kachel: ", "Tool tile: "))) ? VERB(a, name_von(a, t, T("Tool-Kachel: ", "Tool tile: ")), T3(" – Kachel", " – tile", " – плитка"))
                       : txt_beginnt(t, T("App-Daten eines Jailbreak-Einstiegs: ", "App data of a jailbreak entry: ")) ? VERB(a, name_von(a, t, T("App-Daten eines Jailbreak-Einstiegs: ", "App data of a jailbreak entry: ")), T(" – App-Daten", " – app data"))
                       : f->SmDatei ? VERB(a, name_von(a, t, NULL), T(" – Spieldatei", " – game file"))
                       : (f->Quelle && f->Quelle[0]) ? VERB(a, name_von(a, t, NULL), T(" – ShadowMount-Kachel", " – ShadowMount tile"))
@@ -947,7 +947,7 @@ static const char *zeile_ohne_warnung(arena *a, const eintrag *f)
         /* NEU 1.0.7 (03.11.2026): eine einzelne Datei des Tools (whitelist.txt, ps5upload_startup.log) heißt einfach wie sie heißt */
         bool datei = dn && h_m(dn, "\\.[A-Za-z0-9]{1,8}$");
         const char *r = datei ? (w ? VERB(a, a_kopie(a, dn), " – ", a_kopie(a, w)) : a_kopie(a, dn))
-                      : dn ? VERB(a, a_kopie(a, dn), w ? VERB(a, T(" – Einstellungen und ", " – settings and "), a_kopie(a, w)) : T(" – Einstellungen", " – settings"))
+                      : dn ? VERB(a, a_kopie(a, dn), w ? VERB(a, T3(" – Einstellungen und ", " – settings and ", " – настройки и "), a_kopie(a, w)) : T3(" – Einstellungen", " – settings", " – настройки"))
                       : VERB(a, o, name_von(a, t, "   – "));
         /* 1.0.9 (PS5-Test 09.11.2026 19:39): /data/user des Patch Managers - der Ordnername "user" sagt nichts, Einstellungen liegen darin
          * keine (nur patches und patch_backup): nur, was es ist */
@@ -1037,7 +1037,7 @@ const char *kern_name(arena *a, const eintrag *f)
     case ART_TOOL_KACHEL:    return name_von(a, t, T("Tool-Kachel: ", "Tool tile: "));
     case ART_JAILBREAK:      /* NEU 1.0.8 (4.3): ohne " – Spielstand" und " – Jailbreak-Start: …" - das steht in der Zeile */
         if (txt_beginnt(t, T("Spielstand ", "Saved data "))) return name_von(a, t, T("Spielstand ", "Saved data "));
-        if (txt_beginnt(t, T("Browserspeicher", "Browser storage"))) return T("Browserspeicher", "Browser storage");
+        if (txt_beginnt(t, T("Browserspeicher", "Browser storage"))) return T3("Browserspeicher", "Browser storage", "Данные браузера");
         if (txt_beginnt(t, T("Tool-Kachel: ", "Tool tile: "))) return name_von(a, t, T("Tool-Kachel: ", "Tool tile: "));   /* NEU 1.0.8 (Befund 14) */
         if (txt_beginnt(t, T("App-Daten eines Jailbreak-Einstiegs: ", "App data of a jailbreak entry: "))) return name_von(a, t, T("App-Daten eines Jailbreak-Einstiegs: ", "App data of a jailbreak entry: "));
         if (f->SmDatei || (f->Quelle && f->Quelle[0])) return name_von(a, t, NULL);

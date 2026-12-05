@@ -267,7 +267,7 @@ static const char *mit_name_art(kern *k, const char *x, bool spst)
     if (art <= 1) return VERB(A, x, " (", t, ")");
     if (art == 2) return VERB(A, x, " (", t, T(", nicht mehr auf der Konsole)", ", no longer on the console)"));
     offen_merken(k, m.gr[1]);
-    return VERB(A, x, " (", T("Spiel/App unbekannt", "game/app unknown"), ")");
+    return VERB(A, x, " (", T3("Spiel/App unbekannt", "game/app unknown", "игра/приложение неизвестны"), ")");
 }
 static const char *mit_name(kern *k, const char *x) { return mit_name_art(k, x, false); }
 static const char *mit_name_spst(kern *k, const char *x) { return mit_name_art(k, x, true); }   /* Spielstände: auch INSTALL_DIR_SAVEDATA */
@@ -280,7 +280,7 @@ static const char *mit_name_kurz(kern *k, const char *x)
     const char *t = name_belegt(k, m.gr[1], &art);
     if (art <= 2) return VERB(A, x, " (", t, ")");
     offen_merken(k, m.gr[1]);
-    return VERB(A, x, " (", T("Spiel/App unbekannt", "game/app unknown"), ")");
+    return VERB(A, x, " (", T3("Spiel/App unbekannt", "game/app unknown", "игра/приложение неизвестны"), ")");
 }
 /* NEU 1.0.8 (PS5-Test 07.11.2026 16:31, da_Chris86: "bei den PS4-Spielen sind die Bilder und die Beschriftung da, bei den PS5-Spielen
  * nicht"): Eine PS5-Trophäen-Liste (/user/trophy2/nobackup/conf/<NPWR>/TROPHY.UCP) trägt den Namen des Spiels selbst, offen lesbar.
@@ -353,7 +353,7 @@ static const char *trophaen_name(kern *k, const char *npwr)
     if (u[0]) return VERB(A, u, " (", npwr, ")");
     if (mt_hat(&k->PROT_NPWR, npwr)) return VERB(A, (const char *)mt_hole(&k->PROT_NPWR, npwr), " (", npwr, ")");   /* NEU 1.0.8: früheres Protokoll */
     if (!mt_hat(&k->NPWR_OFFEN, npwr)) mt_setze(A, &k->NPWR_OFFEN, a_kopie(A, npwr), (void *)1);   /* NEU 1.0.8: namen_nachtragen */
-    return VERB(A, npwr, " (", T("Spiel/App unbekannt", "game/app unknown"), ")");   /* NEU 1.0.7: unbekannte Zuordnung ausdrücklich nennen */
+    return VERB(A, npwr, " (", T3("Spiel/App unbekannt", "game/app unknown", "игра/приложение неизвестны"), ")");   /* NEU 1.0.7: unbekannte Zuordnung ausdrücklich nennen */
 }
 static const char *trophaen_weg(kern *k, const char *npwr) { return mt_hat(&k->NPWR_NAMEN, npwr) ? "" : T(" - Spiel nicht mehr auf der Konsole", " - game no longer on the console"); }
 /* NEU 1.0.8 (PS5-Test 07.11.2026 17:31, NPWR09412_00_BK): eine Kopie des Trophäen-Fortschritts - der Ordner heißt wie die Liste, mit einer
@@ -446,7 +446,7 @@ static const char *galerie_name(kern *k, const char *id, const sliste *ordner)
     if (art <= 1) return VERB(A, t, " (", id, ")");
     if (art == 2) return VERB(A, t, " (", id, T(", Spiel nicht mehr auf der Konsole)", ", game no longer on the console)"));
     offen_merken(k, id);   /* NEU 1.0.8: namen_nachtragen */
-    return VERB(A, id, T(" (Spiel nicht mehr auf der Konsole, Spiel/App unbekannt)", " (game no longer on the console, game/app unknown)"));
+    return VERB(A, id, T3(" (Spiel nicht mehr auf der Konsole, Spiel/App unbekannt)", " (game no longer on the console, game/app unknown)", " (игры больше нет на консоли, игра/приложение неизвестны)"));
 }
 
 /* ---- NEU 1.0.7 (PS5-Test 02.11.2026, GTA V und Red Dead Redemption 2): Zuordnung und Namen nur aus Metadaten ----------------------
@@ -679,7 +679,7 @@ static void prot_zeile(kern *k, arena *t, const char *z, bool *ps4)
         if (mt.ok) {
             const char *n = h_trim(t, mt.gr[1]);
             if (!mt_hat(&k->PROT_NPWR, mt.gr[2]) && net_laenge(n) >= 1 && net_laenge(n) <= 100 && !h_m(n, "^NPWR\\d{5}_\\d{2}") && !strstr(n, "Spiel/App unbekannt")
-                && !strstr(n, "game/app unknown")) mt_setze(A, &k->PROT_NPWR, a_kopie(A, mt.gr[2]), (void *)a_kopie(A, n));
+                && !strstr(n, "game/app unknown") && !strstr(n, "игра/приложение неизвестны")) mt_setze(A, &k->PROT_NPWR, a_kopie(A, mt.gr[2]), (void *)a_kopie(A, n));
             return;
         }
     }
@@ -691,7 +691,7 @@ static void prot_zeile(kern *k, arena *t, const char *z, bool *ps4)
     if (h_m(n, "^[A-Z]{4}\\d{5}$")) return;   /* Codex-Prüfung 109 (P3): ohne lesbaren Namen steht dort die Kennung selbst ("CUSA09172 (CUSA09172)") */
     static const char *const PLATZ[] = { "unbekannter Name", "unknown name", "entferntes Spiel", "removed game" };
     for (size_t i = 0; i < sizeof PLATZ / sizeof PLATZ[0]; i++) if (!strcmp(n, PLATZ[i])) return;
-    if (strstr(n, "Spiel/App unbekannt") || strstr(n, "game/app unknown")) return;
+    if (strstr(n, "Spiel/App unbekannt") || strstr(n, "game/app unknown") || strstr(n, "игра/приложение неизвестны")) return;
     mt_setze(A, &k->PROT_NAMEN, a_kopie(A, m.gr[2]), (void *)a_kopie(A, n));
 }
 /* Codex-Prüfung 108 (P2): gelesen werden höchstens so viele Bytes, wie die Ordnerliste nannte (bis PROT_GROESSE_MAX) - wächst die Datei
@@ -6636,7 +6636,7 @@ static void repo_ausgliedern(kern *k)
             (void)passt;
             if (geschuetzt) continue;
             if (schon) { if (!schon->Kachel && !(schon->Quelle && schon->Quelle[0])) { schon->RepoName = id; repo_bild(k, cp); } continue; }
-            if (herausloesen(k, cp, VERB(A, dirs.e[d], "/payloads/repo/", id, T("  (heruntergeladen)", "  (downloaded)")))) {
+            if (herausloesen(k, cp, VERB(A, dirs.e[d], "/payloads/repo/", id, T3("  (heruntergeladen)", "  (downloaded)", "  (загружено)")))) {
                 ((eintrag *)k->bau.e[k->bau.n - 1])->RepoName = id; repo_bild(k, cp);
             }
         }
@@ -7131,7 +7131,7 @@ static bool kennung_zeichen(char c) { return (c >= 'A' && c <= 'Z') || (c >= 'a'
  * "nicht mehr installiert" sagen (mit_name_kurz) - nur, wo die Kennung als eigenes Wort beginnt */
 static const char *nachtrag_kennung(kern *k, const char *t, const char *id, const char *name)
 {
-    const char *mk = T("Spiel/App unbekannt", "game/app unknown");
+    const char *mk = T3("Spiel/App unbekannt", "game/app unknown", "игра/приложение неизвестны");
     if (!strstr(t, mk) || !strstr(t, id)) return t;
     /* Aufnahmen (galerie_name): "<id> (Spiel nicht mehr auf der Konsole, unbekannt)" */
     t = ersetze_alle(k, t, VERB(A, id, T(" (Spiel nicht mehr auf der Konsole, ", " (game no longer on the console, "), mk, ")"),
@@ -7165,7 +7165,7 @@ static const char *nachtrag_kennung(kern *k, const char *t, const char *id, cons
 static void namen_nachtragen(kern *k)
 {
     if (k->PKG_NAMEN.n + k->PKG_TRP.n == 0) return;
-    const char *mk = T("Spiel/App unbekannt", "game/app unknown");
+    const char *mk = T3("Spiel/App unbekannt", "game/app unknown", "игра/приложение неизвестны");
     /* Trophäen-Listen (PS4): Kopf der TROPHY.TRP mit den Trophäen-Dateien der PKG-Dateien vergleichen - nur lesen, 96 Byte je Liste */
     k->NPWR_PKG = mt_neu(true);
     mtab nr = mt_neu(true);   /* NEU 1.0.8: Trophäen-Kennung -> Nummer der Liste im PKG (nur bei mehreren) */
@@ -8068,7 +8068,7 @@ static void suche_funde_innen(kern *k)
             if (!weiter && tm.ok && verk_belegt(k, tm.gr[1])) weiter = true;
             if (weiter) continue;
             const char *n = h_r(A, g, "^fake", "");
-            if (tm.ok) { int art = 3; const char *nm = name_belegt(k, tm.gr[1], &art); if (!nm[0]) offen_merken(k, tm.gr[1]); n = VERB(A, n, " - ", nm[0] ? nm : T("Spiel/App unbekannt", "game/app unknown")); }
+            if (tm.ok) { int art = 3; const char *nm = name_belegt(k, tm.gr[1], &art); if (!nm[0]) offen_merken(k, tm.gr[1]); n = VERB(A, n, " - ", nm[0] ? nm : T3("Spiel/App unbekannt", "game/app unknown", "игра/приложение неизвестны")); }
             MERKE(k, &pf, 5, VERB(A, T("Fake-Lizenz: ", "Fake license: "), n,   /* 1.0.7: Rest eines gelöschten Spiels -> Sonstiges */ T(" (Spiel nicht mehr installiert)", " (game no longer installed)")), 0);
         }
     }

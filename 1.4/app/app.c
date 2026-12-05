@@ -3056,7 +3056,7 @@ static void zeile_teilen(const eintrag *f, int k, const char **name, const char 
          * Vorsatz (ps4mount-Daten, Web-Zwischenspeicher, Fake-Lizenz ...). Ohne bekannten Namen bleibt die Kennung stehen. */
         if (*name == d + 2) {
             htreffer mk = h_mt(fa, *name, "^[A-Z]{4}\\d{5} \\((.+)\\)$");
-            if (mk.ok && strcmp(mk.gr[1], T("Spiel/App unbekannt", "game/app unknown")) != 0) *name = mk.gr[1];
+            if (mk.ok && strcmp(mk.gr[1], T3("Spiel/App unbekannt", "game/app unknown", "игра/приложение неизвестны")) != 0) *name = mk.gr[1];
         }
         /* NEU 1.0.10 (da_Chris86 13.11.2026 21:04: "man muss nicht nach BlackBox noch die Dateiinfo hinschreiben"): Spieldatei ohne Kachel - in
          * der Liste nur der Name; Ordner und Dateiname in Klammern stehen weiter in der Zeile des Kerns (Protokoll, Info). Sie bleiben nur, wenn
@@ -3305,11 +3305,12 @@ static void kasten_zeichnen(int x, int y, int w, int h, const eintrag *bild_f, i
     if (ty0 < oben) ty0 = oben;
     for (int i = 0; i < tp.z.n; i++) text(nx, ty0 + tp.gr - 4 + i * tp.lh, 3, tp.gr, S_TEXT_W, tp.z.z[i]);
     if (unter[0]) text_passend(nx, ty0 + tp.z.n * tp.lh + 8 + 22, 0, 24, 20, S_GRAU, unter, nb);
-    int ty = oben + bg + 24;
+    int kopf_unten = ty0 + th;
+    int ty = (kopf_unten > oben + bg ? kopf_unten : oben + bg) + 24;
     int inhalt = kasten_absaetze(tx, 0, bw, ab, n, false);
     int platz = unten - ty, off = 0;
+    if (wer != kasten_wer) { kasten_wer = wer; kasten_seit = SDL_GetTicks(); }
     if (inhalt > platz) {
-        if (wer != kasten_wer) { kasten_wer = wer; kasten_seit = SDL_GetTicks(); }
         off = lauf_versatz(kasten_seit, inhalt - platz + 8, 28, 3000);   /* 1.0.8 (4.7): langsam durchlaufen */
         clip_y0 = ty - 2; clip_y1 = unten;
     }
@@ -3742,7 +3743,7 @@ static void schirm_liste(void)
     int ox = lx + 16, ow = lw - 16 - 30, oy = y0 + 56, oh = y0 + ph - 8 - oy;
     {
         int n = bereich_anzahl(k);
-        const char *rf = k == 7 ? T("was der Jailbreak zum Starten braucht", "what the jailbreak needs to start") : sortierung == SORT_AZ ? "A–Z" : T3("größte zuerst", "largest first", "Сначала крупные");
+        const char *rf = k == 7 ? T3("was der Jailbreak zum Starten braucht", "what the jailbreak needs to start", "Компоненты запуска джейлбрейка") : sortierung == SORT_AZ ? "A–Z" : T3("größte zuerst", "largest first", "Сначала крупные");
         const char *zt = VERB(fa, a_fmt(fa, "%d", n), EINTRAEGE(n), " · ", rf);
         if (A.hintergrund && A.hg_gesamt > 0 && A.hg_n < A.hg_gesamt) zt = VERB(fa, zt, a_fmt(fa, T3(" · Größen werden gezählt (%d von %d)", " · counting sizes (%d of %d)", " · подсчёт размеров (%d из %d)"), A.hg_n, A.hg_gesamt));
         text_passend(lx + 24, y0 + 40, 0, 24, 20, S_GRAU, zt, lw - 48 - 260);
@@ -3773,7 +3774,7 @@ static void schirm_liste(void)
         rund(sx, sy0 + (sh0 - th) * al_py / (gesamt - oh > 0 ? gesamt - oh : 1), 6, th, 3, S_GRAU2);
     }
     {   /* oben rechts in der Karte: welche Zeilen zu sehen sind */
-        const char *bz = AL.n == 0 || erster < 0 ? "" : erster == 0 && letzter == AL.n - 1 ? (AL.n == 1 ? T("1 Zeile", "1 row") : a_fmt(fa, T("%d Zeilen", "%d rows"), AL.n))
+        const char *bz = AL.n == 0 || erster < 0 ? "" : erster == 0 && letzter == AL.n - 1 ? (SP_RU ? a_fmt(fa, "%d %s", AL.n, ru_plural(AL.n, "строка", "строки", "строк")) : (AL.n == 1 ? T("1 Zeile", "1 row") : a_fmt(fa, T("%d Zeilen", "%d rows"), AL.n)))
                                                        : a_fmt(fa, T3("Zeile %d–%d von %d", "rows %d–%d of %d", "Строки %d–%d из %d"), erster + 1, letzter + 1, AL.n);
         text_rechts(lx + lw - 38, y0 + 40, 0, 24, S_GRAU, bz);
     }

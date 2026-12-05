@@ -713,7 +713,7 @@ static void az_schirm_liste(const cJSON *tv)
     int ox = lx + 16, ow = lw - 16 - 30, oy = y0 + 56, oh = y0 + ph - 8 - oy;
     {
         int n = 0; const cJSON *e; cJSON_ArrayForEach(e, az_o(AZ_LISTE, "e")) if (az_n(e, "k", -1) == k) n++;
-        const char *rf = k == 7 ? T("was der Jailbreak zum Starten braucht", "what the jailbreak needs to start") : az_ist(az_s(tv, "sort"), "az") ? "A–Z" : T("größte zuerst", "largest first");
+        const char *rf = k == 7 ? T3("was der Jailbreak zum Starten braucht", "what the jailbreak needs to start", "Компоненты запуска джейлбрейка") : az_ist(az_s(tv, "sort"), "az") ? "A–Z" : T("größte zuerst", "largest first");
         const char *zt = VERB(fa, a_fmt(fa, "%d", n), EINTRAEGE(n), " · ", rf);
         if (az_n(AZ, "hg_g", 0) > 0) zt = VERB(fa, zt, a_fmt(fa, T(" · Größen werden gezählt (%d von %d)", " · counting sizes (%d of %d)"), az_n(AZ, "hg_n", 0), az_n(AZ, "hg_g", 0)));
         text_passend(lx + 24, y0 + 40, 0, 24, 20, S_GRAU, zt, lw - 48 - 260);
@@ -750,8 +750,8 @@ static void az_schirm_liste(const cJSON *tv)
         rund(sx, sy0 + (sh0 - thh) * az_al_py / (gesamt - oh > 0 ? gesamt - oh : 1), 6, thh, 3, S_GRAU2);
     }
     {
-        const char *bz = nb == 0 || erster < 0 ? "" : erster == 0 && letzter == nb - 1 ? (nb == 1 ? T("1 Zeile", "1 row") : a_fmt(fa, T("%d Zeilen", "%d rows"), nb))
-                                                    : a_fmt(fa, T("Zeile %d–%d von %d", "rows %d–%d of %d"), erster + 1, letzter + 1, nb);
+        const char *bz = nb == 0 || erster < 0 ? "" : erster == 0 && letzter == nb - 1 ? (SP_RU ? a_fmt(fa, "%d %s", nb, ru_plural(nb, "строка", "строки", "строк")) : (nb == 1 ? T("1 Zeile", "1 row") : a_fmt(fa, T("%d Zeilen", "%d rows"), nb)))
+                                                    : a_fmt(fa, T3("Zeile %d–%d von %d", "rows %d–%d of %d", "Строки %d–%d из %d"), erster + 1, letzter + 1, nb);
         text_rechts(lx + lw - 38, y0 + 40, 0, 24, S_GRAU, bz);
     }
     az_kasten(tv, kx, y0, kw, ph);
