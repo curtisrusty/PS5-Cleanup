@@ -1404,17 +1404,17 @@ static bool protokoll_auf_stick(char *m, size_t ml)   /* Prüfung p8, Befund 7: 
 static bool protokoll_auf_stick_innen(char *m, size_t ml)
 {
 #ifndef KERN_LOESCHEN
-    snprintf(m, ml, "%s", T("Test-/Simulationsfassung: es wird nichts gespeichert – das Protokoll steht nur hier auf dem Bildschirm.", "Test/simulation version: nothing is saved – the log is only shown here on screen."));
+    snprintf(m, ml, "%s", T3("Test-/Simulationsfassung: es wird nichts gespeichert – das Protokoll steht nur hier auf dem Bildschirm.", "Test/simulation version: nothing is saved – the log is only shown here on screen.", "Тестовая версия: ничего не сохраняется — журнал отображается только на экране."));
     return false;
 #else
     pthread_mutex_lock(&G.m);
     bool schon = prot_stick_f != NULL;
     pthread_mutex_unlock(&G.m);
-    if (schon) { snprintf(m, ml, "%s%s", T("Schon auf dem USB-Laufwerk gespeichert: ", "Already saved on the USB drive: "), prot_stick_pfad); return true; }
+    if (schon) { snprintf(m, ml, "%s%s", T3("Schon auf dem USB-Laufwerk gespeichert: ", "Already saved on the USB drive: ", "Уже сохранено на USB-накопителе: "), prot_stick_pfad); return true; }
     const char *o = plattform_stick_ordner();
-    if (!o) { snprintf(m, ml, "%s", T("Kein USB-Laufwerk gefunden – steck eins an, dann wird das Protokoll dort gespeichert. Ansehen geht mit □.", "No USB drive found – plug one in and the log is saved there. □ shows it.")); return false; }
+    if (!o) { snprintf(m, ml, "%s", T3("Kein USB-Laufwerk gefunden – steck eins an, dann wird das Protokoll dort gespeichert. Ansehen geht mit □.", "No USB drive found – plug one in and the log is saved there. □ shows it.", "USB-накопитель не найден. Подключите его для сохранения журнала. □ — просмотр.")); return false; }
     long long fr = plattform_frei_bytes(o);       /* da_Chris86 02.11.2026 17:23: Stick voll -> interne Platte */
-    if (fr >= 0 && fr < PLATTFORM_PROT_MIN_FREI) { snprintf(m, ml, "%s", T("Das USB-Laufwerk ist voll – dort wird kein Protokoll gespeichert.", "The USB drive is full – no log is saved there.")); return false; }
+    if (fr >= 0 && fr < PLATTFORM_PROT_MIN_FREI) { snprintf(m, ml, "%s", T3("Das USB-Laufwerk ist voll – dort wird kein Protokoll gespeichert.", "The USB drive is full – no log is saved there.", "USB-накопитель заполнен — журнал не сохранён.")); return false; }
     time_t j = time(NULL); struct tm tm; localtime_r(&j, &tm);
     char p[200];
     snprintf(p, sizeof p, "%s/ps5cleanup_log_%04d-%02d-%02d_%02d%02d%02d.txt", o, tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday, tm.tm_hour, tm.tm_min, tm.tm_sec);
@@ -1423,9 +1423,9 @@ static bool protokoll_auf_stick_innen(char *m, size_t ml)
     zugriff_wechsel_sperren();   /* NEU 1.0.9: nie mitten in einem Besitzer-Wechsel anlegen */
     int fd = open(p, O_WRONLY | O_CREAT | O_EXCL | O_APPEND | O_NOFOLLOW | O_CLOEXEC, 0644);
     { int e = errno; zugriff_wechsel_frei(); errno = e; }
-    if (fd < 0 && errno == EEXIST) { snprintf(m, ml, "%s", T("Auf dem USB-Laufwerk gibt es diese Datei schon – bitte gleich nochmal versuchen.", "This file already exists on the USB drive – please try again in a moment.")); return false; }
+    if (fd < 0 && errno == EEXIST) { snprintf(m, ml, "%s", T3("Auf dem USB-Laufwerk gibt es diese Datei schon – bitte gleich nochmal versuchen.", "This file already exists on the USB drive – please try again in a moment.", "Файл уже существует на USB-накопителе. Повторите попытку чуть позже.")); return false; }
     FILE *f = fd >= 0 ? fdopen(fd, "a") : NULL;
-    if (!f) { int e = errno; if (fd >= 0) close(fd); snprintf(m, ml, "%s%s", T("Speichern auf dem USB-Laufwerk ging nicht: ", "Saving to the USB drive failed: "), strerror(e)); return false; }
+    if (!f) { int e = errno; if (fd >= 0) close(fd); snprintf(m, ml, "%s%s", T3("Speichern auf dem USB-Laufwerk ging nicht: ", "Saving to the USB drive failed: ", "Не удалось сохранить на USB-накопитель: "), strerror(e)); return false; }
     pthread_mutex_lock(&G.m);
     prot_datei_kopf(f);
     prot_stick_f = f;
@@ -1433,7 +1433,7 @@ static bool protokoll_auf_stick_innen(char *m, size_t ml)
     pthread_mutex_unlock(&G.m);
     if (K) K->EIGENES_PROTOKOLL = prot_stick_pfad;   /* NEU 1.0.7 (02.11.2026): beim nächsten Nachschauen nicht zum Löschen anbieten (Codex-Prüfung 65: PROTOKOLL_JETZT bleibt das interne) */
     plattform_protokoll_stick_setzen(p);          /* der Hintergrundteil hängt bei der Selbstentfernung seine Zeilen an */
-    snprintf(m, ml, "%s%s", T("Protokoll auf dem USB-Laufwerk gespeichert: ", "Log saved on the USB drive: "), p);
+    snprintf(m, ml, "%s%s", T3("Protokoll auf dem USB-Laufwerk gespeichert: ", "Log saved on the USB drive: ", "Журнал сохранён на USB-накопителе: "), p);
     return true;
 #endif
 }
@@ -2173,8 +2173,8 @@ static bool testmodus = true;
 static bool optionen_offen = false; static int opt_fokus = 0;   /* Options-Menü (Startseite und Auswahl) */
 static Uint32 x_ruhe_bis = 0;   /* NEU 1.0.8 (PS5-Test 07.11.2026): bis dahin zählt ✕ nicht (gleich nach dem Umschalten des Testmodus) */
 #ifndef NUR_LESEN
-static const char *testmodus_hinweis(void) { return T("Testmodus ist an: es wird nur angeschaut. Zum Löschen mit der Options-Taste ausschalten.",
-                                                      "Test mode is on: only looking. To delete, switch it off with the Options button."); }
+static const char *testmodus_hinweis(void) { return T3("Testmodus ist an: es wird nur angeschaut. Zum Löschen mit der Options-Taste ausschalten.",
+                                                      "Test mode is on: only looking. To delete, switch it off with the Options button.", "Тестовый режим: только просмотр. Для удаления отключите его кнопкой Options."); }
 #endif
 static void testmodus_umschalten(void)
 {
@@ -2333,13 +2333,13 @@ static void *upd_faden(void *x)
     bool ok = plattform_neueste_version(VERSION_NUMMER, tag, sizeof tag, grund, sizeof grund);
     const char *v = tag[0] == 'v' || tag[0] == 'V' ? tag + 1 : tag;
     /* 1.0.10 (da_Chris86 12.11.2026 09:34): auch ohne Antwort nur ein kurzer Satz - der Grund (Fehlercodes) steht im Kernel-Protokoll */
-    if (!ok) snprintf(z, sizeof z, "%s", T("Update-Prüfung: GitHub gerade nicht erreichbar.", "Update check: GitHub not reachable right now."));
-    else if (!kern_version_gueltig(tag) || strlen(v) >= sizeof upd_neu) snprintf(z, sizeof z, "%s", T("Update-Prüfung: unbekannte Versionsangabe von GitHub.", "Update check: unknown version from GitHub."));
+    if (!ok) snprintf(z, sizeof z, "%s", T3("Update-Prüfung: GitHub gerade nicht erreichbar.", "Update check: GitHub not reachable right now.", "Проверка обновлений: GitHub сейчас недоступен."));
+    else if (!kern_version_gueltig(tag) || strlen(v) >= sizeof upd_neu) snprintf(z, sizeof z, "%s", T3("Update-Prüfung: unbekannte Versionsangabe von GitHub.", "Update check: unknown version from GitHub.", "Проверка обновлений: неизвестная версия от GitHub."));
     else if (kern_version_neuer(tag, VERSION_NUMMER)) {
         pthread_mutex_lock(&upd_m); snprintf(upd_neu, sizeof upd_neu, "%.31s", v); pthread_mutex_unlock(&upd_m);   /* Länge oben geprüft */
         upd_alt_suchen();   /* NEU 1.3 */
-        snprintf(z, sizeof z, T("Update-Prüfung: Es gibt eine neuere Version: PS5 Cleanup %s (github.com/xXBneutzerNameXx/PS5-Cleanup).",
-                                "Update check: a newer version is available: PS5 Cleanup %s (github.com/xXBneutzerNameXx/PS5-Cleanup)."), v);
+        snprintf(z, sizeof z, T3("Update-Prüfung: Es gibt eine neuere Version: PS5 Cleanup %s (github.com/xXBneutzerNameXx/PS5-Cleanup).",
+                                "Update check: a newer version is available: PS5 Cleanup %s (github.com/xXBneutzerNameXx/PS5-Cleanup).", "Проверка обновлений: доступна новая версия PS5 Cleanup %s (github.com/xXBneutzerNameXx/PS5-Cleanup)."), v);
         {   /* NEU 1.3: was neu ist - für die Startseite merken, ganz ins Protokoll (nach der Zeile oben) */
             char *rn = malloc(8192);
             char (*de)[UPD_NEU_LAENGE] = malloc(sizeof(char[UPD_PUNKTE][UPD_NEU_LAENGE])), (*en)[UPD_NEU_LAENGE] = malloc(sizeof(char[UPD_PUNKTE][UPD_NEU_LAENGE]));
@@ -2355,13 +2355,13 @@ static void *upd_faden(void *x)
             }
             free(rn); free(de); free(en);
         }
-    } else snprintf(z, sizeof z, "%s", T("Update-Prüfung: keine neuere Version.", "Update check: no newer version."));
+    } else snprintf(z, sizeof z, "%s", T3("Update-Prüfung: keine neuere Version.", "Update check: no newer version.", "Проверка обновлений: новых версий нет."));
     /* 1.0.10 (da_Chris86 12.11.2026 06:41 "das mit der updatzeprüfung nervt"): die Technik des zweiten Versuchs (ohne Zertifikatsprüfung,
      * Rückgabewerte) steht nicht mehr in der Zeile für den Nutzer, sondern nur noch im Kernel-Protokoll - zur Fehlersuche bleibt sie da */
     if (grund[0]) { char e[480]; snprintf(e, sizeof e, "Update-Prüfung, Einzelheiten: %s", grund); plattform_protokoll_zeile(e); }
     ui_log(NULL, z);
     for (int i = 0; i < upd_zeilen_n && i < UPD_PUNKTE; i++) {   /* NEU 1.3 */
-        char w[UPD_NEU_LAENGE + 64]; snprintf(w, sizeof w, T("Neu in %s: %s", "New in %s: %s"), v, upd_zeilen[i]); ui_log(NULL, w);
+        char w[UPD_NEU_LAENGE + 64]; snprintf(w, sizeof w, T3("Neu in %s: %s", "New in %s: %s", "Новое в %s: %s"), v, upd_zeilen[i]); ui_log(NULL, w);
     }
     neu_zeichnen();
     return NULL;
@@ -2370,7 +2370,7 @@ static void upd_starten(void)
 {
     pthread_t t;
     if (basis_faden(&t, upd_faden, NULL) == 0) pthread_detach(t);
-    else ui_log(NULL, T("Update-Prüfung: nicht gestartet (kein Faden).", "Update check: not started (no thread)."));
+    else ui_log(NULL, T3("Update-Prüfung: nicht gestartet (kein Faden).", "Update check: not started (no thread).", "Проверка обновлений: не запущена (нет потока)."));
 }
 static void upd_anzeigen(void)   /* aus der Hauptschleife: einmal eine kurze Meldung, solange die Startseite vor dem ersten Nachschauen zu sehen ist */
 {
@@ -2410,7 +2410,7 @@ static void kopf_neu(int schritt, const char *satz)
     }
 #endif
     if (kopf_update) {   /* NEU 1.0.9: neuere Version bei GitHub (nur auf der Startseite) */
-        const char *h = a_fmt(fa, T("Neue Version %s", "New version %s"), kopf_update); int hb = textbreite(1, 22, h) + 28;
+        const char *h = a_fmt(fa, T3("Neue Version %s", "New version %s", "Новая версия %s"), kopf_update); int hb = textbreite(1, 22, h) + 28;
         rund(hx, ty - 29, hb, 36, 18, farbmisch(N_GRUEN, N_HG, .16f)); text(hx + 14, ty - 4, 1, 22, N_GRUEN, h);
         hx += hb + 12;
     }
@@ -2620,9 +2620,9 @@ static const char *testmodus_satz(void)
 static const char *fern_zeile_opt(void) { return T3("Browser-Bedienung", "Browser control", "Управление через браузер"); }
 static const char *fern_satz(void)
 {
-    if (!fern_an()) return T("Nicht verfügbar – der Grund steht im Protokoll.", "Not available – the reason is in the log.");
+    if (!fern_an()) return T3("Nicht verfügbar – der Grund steht im Protokoll.", "Not available – the reason is in the log.", "Недоступно — причина указана в журнале.");
     char a[64]; fern_adresse(a, sizeof a);
-    return a_fmt(fa, T("%s · ✕ zeigt die Adresse als QR-Code", "%s · ✕ shows the address as a QR code"), a);
+    return a_fmt(fa, T3("%s · ✕ zeigt die Adresse als QR-Code", "%s · ✕ shows the address as a QR code", "%s · ✕ — показать адрес в виде QR-кода"), a);
 }
 /* Startseite: (Nochmal nachschauen), (Sprache), Testmodus, Protokoll & Rückmeldung, Browser-Bedienung (1.0.9) */
 enum { SO_NOCHMAL, SO_SPRACHE, SO_TEST, SO_PROT, SO_FERN };
@@ -2660,7 +2660,7 @@ static void start_optionen(void)
         case SO_NOCHMAL: z[i] = T3("Nochmal nachschauen", "Scan again", "Сканировать снова"); u[i] = T3("Sucht alles noch einmal.", "Searches everything again.", "Повторное сканирование всех данных."); sy[i] = SYM_NEU; break;
         case SO_SPRACHE: z[i] = T3("Sprache: Deutsch", "Language: English", "Язык: Русский"); u[i] = T3("✕ stellt um auf: English", "✕ switches to: Русский", "✕ переключает на: Deutsch"); sy[i] = SYM_INFO; break;
         case SO_TEST: z[i] = testmodus_zeile(); u[i] = testmodus_satz(); sy[i] = SYM_SCHILD_HAKEN; break;
-        case SO_PROT: z[i] = T3("Protokoll & Rückmeldung", "Log & feedback", "Журнал и отзывы"); u[i] = T("Was bisher passiert ist, dazu die freiwillige Rückmeldung", "What happened so far, plus the optional feedback"); sy[i] = SYM_DOKUMENT; break;
+        case SO_PROT: z[i] = T3("Protokoll & Rückmeldung", "Log & feedback", "Журнал и отзывы"); u[i] = T3("Was bisher passiert ist, dazu die freiwillige Rückmeldung", "What happened so far, plus the optional feedback", "Журнал выполненных действий и необязательный отзыв"); sy[i] = SYM_DOKUMENT; break;
         default: z[i] = fern_zeile_opt(); u[i] = fern_satz(); sy[i] = SYM_KONSOLE; break;
     }
     optionen_zeichnen(z, u, sy, n);
@@ -2691,7 +2691,7 @@ static void schirm_start(void)
         const char *wert = dp ? a_kopie_n(fa, t, (size_t)(dp - t)) : t;   /* kurz: "Online gekoppelt", "Ab Werk gekoppelt", "Keine Kopplung", "Nicht abgefragt" ... (1.0.8: auch bei bestätigter Kopplung der Titel des Kerns) */
         uint32_t wf = ks == KOPPLUNG_BESTAETIGT ? N_GRUEN : ks == KOPPLUNG_UNKLAR ? N_GELB : N_GRAU;
         info_karte(RAND_X + kw + 24, ky, kw, kh, SYM_SCHEIBE, N_GRAU, N_FELD, N_RAND, N_KARTE, T3("Laufwerks-Kopplung", "Disc drive pairing", "Привязка дисковода"), N_GRAU2,
-                   wert, wf, ks == KOPPLUNG_BESTAETIGT ? SYM_HAKEN : NULL, T("Wird nie verändert", "Never changed"), SYM_SCHLOSS);
+                   wert, wf, ks == KOPPLUNG_BESTAETIGT ? SYM_HAKEN : NULL, T3("Wird nie verändert", "Never changed", "Не изменяется"), SYM_SCHLOSS);
     }
     {
         int jx = RAND_X + 2 * (kw + 24);
@@ -2709,7 +2709,7 @@ static void schirm_start(void)
             const char *zwei = nm.n ? nm.e[0] : jb;
             while (n < nm.n && textbreite(1, 30, VERB(fa, zwei, ", ", nm.e[n])) <= platz) { zwei = VERB(fa, zwei, ", ", nm.e[n]); n++; }
             int rest = nm.n - n;
-            const char *unter = rest > 0 ? a_fmt(fa, T("+%d weitere · nicht vorausgewählt", "+%d more · not preselected"), rest) : T("nicht vorausgewählt", "not preselected");
+            const char *unter = rest > 0 ? a_fmt(fa, T3("+%d weitere · nicht vorausgewählt", "+%d more · not preselected", "Ещё %d · не выбрано заранее"), rest) : T3("nicht vorausgewählt", "not preselected", "Не выбрано заранее");
             info_karte(jx, ky, kw, kh, SYM_JAILBREAK, N_ORANGE, farbmisch(N_ORANGE, N_HG, .14f), farbmisch(N_ORANGE, N_HG, .38f), farbmisch(N_ORANGE, N_HG, .07f),
                        T3("Jailbreak erkannt", "Jailbreak detected", "Обнаружен джейлбрейк"), N_ORANGE, zwei, N_TEXT, NULL, unter, NULL);
         }
@@ -2718,7 +2718,7 @@ static void schirm_start(void)
     int my = ky + kh + 28, fy = HOEHE - RAND_U - 64, uy = fy - 24 - (fertig ? 76 : 60), mh = uy - 24 - my, rw = 620, lw = BREITE - 2 * RAND_X - 24 - rw;
     karte_rund(RAND_X, my, lw, mh, 22, 1, N_RAND, N_KARTE);
     text(RAND_X + 32, grundlinie(my + 28, 34, 28), 1, 28, N_GRAU, T3("Speicher", "Storage", "Хранилище"));
-    text_rechts(RAND_X + lw - 32, grundlinie(my + 28, 34, 24), 0, 24, N_GRAU2, fertig ? T("Bleibt = System und Geschütztes", "Stays = system and protected data") : T("Was weg kann, siehst du nach dem Nachschauen.", "What can go is shown after scanning."));
+    text_rechts(RAND_X + lw - 32, grundlinie(my + 28, 34, 24), 0, 24, N_GRAU2, fertig ? T3("Bleibt = System und Geschütztes", "Stays = system and protected data", "Останутся системные и защищённые данные") : T3("Was weg kann, siehst du nach dem Nachschauen.", "What can go is shown after scanning.", "Данные для удаления будут показаны после сканирования."));
     {
         static Uint32 sp_zeit = 0; static bool sp_da[4]; static long long sp_frei[4], sp_ges[4]; static int usb_n = 1;
         if (!sp_zeit || SDL_GetTicks() - sp_zeit > 5000) {
@@ -2954,8 +2954,8 @@ static void block_setzen_p(const pliste *p, bool reste, bool browser)   /* NEU 1
 {
     if (p->n == 1 && !reste) { eintrag_umschalten(p->e[0]); return; }
     if (!ablauf_block_setzen(&A, p))
-        kurz(browser ? T("Diese Teile nur einzeln anhaken: den Block aufklappen und einzeln wählen.", "Tick these parts one by one: open the block and select them individually.")
-                     : T("Diese Teile nur einzeln anhaken: mit ↓ in den Block, dann ✕.", "Tick these parts one by one: ↓ into the block, then ✕."));
+        kurz(browser ? T3("Diese Teile nur einzeln anhaken: den Block aufklappen und einzeln wählen.", "Tick these parts one by one: open the block and select them individually.", "Отмечайте эти элементы по одному: откройте группу и выберите каждый отдельно.")
+                     : T3("Diese Teile nur einzeln anhaken: mit ↓ in den Block, dann ✕.", "Tick these parts one by one: ↓ into the block, then ✕.", "Отмечайте элементы по одному: ↓ — открыть группу, затем ✕."));
 }
 static void al_block_setzen(int b) { block_setzen_p(&AL.bl[b].teile, AL.bl[b].kopf == &RESTE_ZEILE, false); }
 static void al_schritt(int d)
@@ -3334,16 +3334,16 @@ static const char *ordner_text(const eintrag *f)
 static void al_status(int a, const char *kurz)
 {
     kasten_status_art = a == AMPEL_ROT ? 3 : a == AMPEL_GELB ? 2 : 1;
-    kasten_status = a == AMPEL_ROT ? T("Danach endgültig weg", "Gone for good afterwards")
-                  : a == AMPEL_GELB ? (kurz && kurz[0] ? VERB(fa, T("Danach: ", "Afterwards: "), kurz) : T("Danach neu laden oder einrichten", "Download or set up again afterwards"))
-                  : T("Es geht nichts verloren", "Nothing is lost");
+    kasten_status = a == AMPEL_ROT ? T3("Danach endgültig weg", "Gone for good afterwards", "Будет удалено безвозвратно")
+                  : a == AMPEL_GELB ? (kurz && kurz[0] ? VERB(fa, T3("Danach: ", "Afterwards: ", "После очистки: "), kurz) : T3("Danach neu laden oder einrichten", "Download or set up again afterwards", "Потребуется повторная загрузка или настройка"))
+                  : T3("Es geht nichts verloren", "Nothing is lost", "Данные не будут потеряны");
 }
 /* NEU 1.4 (PS5-Prüfung 26.11.2026, Jailbreak "YouTube"): die Zeile sagt "neu einrichten", der rote Kasten sagte "Danach endgültig weg" -
  * beim Jailbreak sagt der Kasten jetzt dasselbe wie die Zeile (bleibt rot: ohne ihn startet der Jailbreak über diesen Weg nicht mehr) */
 static void al_status_jb(int a, const eintrag *f)
 {
     if (a == AMPEL_ROT && f && (f->Jailbreak || f->Art == ART_JAILBREAK))
-        kasten_status = T("Danach Jailbreak neu einrichten", "Set up the jailbreak again afterwards");
+        kasten_status = T3("Danach Jailbreak neu einrichten", "Set up the jailbreak again afterwards", "Потребуется повторная настройка джейлбрейка");
 }
 static int block_rot(int b);
 static int al_rot_jb(int b) { int n = 0; for (int i = 0; i < AL.bl[b].teile.n; i++) { const eintrag *e = AL.bl[b].teile.e[i]; if (kern_ampel(e) == AMPEL_ROT && (e->Jailbreak || e->Art == ART_JAILBREAK)) n++; } return n; }
@@ -3362,10 +3362,10 @@ static void al_kasten_daten(int w, int k, kasten_d *d)
         return;
     }
     const kblock *bl = &AL.bl[b];
-    const char *unter_b = VERB(fa, a_fmt(fa, T("%d Teile", "%d parts"), bl->teile.n), " · ", block_groesse(b));
+    const char *unter_b = VERB(fa, a_fmt(fa, T3("%d Teile", "%d parts", "Элементов: %d"), bl->teile.n), " · ", block_groesse(b));
     if (f == &RESTE_ZEILE) {
-        ab[0] = (k_absatz){ T3("Das wird gelöscht", "This will be deleted", "Будет удалено"), T("Reste von Spielen und Apps, die es nicht mehr gibt, Zwischenspeicher und leere Ordner.",
-                                                                          "Leftovers of games and apps that are gone, caches and empty folders."), N_TEXT, NULL };
+        ab[0] = (k_absatz){ T3("Das wird gelöscht", "This will be deleted", "Будет удалено"), T3("Reste von Spielen und Apps, die es nicht mehr gibt, Zwischenspeicher und leere Ordner.",
+                                                                          "Leftovers of games and apps that are gone, caches and empty folders.", "Остатки удалённых игр и приложений, кэш и пустые папки."), N_TEXT, NULL };
         al_status(AMPEL_GRUEN, NULL);
         KD(NULL, k, bl->name, unter_b, ab, 1, &RESTE_ZEILE);
         return;
@@ -3403,24 +3403,24 @@ static void al_kasten_daten(int w, int k, kasten_d *d)
         /* NEU 1.3 (da_Chris86 21.11.2026 19:25, WK Store: "nicht dass ich beim Antippen die Sicherung mit lösche"): nimmt ✕ auf dem Kopf gar
          * nichts mit (alle Teile nur einzeln), stand hier trotzdem jeder Teil unter "Das wird gelöscht" - jetzt steht da, dass es nichts ist */
         if (einz > 0 && frei == 0) {
-            ab[i++] = (k_absatz){ T3("Das wird gelöscht", "This will be deleted", "Будет удалено"), T("Hier lässt sich nichts anhaken – jeden Teil einzeln wählen: mit → in den Block, dann ✕ auf dem Teil.",
-                                                                              "Nothing to tick on this row – choose each part individually: → into the block, then ✕ on the part."), N_TEXT, NULL };
+            ab[i++] = (k_absatz){ T3("Das wird gelöscht", "This will be deleted", "Будет удалено"), T3("Hier lässt sich nichts anhaken – jeden Teil einzeln wählen: mit → in den Block, dann ✕ auf dem Teil.",
+                                                                              "Nothing to tick on this row – choose each part individually: → into the block, then ✕ on the part.", "В этой строке ничего нельзя отметить: → — открыть группу, затем ✕ на нужном элементе."), N_TEXT, NULL };
         } else ab[i++] = (k_absatz){ T3("Das wird gelöscht", "This will be deleted", "Будет удалено"), VERB(fa, teile, "."), N_TEXT, NULL };
         ab[i++] = (k_absatz){ T3("Danach", "Afterwards", "После очистки"), da, N_TEXT, NULL };
         const char *hw = NULL;
-        if (einz > 0 && frei == 0) hw = rot ? T("Was rot ist, ist danach endgültig weg.", "What is red is gone for good afterwards.") : NULL;
-        else if (rot > 0 && al_rot_jb(b) == rot) hw = rot == 1 ? T("✕ lässt hier 1 Teil aus, ohne den der Jailbreak nicht startet.",
-                                                               "✕ leaves out 1 part here the jailbreak needs to start.")
-                                                           : a_fmt(fa, T("✕ lässt hier %d Teile aus, ohne die der Jailbreak nicht startet.",
-                                                                         "✕ leaves out %d parts here the jailbreak needs to start."), rot);
+        if (einz > 0 && frei == 0) hw = rot ? T3("Was rot ist, ist danach endgültig weg.", "What is red is gone for good afterwards.", "Красным отмечены данные, которые будут удалены безвозвратно.") : NULL;
+        else if (rot > 0 && al_rot_jb(b) == rot) hw = rot == 1 ? T3("✕ lässt hier 1 Teil aus, ohne den der Jailbreak nicht startet.",
+                                                               "✕ leaves out 1 part here the jailbreak needs to start.", "✕ исключает один элемент, необходимый для запуска джейлбрейка.")
+                                                           : a_fmt(fa, T3("✕ lässt hier %d Teile aus, ohne die der Jailbreak nicht startet.",
+                                                                         "✕ leaves out %d parts here the jailbreak needs to start.", "✕ исключает элементы, необходимые для запуска джейлбрейка: %d."), rot);
         /* 1.4 (PS5-Prüfung 26.11.2026 09:20, Cyberpunk/GTA V: der Satz war unten noch abgeschnitten) - kürzer; dass die Teile einzeln gehen,
          * steht an ihren Zeilen */
-        else if (rot > 0) hw = rot == 1 ? T("✕ lässt hier 1 Teil aus, der endgültig weg wäre.",
-                                            "✕ leaves out 1 part here that would be gone for good.")
-                                        : a_fmt(fa, T("✕ lässt hier %d Teile aus, die endgültig weg wären.",
-                                                      "✕ leaves out %d parts here that would be gone for good."), rot);
-        else if (einz > 0) hw = einz == 1 ? T("1 Teil geht nur einzeln: ✕ auf dieser Zeile lässt ihn aus.", "1 part only goes individually: ✕ on this row leaves it out.")
-                                          : a_fmt(fa, T("%d Teile gehen nur einzeln: ✕ auf dieser Zeile lässt sie aus.", "%d parts only go individually: ✕ on this row leaves them out."), einz);
+        else if (rot > 0) hw = rot == 1 ? T3("✕ lässt hier 1 Teil aus, der endgültig weg wäre.",
+                                            "✕ leaves out 1 part here that would be gone for good.", "✕ исключает один элемент, который иначе будет удалён безвозвратно.")
+                                        : a_fmt(fa, T3("✕ lässt hier %d Teile aus, die endgültig weg wären.",
+                                                      "✕ leaves out %d parts here that would be gone for good.", "✕ исключает элементы, которые иначе будут удалены безвозвратно: %d."), rot);
+        else if (einz > 0) hw = einz == 1 ? T3("1 Teil geht nur einzeln: ✕ auf dieser Zeile lässt ihn aus.", "1 part only goes individually: ✕ on this row leaves it out.", "Один элемент можно выбрать только отдельно: ✕ в этой строке исключает его.")
+                                          : a_fmt(fa, T3("%d Teile gehen nur einzeln: ✕ auf dieser Zeile lässt sie aus.", "%d parts only go individually: ✕ on this row leaves them out.", "Только отдельный выбор (элементов: %d). ✕ в этой строке исключает их."), einz);
         if (hw) ab[i++] = (k_absatz){ NULL, hw, rot ? N_ROT : N_GELB, rot ? SYM_WARNUNG : SYM_INFO };
         /* NEU 1.4 (da_Chris86 25.11.2026: "Was rot ist ..." und darunter der rote Kasten sagten dasselbe, der Satz war abgeschnitten): der Kasten
          * unten sagt, was ✕ auf DIESER Zeile bewirkt - rote Teile lässt ✕ hier aus, dafür steht der Hinweis darüber. Nimmt ✕ hier gar nichts mit,
@@ -3448,7 +3448,7 @@ static void al_kasten_daten(int w, int k, kasten_d *d)
         ab[i++] = (k_absatz){ T3("Danach", "Afterwards", "После очистки"), da, N_TEXT, NULL };
         if (gesp && grund && grund[0]) ab[i++] = (k_absatz){ NULL, grund, N_GELB, SYM_SCHLOSS };
     }
-    if (gesp) { kasten_status_art = 4; kasten_status = T("Gesperrte Einträge bleiben immer – der Grund steht in der Zeile.", "Locked entries always stay – the reason is in the row."); }
+    if (gesp) { kasten_status_art = 4; kasten_status = T3("Gesperrte Einträge bleiben immer – der Grund steht in der Zeile.", "Locked entries always stay – the reason is in the row.", "Заблокированные элементы всегда сохраняются — причина указана в строке."); }
     else { al_status(a, schild_text(f, k)); al_status_jb(a, f); }
     /* NEU 1.3 (PS5-Test 21.11.2026: "nanodns – Einstellungen" zeigte nur "NE", der Block nanoDNS hat ein Bild): ein Teil ohne eigenes Bild
      * zeigt das Bild seines Blocks - gilt für jeden Block */
@@ -3478,12 +3478,12 @@ static void leisten_knopf(int x, int y, int w, int h, bool an, bool rot, knopfar
 static int leisten_knopf_breite(const char *t) { return 36 + 14 + textbreite(1, 26, t) + 2 * 26; }
 static void al_optionen(void)   /* Auswahl: Reihenfolge, Ordner anzeigen, Testmodus, Protokoll & Rückmeldung, Browser-Bedienung (1.0.9) */
 {
-    const char *z[5] = { sortierung == SORT_AZ ? T("Reihenfolge: A–Z", "Order: A–Z") : T("Reihenfolge: größte zuerst", "Order: largest first"),
+    const char *z[5] = { sortierung == SORT_AZ ? T3("Reihenfolge: A–Z", "Order: A–Z", "Порядок: А–Я") : T3("Reihenfolge: größte zuerst", "Order: largest first", "Порядок: сначала крупные"),
                          ordner_zeigen ? T3("Ordner anzeigen: an", "Show folders: on", "Показ папок: вкл.") : T3("Ordner anzeigen: aus", "Show folders: off", "Показ папок: выкл."),
                          testmodus_zeile(), T3("Protokoll & Rückmeldung", "Log & feedback", "Журнал и отзывы"), fern_zeile_opt() };
-    const char *u[5] = { sortierung == SORT_AZ ? T("✕ stellt um auf: größte zuerst", "✕ switches to: largest first") : T("✕ stellt um auf: A–Z", "✕ switches to: A–Z"),
-                         ordner_zeigen ? T("✕ blendet die Ordner im Kasten rechts wieder aus", "✕ hides the folders in the box on the right again")
-                                       : T("✕ zeigt im Kasten rechts, in welchen Ordnern es liegt", "✕ shows in the box on the right which folders it is in"),
+    const char *u[5] = { sortierung == SORT_AZ ? T3("✕ stellt um auf: größte zuerst", "✕ switches to: largest first", "✕ — сначала крупные") : T3("✕ stellt um auf: A–Z", "✕ switches to: A–Z", "✕ — по алфавиту"),
+                         ordner_zeigen ? T3("✕ blendet die Ordner im Kasten rechts wieder aus", "✕ hides the folders in the box on the right again", "✕ — скрыть папки в правой панели")
+                                       : T3("✕ zeigt im Kasten rechts, in welchen Ordnern es liegt", "✕ shows in the box on the right which folders it is in", "✕ — показать папки в правой панели"),
                          testmodus_satz(), T("Was bisher passiert ist, dazu die freiwillige Rückmeldung", "What happened so far, plus the optional feedback"), fern_satz() };
     const float *sy[5] = { SYM_SORTIEREN, SYM_SSD, SYM_SCHILD_HAKEN, SYM_DOKUMENT, SYM_KONSOLE };
     optionen_zeichnen(z, u, sy, 5);
@@ -3538,10 +3538,10 @@ static const char *al_warnung(int b)   /* Warnung unter der Zeile (NULL = keine)
     const kblock *bl = &AL.bl[b]; int rw = 0; bool jb = false;
     for (int i = 0; i < bl->teile.n; i++) { const eintrag *e = bl->teile.e[i]; if (e->Wahl && kern_ampel(e) == AMPEL_ROT) { rw++; if (e->Jailbreak) jb = true; } }
     if (!rw) return NULL;
-    if (jb) return T("Danach startet dein Jailbreak über diesen Weg nicht mehr. Du brauchst einen anderen Einstieg.", "Afterwards your jailbreak no longer starts this way. You need another entry point.");
-    if (bl->teile.n > 1) return rw == 1 ? T("1 Teil davon ist danach endgültig weg.", "1 part of it is gone for good afterwards.")
-                                        : a_fmt(fa, T("%d Teile davon sind danach endgültig weg.", "%d parts of it are gone for good afterwards."), rw);
-    return T("Danach endgültig weg – das lässt sich nicht zurückholen.", "Gone for good afterwards – this cannot be brought back.");
+    if (jb) return T3("Danach startet dein Jailbreak über diesen Weg nicht mehr. Du brauchst einen anderen Einstieg.", "Afterwards your jailbreak no longer starts this way. You need another entry point.", "После очистки джейлбрейк больше не запустится этим способом. Потребуется другой способ запуска.");
+    if (bl->teile.n > 1) return rw == 1 ? T3("1 Teil davon ist danach endgültig weg.", "1 part of it is gone for good afterwards.", "Один элемент будет удалён безвозвратно.")
+                                        : a_fmt(fa, T3("%d Teile davon sind danach endgültig weg.", "%d parts of it are gone for good afterwards.", "Будет удалено безвозвратно (элементов: %d)."), rw);
+    return T3("Danach endgültig weg – das lässt sich nicht zurückholen.", "Gone for good afterwards – this cannot be brought back.", "Будет удалено безвозвратно — восстановление невозможно.");
 }
 static bool al_warnung_jb(int b) { const kblock *bl = &AL.bl[b]; for (int i = 0; i < bl->teile.n; i++) { const eintrag *e = bl->teile.e[i]; if (e->Wahl && e->Jailbreak && kern_ampel(e) == AMPEL_ROT) return true; } return false; }
 static void haken42(int x, int y, int z, bool gesperrt, bool jb)   /* 0 leer, 1 teilweise, 2 gewählt */
