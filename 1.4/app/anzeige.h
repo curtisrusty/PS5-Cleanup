@@ -352,7 +352,7 @@ static bool az_uebernehmen(void)
     if (z) { cJSON *j = cJSON_Parse(z); if (j) { cJSON_Delete(AZ); AZ = j; neu = true; free(z_alt); z_alt = z; } else free(z); }
     if (l) { cJSON *j = cJSON_Parse(l); if (j) { cJSON_Delete(AZ_LISTE); AZ_LISTE = j; neu = true; free(l_alt); l_alt = l; } else free(l); }
     if (!AZ) return neu;
-    SP_EN = az_ist(az_s(AZ, "sprache"), "en");
+    sprache_setzen(az_ist(az_s(AZ, "sprache"), "ru") ? LANG_RU : (az_ist(az_s(AZ, "sprache"), "en") ? LANG_EN : LANG_DE));
     testmodus = az_b(AZ, "testmodus");
     pthread_mutex_lock(&upd_m); snprintf(upd_neu, sizeof upd_neu, "%s", az_s(AZ, "update")); pthread_mutex_unlock(&upd_m);
     const cJSON *h = az_o(AZ, "hinweis");
@@ -485,7 +485,7 @@ static void az_schirm_start(const cJSON *tv)
         if (suche) { if (az_b(az_o(tv, "suche"), "abbr") && !az_b(az_o(tv, "suche"), "ab")) kn[n++] = (fussknopf){ KN_O, T("Abbrechen", "Cancel"), false }; }
         else {
             kn[n++] = (fussknopf){ KN_X, T("Nachschauen", "Scan"), false };
-            kn[n++] = (fussknopf){ KN_QUADRAT, SP_EN ? "Deutsch" : "English", false };
+            kn[n++] = (fussknopf){ KN_QUADRAT, T3("English", "Русский", "Deutsch"), false };
             kn[n++] = (fussknopf){ KN_OPT, T("Optionen", "Options"), false };
             kn[n++] = (fussknopf){ KN_O, T("halten: Beenden", "hold: Quit"), false };
         }
@@ -496,7 +496,7 @@ static void az_schirm_start(const cJSON *tv)
         int ww = (BREITE - 2 * R11_X - 24) / 2;
         weg11(R11_X, wy, ww, wh, true, KN_X, T("Selbst auswählen", "Choose yourself"), T("Du hakst an, was weg soll. Nichts ist vorher angehakt.", "You tick what should go. Nothing is ticked beforehand."));
         weg11(R11_X + ww + 24, wy, ww, wh, false, KN_DREIECK, T("Alles bereinigen", "Clean up everything"), T("Alles auf einmal – wie frisch eingerichtet, ohne Reset. Geschütztes bleibt.", "Everything at once – like freshly set up, without a reset. Protected data stays."));
-        fussknopf kn[4] = { { KN_QUADRAT, SP_EN ? "Deutsch" : "English", false }, { KN_R1, T("Nochmal nachschauen", "Scan again"), false },
+        fussknopf kn[4] = { { KN_QUADRAT, T3("English", "Русский", "Deutsch"), false }, { KN_R1, T("Nochmal nachschauen", "Scan again"), false },
                             { KN_O, T("halten: Beenden", "hold: Quit"), false }, { KN_OPT, T("Optionen", "Options"), false } };
         const char *a = az_s(AZ, "adresse");
         fuss11(kn, 4, a[0] ? (strncmp(a, "http://", 7) ? a : a + 7) : NULL);
@@ -2078,7 +2078,7 @@ static int anzeige_programm(void)
     if (!stbtt_InitFont(&font[3], schrift_inter_extra, 0)) font[3] = font[1];
     logo_laden();
     pad_oeffnen();
-    SP_EN = plattform_englisch();
+    sprache_setzen(!strcmp(plattform_sprache_kuerzel(), "ru") ? LANG_RU : (plattform_englisch() ? LANG_EN : LANG_DE));
     /* NEU 1.4 (da_Chris86 23.11.2026 15:32: "in der App fehlt der Hintergrund"): Hintergrundbild und Milchglas zuerst laden - danach erst
      * holt sich der Übergang seinen Speicher (ueb_bereit). Vorher kam der Übergang beim ersten Bild zuerst und für das Bild reichte es nicht mehr. */
     stil11_laden();

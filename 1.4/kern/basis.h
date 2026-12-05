@@ -103,6 +103,12 @@ void weiterwerfen(void) __attribute__((noreturn));
 
 /* Sprache (wie Sp.EN / Sp.T in Sprache.cs) */
 extern bool SP_EN;
+extern bool SP_RU;
+typedef enum { LANG_DE, LANG_EN, LANG_RU } sprache_t;
+void sprache_setzen(sprache_t lang);
+sprache_t sprache_aktuell(void);
+static inline const char *T3(const char *de, const char *en, const char *ru)
+{ return SP_RU && ru ? ru : (SP_EN ? en : de); }
 static inline const char *T(const char *de, const char *en) { return SP_EN ? en : de; }
 
 /* Kleinigkeiten */

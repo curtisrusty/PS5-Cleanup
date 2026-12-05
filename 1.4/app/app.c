@@ -2629,7 +2629,7 @@ enum { SO_NOCHMAL, SO_SPRACHE, SO_TEST, SO_PROT, SO_FERN };
 static void sim_hinweis_setzen(void);
 static void sprache_umschalten(void)
 {
-    SP_EN = !SP_EN; sim_hinweis_setzen();
+    sprache_setzen((sprache_t)((sprache_aktuell() + 1) % 3)); sim_hinweis_setzen();
     plattform_absturzmelder(SP_EN ? "PS5 Cleanup " VERSION_TEXT_EN : "PS5 Cleanup " VERSION_TEXT);   /* Codex-Prüfung 70: auch der Absturzmelder */
 }
 static void starte(auftrag a);
@@ -2658,7 +2658,7 @@ static void start_optionen(void)
     const char *z[6], *u[6]; const float *sy[6];
     for (int i = 0; i < n; i++) switch (ids[i]) {
         case SO_NOCHMAL: z[i] = T("Nochmal nachschauen", "Scan again"); u[i] = T("Sucht alles noch einmal.", "Searches everything again."); sy[i] = SYM_NEU; break;
-        case SO_SPRACHE: z[i] = T("Sprache: Deutsch", "Language: English"); u[i] = T("✕ stellt um auf: English", "✕ switches to: Deutsch"); sy[i] = SYM_INFO; break;
+        case SO_SPRACHE: z[i] = T3("Sprache: Deutsch", "Language: English", "Язык: Русский"); u[i] = T3("✕ stellt um auf: English", "✕ switches to: Русский", "✕ переключает на: Deutsch"); sy[i] = SYM_INFO; break;
         case SO_TEST: z[i] = testmodus_zeile(); u[i] = testmodus_satz(); sy[i] = SYM_SCHILD_HAKEN; break;
         case SO_PROT: z[i] = T("Protokoll & Rückmeldung", "Log & feedback"); u[i] = T("Was bisher passiert ist, dazu die freiwillige Rückmeldung", "What happened so far, plus the optional feedback"); sy[i] = SYM_DOKUMENT; break;
         default: z[i] = fern_zeile_opt(); u[i] = fern_satz(); sy[i] = SYM_KONSOLE; break;
@@ -2830,7 +2830,7 @@ static void schirm_start(void)
         knopf_gross(BREITE - RAND_X - w2 - 16 - w1, uy + 4, w1, 68, false, KN_DREIECK, t1);
     }
     fussknopf kn[3] = { { KN_OPT, T("Optionen", "Options"), false }, { KN_O, T("halten: Beenden", "hold: Quit"), false },
-                        { KN_QUADRAT, SP_EN ? "Deutsch" : "English", true } };
+                        { KN_QUADRAT, T3("English", "Русский", "Deutsch"), true } };
     fuss_neu(kn, fertig ? 2 : 3);
     if (fern_an() && !optionen_offen && !(hinweis_bis && (Sint32)(hinweis_bis - SDL_GetTicks()) > 0)) {   /* NEU 1.0.9: Adresse der Browser-Bedienung */
         char ad[64]; fern_adresse(ad, sizeof ad); const char *t1 = T("Im Browser: ", "In a browser: ");
@@ -6422,7 +6422,7 @@ static void optionen11(void)
         const char *t1 = "", *t2 = "";
         char a[64];
         switch (ids[i]) {
-        case OP_SPRACHE: t1 = T("Sprache", "Language"); t2 = SP_EN ? "English" : "Deutsch"; break;
+        case OP_SPRACHE: t1 = T3("Sprache", "Language", "Язык"); t2 = T3("Deutsch", "English", "Русский"); break;
         case OP_TEST: t1 = T("Testmodus", "Test mode");
 #ifdef NUR_LESEN
             t2 = T("diese Testversion schaut immer nur nach", "this test version only ever looks");
@@ -6880,7 +6880,7 @@ static char *fd_zustand_json(void)
 {
     cJSON *o = cJSON_CreateObject();
     bool fertig = GESUCHT && ablauf_verbunden(&A);
-    fj_s(o, "sprache", SP_EN ? "en" : "de"); fj_s(o, "version", VERSION_ANZEIGE); fj_b(o, "testmodus", testmodus); fj_b(o, "sim", K->simulation);
+    fj_s(o, "sprache", T3("de", "en", "ru")); fj_s(o, "version", VERSION_ANZEIGE); fj_b(o, "testmodus", testmodus); fj_b(o, "sim", K->simulation);
     fj_s(o, "fassung", FASSUNG_ART);   /* NEU 1.3 (Codex-Prüfung 372) */
 #ifdef NUR_LESEN
     fj_b(o, "nur_lesen", true);
@@ -7600,7 +7600,7 @@ static int programm(void)
     pad_oeffnen();
 #endif
 
-    SP_EN = plattform_englisch();
+    sprache_setzen(!strcmp(plattform_sprache_kuerzel(), "ru") ? LANG_RU : (plattform_englisch() ? LANG_EN : LANG_DE));
     plattform_konsole(&KI);
     plattform_absturzmelder(SP_EN ? "PS5 Cleanup " VERSION_TEXT_EN : "PS5 Cleanup " VERSION_TEXT);   /* 1.0.6 Fix: ab hier jeder Absturz als Benachrichtigung + Protokoll (1.0.8: in der eingestellten Sprache) */
 #ifdef MITSCHNITT

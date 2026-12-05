@@ -177,6 +177,16 @@ void weiterwerfen(void)
 }
 
 bool SP_EN = false;
+bool SP_RU = false;
+void sprache_setzen(sprache_t lang)
+{
+    SP_RU = lang == LANG_RU;
+    SP_EN = lang != LANG_DE;
+}
+sprache_t sprache_aktuell(void)
+{
+    return SP_RU ? LANG_RU : (SP_EN ? LANG_EN : LANG_DE);
+}
 
 /* ------------------------------------------------------------------ Texte */
 bool txt_gleich(const char *a, const char *b) { return strcmp(a ? a : "", b ? b : "") == 0; }

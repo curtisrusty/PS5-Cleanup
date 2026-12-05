@@ -140,7 +140,7 @@ async function protokollHolen() {
 }
 function zustand(j) {
   const spw = ST && ST.sprache !== j.sprache;
-  ST = j; EN = j.sprache === "en"; document.documentElement.lang = EN ? "en" : "de";
+  ST = j; EN = j.sprache === "en" || j.sprache === "ru"; document.documentElement.lang = EN ? "en" : "de";
   if (spw) LISTE = null;
   if (j.lv && (!LISTE || LISTE.lv !== j.lv || LISTE.fg !== j.fg)) listeHolen();
   if (j.pn > protAb && (j.tv.prot || j.tv.s === "arbeit")) protokollHolen();
@@ -473,7 +473,7 @@ function zStart() {
     const h = FUSS_Y - 24 - y;
     s += suche ? startSuche(y, h) : startVorher(y, h);
     s += suche ? fuss(ST.arbeit && ST.arbeit.abbrechbar ? [{ k: "KREIS", t: L("Abbrechen", "Cancel"), a: { b: "abbrechen" } }] : [])
-               : fuss([{ k: "X", t: L("Nachschauen", "Scan"), a: { b: "nachschauen" } }, { k: "QUADRAT", t: EN ? "Deutsch" : "English", a: { b: "sprache" } }, { k: "OPTIONS", t: L("Optionen", "Options") }, { k: "KREIS", t: L("halten: Beenden", "hold: Quit"), a: { b: "beenden" }, halten: 1000 }]);
+               : fuss([{ k: "X", t: L("Nachschauen", "Scan"), a: { b: "nachschauen" } }, { k: "QUADRAT", t: ST && ST.sprache === "ru" ? "Deutsch" : EN ? "Русский" : "English", a: { b: "sprache" } }, { k: "OPTIONS", t: L("Optionen", "Options") }, { k: "KREIS", t: L("halten: Beenden", "hold: Quit"), a: { b: "beenden" }, halten: 1000 }]);
   } else {
     const wh = 150, wy = FUSS_Y - 24 - wh, h = wy - 24 - y, ww = Math.floor((1920 - 2 * R.X - 24) / 2);
     s += startNachher(y, h);
@@ -481,7 +481,7 @@ function zStart() {
     s += wegKachel(R.X + ww + 24, wy, ww, wh, false, "DREIECK", L("Alles bereinigen", "Clean up everything"), L("Alles auf einmal – wie frisch eingerichtet, ohne Reset. Geschütztes bleibt.", "Everything at once – like freshly set up, without a reset. Protected data stays."), { b: "komplett", fg: ST.fg });
     const a = ST.adresse ? ST.adresse.replace(/^http:\/\//, "") : "";
     /* NEU 1.1 (da_Chris86 16.11.2026 17:58): wie am Fernseher - □ Sprache (schaut danach neu nach), R1 Nochmal nachschauen */
-    s += fuss([{ k: "QUADRAT", t: EN ? "Deutsch" : "English", a: { b: "sprache" } }, { k: "R1", t: L("Nochmal nachschauen", "Scan again"), a: { b: "nachschauen" } },
+    s += fuss([{ k: "QUADRAT", t: ST && ST.sprache === "ru" ? "Deutsch" : EN ? "Русский" : "English", a: { b: "sprache" } }, { k: "R1", t: L("Nochmal nachschauen", "Scan again"), a: { b: "nachschauen" } },
                 { k: "KREIS", t: L("halten: Beenden", "hold: Quit"), a: { b: "beenden" }, halten: 1000 }, { k: "OPTIONS", t: L("Optionen", "Options") }], { zusatz: a });
   }
   return s;
