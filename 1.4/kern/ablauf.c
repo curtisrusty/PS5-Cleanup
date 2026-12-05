@@ -712,33 +712,33 @@ void ablauf_komplett(ablauf *a)
          * alles zeigen - interne SSD, M.2, erweiterter Speicher und was auf jeden Fall bleibt; gezählt nach Spielen/Apps */
         t = VERB(AR, t, komplett_liste(a, ORT_INTERN, NULL));
         { int ap = kern_alte_protokolle(KN);   /* NEU 03.11.2026 (da_Chris86 17:51) */
-          if (ap > 0) t = VERB(AR, t, T("   - alte Protokolle von PS5 Cleanup auf der Konsole: ", "   - old PS5 Cleanup logs on the console: "), zahl(AR, ap),
-                               T(" (die auf dem USB-Laufwerk bleiben)\n", " (those on the USB drive stay)\n")); }
+          if (ap > 0) t = VERB(AR, t, T3("   - alte Protokolle von PS5 Cleanup auf der Konsole: ", "   - old PS5 Cleanup logs on the console: ", "   - Старые журналы PS5 Cleanup на консоли: "), zahl(AR, ap),
+                               T3(" (die auf dem USB-Laufwerk bleiben)\n", " (those on the USB drive stay)\n", " (журналы на USB останутся)\n")); }
         bool bedingt = false; int pak = kern_komplett_pakete(KN, &bedingt);
         if (pak > 0) t = VERB(AR, t, T3("   - Trophäen-Listen installierter Spiele: ", "   - Trophy lists of installed games: ", "   - Списки трофеев установленных игр: "), zahl(AR, pak),
-                              bedingt ? T(" – gehen nur mit, wenn auf keinem Speicher ein Spiel bleibt\n", " – only go if no game stays on any storage\n") : "\n");
+                              bedingt ? T3(" – gehen nur mit, wenn auf keinem Speicher ein Spiel bleibt\n", " – only go if no game stays on any storage\n", " — удаляются только если ни на одном накопителе не останется игр\n") : "\n");
         for (int o = ORT_M2; o <= ORT_USB; o++) {
             extListe[o] = komplett_liste(a, o, &extAnz[o]);
-            if (extAnz[o] > 0) t = VERB(AR, t, "\n", o == ORT_M2 ? T3("Auf der M.2-SSD", "On the M.2 SSD", "На SSD M.2") : T("Auf dem erweiterten Speicher (USB-Festplatte für Spiele)", "On the extended storage (USB drive for games)"),
-                                         T(" – gleich kommt die Frage: behalten oder auch leeren.\n", " – you will be asked next: keep or also wipe.\n"), extListe[o]);
+            if (extAnz[o] > 0) t = VERB(AR, t, "\n", o == ORT_M2 ? T3("Auf der M.2-SSD", "On the M.2 SSD", "На SSD M.2") : T3("Auf dem erweiterten Speicher (USB-Festplatte für Spiele)", "On the extended storage (USB drive for games)", "На расширенном хранилище (USB-диск для игр)"),
+                                         T3(" – gleich kommt die Frage: behalten oder auch leeren.\n", " – you will be asked next: keep or also wipe.\n", " — далее выберите: сохранить или также очистить.\n"), extListe[o]);
         }
         if (extAnz[ORT_M2] > 0 || extAnz[ORT_USB] > 0)
-            t = VERB(AR, t, T("\n(Hat ein Spiel Daten auf mehreren Speichern, steht es bei jedem – z. B. ShadowMount-Spiel: Kachel intern, Spieldatei auf der M.2.)\n",
-                              "\n(A game with data on several storages is listed at each of them – e.g. ShadowMount game: tile internal, game file on the M.2.)\n"));
-        t = VERB(AR, t, T("\nDas heißt:\n - Spielstände, die du nicht vorher gesichert hast, sind endgültig weg.\n - Nie mit dem PSN abgeglichene Trophäen sind weg.\n - Jailbreak-Tools samt Einstellungen sind weg – danach den Jailbreak NEU EINRICHTEN.\n",
-                          "\nThis means:\n - Saved data you did not back up first is gone for good.\n - Trophies never synced with PSN are gone.\n - Jailbreak tools and their settings are gone – set up your jailbreak AGAIN afterwards.\n"));
-        t = VERB(AR, t, T("\nBleibt auf jeden Fall:\n", "\nStays in any case:\n"));
+            t = VERB(AR, t, T3("\n(Hat ein Spiel Daten auf mehreren Speichern, steht es bei jedem – z. B. ShadowMount-Spiel: Kachel intern, Spieldatei auf der M.2.)\n",
+                              "\n(A game with data on several storages is listed at each of them – e.g. ShadowMount game: tile internal, game file on the M.2.)\n", "\n(Игра с данными на нескольких накопителях указана на каждом из них. Например, у игры ShadowMount плитка находится во внутренней памяти, а файл игры — на M.2.)\n"));
+        t = VERB(AR, t, T3("\nDas heißt:\n - Spielstände, die du nicht vorher gesichert hast, sind endgültig weg.\n - Nie mit dem PSN abgeglichene Trophäen sind weg.\n - Jailbreak-Tools samt Einstellungen sind weg – danach den Jailbreak NEU EINRICHTEN.\n",
+                          "\nThis means:\n - Saved data you did not back up first is gone for good.\n - Trophies never synced with PSN are gone.\n - Jailbreak tools and their settings are gone – set up your jailbreak AGAIN afterwards.\n", "\nЭто означает:\n - Сохранения без резервной копии будут удалены безвозвратно.\n - Трофеи, не синхронизированные с PSN, будут потеряны.\n - Инструменты джейлбрейка и их настройки будут удалены — затем настройте джейлбрейк ЗАНОВО.\n"));
+        t = VERB(AR, t, T3("\nBleibt auf jeden Fall:\n", "\nStays in any case:\n", "\nВ любом случае останутся:\n"));
         int jb = kern_anzahl_jailbreak(KN, true, true);
-        if (jb > 0) t = VERB(AR, t, T(" - Jailbreak-Einstiege: ", " - Jailbreak entries: "), zahl(AR, jb),
-                             T(" – die vollständige Bereinigung fasst den Bereich „Jailbreak“ nie an (einzeln löschen geht dort)\n", " – the full cleanup never touches the \"Jailbreak\" section (you can delete them individually there)\n"));
+        if (jb > 0) t = VERB(AR, t, T3(" - Jailbreak-Einstiege: ", " - Jailbreak entries: ", " - Точки входа джейлбрейка: "), zahl(AR, jb),
+                             T3(" – die vollständige Bereinigung fasst den Bereich „Jailbreak“ nie an (einzeln löschen geht dort)\n", " – the full cleanup never touches the \"Jailbreak\" section (you can delete them individually there)\n", " — полная очистка не затрагивает раздел «Jailbreak» (там их можно удалить по отдельности)\n"));
         if (KN->STICK_DA) {
             int st = 0; FUER_ALLE(f) if (f->Ort == ORT_STICK && !f->SmDatei) st++;
-            t = VERB(AR, t, T(" - USB-Laufwerk mit Dateien (PKG, ELF, Protokoll): ", " - USB drive with files (PKG, ELF, log): "), zahl(AR, st), eintraege(st),
-                     T(" – wird nie angefasst (einzeln löschen geht)\n", " – never touched (you can delete them individually)\n"));
+            t = VERB(AR, t, T3(" - USB-Laufwerk mit Dateien (PKG, ELF, Protokoll): ", " - USB drive with files (PKG, ELF, log): ", " - USB-накопитель с файлами (PKG, ELF, журналы): "), zahl(AR, st), eintraege(st),
+                     T3(" – wird nie angefasst (einzeln löschen geht)\n", " – never touched (you can delete them individually)\n", " — не затрагивается (можно удалить по отдельности)\n"));
         }
         int gesp = 0; FUER_ALLE(f) if (f->Gesperrt && !f->SmDatei && !kern_selbst_gesperrt(f)) gesp++;   /* Codex-Prüfung 48: PS5 Cleanup selbst - hängt an der Antwort zu M.2/erweitertem Speicher, steht nicht unter "auf jeden Fall" */
-        if (gesp > 0) t = VERB(AR, t, T(" - Gesperrt: ", " - Locked: "), zahl(AR, gesp), eintraege(gesp), T(" (der Grund steht am Eintrag)\n", " (the reason is shown at the entry)\n"));
-        t = VERB(AR, t, T(" - Systemsoftware, Laufwerks-Kopplung, Benutzerkonto, echte Lizenzen, Sony-Systemanwendungen.", " - system software, disc drive pairing, user account, real licenses, Sony system apps."));
+        if (gesp > 0) t = VERB(AR, t, T3(" - Gesperrt: ", " - Locked: ", " - Заблокировано: "), zahl(AR, gesp), eintraege(gesp), T3(" (der Grund steht am Eintrag)\n", " (the reason is shown at the entry)\n", " (причина указана у элемента)\n"));
+        t = VERB(AR, t, T3(" - Systemsoftware, Laufwerks-Kopplung, Benutzerkonto, echte Lizenzen, Sony-Systemanwendungen.", " - system software, disc drive pairing, user account, real licenses, Sony system apps.", " - Системное ПО, привязка дисковода, учётная запись, подлинные лицензии и системные приложения Sony."));
     }
     t = VERB(AR, t, kern_speicher_hinweis(KN));
     /* NEU 1.1 */
@@ -755,20 +755,20 @@ void ablauf_komplett(ablauf *a)
         if (extAnz[o] == 0) continue;
         {
             /* PS5-Test 03.11.2026: dieselbe Aufzählung wie im ersten Fenster, klarer Name (erweiterter Speicher = USB-Festplatte für Spiele) */
-            const char *kurz = o == ORT_M2 ? T("M.2-SSD", "M.2 SSD") : T("Erweiterten Speicher", "Extended storage");
-            leeren[o] = frage_wahl(a, VERB(AR, o == ORT_M2 ? T("Auf der M.2-SSD liegen:\n", "On the M.2 SSD there are:\n") : T("Auf dem erweiterten Speicher (USB-Festplatte für Spiele) liegen:\n", "On the extended storage (USB drive for games) there are:\n"),
+            const char *kurz = o == ORT_M2 ? T3("M.2-SSD", "M.2 SSD", "SSD M.2") : T3("Erweiterten Speicher", "Extended storage", "Расширенное хранилище");
+            leeren[o] = frage_wahl(a, VERB(AR, o == ORT_M2 ? T3("Auf der M.2-SSD liegen:\n", "On the M.2 SSD there are:\n", "На SSD M.2 находятся:\n") : T3("Auf dem erweiterten Speicher (USB-Festplatte für Spiele) liegen:\n", "On the extended storage (USB drive for games) there are:\n", "На расширенном хранилище (USB-диск для игр) находятся:\n"),
                 extListe[o],
-                T("\nBEHALTEN: Die Spiele bleiben. Nur die Kacheln der ShadowMount-Spiele, deren Spieldateien darauf liegen, gehen weg (die Kacheln liegen intern) – sie kommen wieder, sobald ShadowMount neu eingerichtet ist.\n\nAUCH LEEREN: Alle Spiele und Dateien darauf werden endgültig gelöscht.",
-                  "\nKEEP: the games stay. Only the tiles of ShadowMount games whose game files are on it go (the tiles are internal) – they come back once ShadowMount is set up again.\n\nALSO WIPE: all games and files on it are deleted permanently.")),
-                o == ORT_M2 ? T("M.2-SSD", "M.2 SSD") : T("Erweiterter Speicher (USB-Festplatte)", "Extended storage (USB drive)"),
-                VERB(AR, kurz, T(" behalten (empfohlen)", ": keep (recommended)")), VERB(AR, kurz, T(" auch leeren", ": also wipe")));
+                T3("\nBEHALTEN: Die Spiele bleiben. Nur die Kacheln der ShadowMount-Spiele, deren Spieldateien darauf liegen, gehen weg (die Kacheln liegen intern) – sie kommen wieder, sobald ShadowMount neu eingerichtet ist.\n\nAUCH LEEREN: Alle Spiele und Dateien darauf werden endgültig gelöscht.",
+                  "\nKEEP: the games stay. Only the tiles of ShadowMount games whose game files are on it go (the tiles are internal) – they come back once ShadowMount is set up again.\n\nALSO WIPE: all games and files on it are deleted permanently.", "\nСОХРАНИТЬ: игры останутся. Будут удалены только плитки игр ShadowMount, файлы которых находятся на этом накопителе (плитки хранятся во внутренней памяти). Они вернутся после повторной настройки ShadowMount.\n\nТАКЖЕ ОЧИСТИТЬ: все игры и файлы на накопителе будут удалены безвозвратно.")),
+                o == ORT_M2 ? T3("M.2-SSD", "M.2 SSD", "SSD M.2") : T3("Erweiterter Speicher (USB-Festplatte)", "Extended storage (USB drive)", "Расширенное хранилище (USB-диск)"),
+                VERB(AR, kurz, T3(" behalten (empfohlen)", ": keep (recommended)", ": сохранить (рекомендуется)")), VERB(AR, kurz, T3(" auch leeren", ": also wipe", ": также очистить")));
             continue;
         }
         const char *n = kern_ort_name(o);
         leeren[o] = frage_wahl(a, VERB(AR, T("Auf ", "On "), o == ORT_M2 ? T("der M.2-SSD", "the M.2 SSD") : T("dem USB-Speicher", "the USB storage"), T(" liegen ", " there are "), zahl(AR, extAnz[o]), eintraege(extAnz[o]),
             T(" (Spiele, Ordner, Dateien).\n\nBEHALTEN: Die Spiele bleiben. Nur Kacheln von ShadowMount-Spielen darauf gehen weg – sie kommen wieder, sobald ShadowMount neu eingerichtet ist.\n\nAUCH LEEREN: Alle Spiele und Dateien darauf werden endgültig gelöscht.",
               " (games, folders, files).\n\nKEEP: the games stay. Only tiles of ShadowMount games on it go – they come back once ShadowMount is set up again.\n\nALSO WIPE: all games and files on it are deleted permanently.")),   /* Text bis 1.0.6 (nur PC-Vergleichstests) */
-            n, VERB(AR, n, T(" behalten (empfohlen)", ": keep (recommended)")), VERB(AR, n, T(" auch leeren", ": also wipe")));
+            n, VERB(AR, n, T3(" behalten (empfohlen)", ": keep (recommended)", ": сохранить (рекомендуется)")), VERB(AR, n, T3(" auch leeren", ": also wipe", ": также очистить")));
     }
     bool m2Leeren = leeren[ORT_M2], usbLeeren = leeren[ORT_USB];
     /* NEU 1.1 (Anforderungen 27.10.2026): Jailbreak-Einstiege nur auf ausdrücklichen Wunsch */
@@ -776,14 +776,14 @@ void ablauf_komplett(ablauf *a)
     bool jbLoeschen = false;
     if (jbAnz > 0)
         jbLoeschen = frage_wahl(a, VERB(AR, T("Gefunden: ", "Found: "), zahl(AR, jbAnz), T(" mögliche Jailbreak-Einstiege (YouTube, Netflix, Lua-Spiele, PS2-Spielstände, Browser) samt ihren Daten.", " possible jailbreak entries (YouTube, Netflix, Lua games, PS2 saves, browser) with their data."),
-            T("\n\nBEHALTEN: Sie bleiben – dieser Jailbreak-Weg funktioniert weiter.\n\nAUCH LÖSCHEN: Sie werden mit gelöscht. Danach funktioniert dieser Jailbreak-Weg erst wieder, wenn er neu eingerichtet ist.",
-              "\n\nKEEP: they stay – this jailbreak method keeps working.\n\nALSO DELETE: they are deleted too. This jailbreak method only works again once it has been set up again.")),
-            T("Jailbreak-Einstiege", "Jailbreak entries"), T3("Behalten (empfohlen)", "Keep (recommended)", "Оставить (рекомендуется)"), T3("Auch löschen", "Also delete", "Также удалить"));
+            T3("\n\nBEHALTEN: Sie bleiben – dieser Jailbreak-Weg funktioniert weiter.\n\nAUCH LÖSCHEN: Sie werden mit gelöscht. Danach funktioniert dieser Jailbreak-Weg erst wieder, wenn er neu eingerichtet ist.",
+              "\n\nKEEP: they stay – this jailbreak method keeps working.\n\nALSO DELETE: they are deleted too. This jailbreak method only works again once it has been set up again.", "\n\nСОХРАНИТЬ: они останутся — этот способ джейлбрейка продолжит работать.\n\nТАКЖЕ УДАЛИТЬ: они тоже будут удалены. Этот способ джейлбрейка снова заработает только после повторной настройки.")),
+            T3("Jailbreak-Einstiege", "Jailbreak entries", "Точки входа джейлбрейка"), T3("Behalten (empfohlen)", "Keep (recommended)", "Оставить (рекомендуется)"), T3("Auch löschen", "Also delete", "Также удалить"));
     kern_waehle_komplett(KN, m2Leeren, usbLeeren);
     if (jbLoeschen) kern_jailbreak_dazu(KN, m2Leeren, usbLeeren);
     liste_neu(a);                                               /* ZeigeHaken(); AktualisiereStand(); */
     { bool paketBleibt = false; FUER_ALLE(f) if (f->Paket && !f->Wahl) paketBleibt = true;
-      if (paketBleibt) logz(a, (T("(Trophäen-Listen bleiben, weil Spiele auf der M.2, dem erweiterten Speicher oder dem USB-Laufwerk bleiben.)", "(Trophy lists stay because games on the M.2, the extended storage or the USB drive stay.)"))); }
+      if (paketBleibt) logz(a, (T3("(Trophäen-Listen bleiben, weil Spiele auf der M.2, dem erweiterten Speicher oder dem USB-Laufwerk bleiben.)", "(Trophy lists stay because games on the M.2, the extended storage or the USB drive stay.)", "(Списки трофеев останутся, поскольку сохраняются игры на M.2, расширенном хранилище или USB-накопителе.)"))); }
     VERSUCHE { groesse_ermitteln(a); }
     FANGE { if (ausn_art == AUSN_ABBRUCH) { alles_abwaehlen(a); liste_neu(a); } WEITERWERFEN(); } ENDE_VERSUCHE;
     /* da_Chris86 28.10.2026: deutliche Warnung mit der echten Anzahl, wenn M.2 oder USB mit geleert werden
@@ -799,16 +799,16 @@ void ablauf_komplett(ablauf *a)
     for (int o = ORT_M2; o <= ORT_USB; o++) {
         if (extAnz[o] == 0) continue;
         {   /* PS5-Test 03.11.2026: klarer Name, gezählt nach Spielen/Apps */
-            if (leeren[o]) warn = VERB(AR, warn, T3("!!! ACHTUNG: ", "!!! WARNING: ", "!!! ВНИМАНИЕ: "), o == ORT_M2 ? T("DIE M.2-SSD", "THE M.2 SSD") : T("DER ERWEITERTE SPEICHER (USB-FESTPLATTE FÜR SPIELE)", "THE EXTENDED STORAGE (USB DRIVE FOR GAMES)"),
-                                       T(" WIRD MIT GELEERT – ", " WILL BE WIPED TOO – "), anzahl_bloecke(AR, gewBl[o].n, gewAnz[o]), T(", alle Spiele und Dateien darauf sind danach weg !!!\n\n", ", all games and files on it will be gone !!!\n\n"));
-            else warn = VERB(AR, warn, o == ORT_M2 ? T("Die M.2-SSD", "The M.2 SSD") : T("Der erweiterte Speicher (USB-Festplatte für Spiele)", "The extended storage (USB drive for games)"), T(" bleibt unangetastet.\n\n", " stays untouched.\n\n"));
+            if (leeren[o]) warn = VERB(AR, warn, T3("!!! ACHTUNG: ", "!!! WARNING: ", "!!! ВНИМАНИЕ: "), o == ORT_M2 ? T3("DIE M.2-SSD", "THE M.2 SSD", "SSD M.2") : T3("DER ERWEITERTE SPEICHER (USB-FESTPLATTE FÜR SPIELE)", "THE EXTENDED STORAGE (USB DRIVE FOR GAMES)", "РАСШИРЕННОЕ ХРАНИЛИЩЕ (USB-ДИСК ДЛЯ ИГР)"),
+                                       T3(" WIRD MIT GELEERT – ", " WILL BE WIPED TOO – ", " ТОЖЕ БУДЕТ ОЧИЩЕНО — "), anzahl_bloecke(AR, gewBl[o].n, gewAnz[o]), T3(", alle Spiele und Dateien darauf sind danach weg !!!\n\n", ", all games and files on it will be gone !!!\n\n", ", все игры и файлы на накопителе будут удалены !!!\n\n"));
+            else warn = VERB(AR, warn, o == ORT_M2 ? T3("Die M.2-SSD", "The M.2 SSD", "SSD M.2") : T3("Der erweiterte Speicher (USB-Festplatte für Spiele)", "The extended storage (USB drive for games)", "Расширенное хранилище (USB-диск для игр)"), T3(" bleibt unangetastet.\n\n", " stays untouched.\n\n", " останется без изменений.\n\n"));
             continue;
         }
-        if (leeren[o]) warn = VERB(AR, warn, T3("!!! ACHTUNG: ", "!!! WARNING: ", "!!! ВНИМАНИЕ: "), o == ORT_M2 ? T("DIE M.2-SSD", "THE M.2 SSD") : T("DER USB-SPEICHER", "THE USB STORAGE"),
-                                   T(" WIRD MIT GELEERT – ", " WILL BE WIPED TOO – "), zahl(AR, gewAnz[o]), eintraege(gewAnz[o]), T(", alle Spiele und Dateien darauf sind danach weg !!!\n\n", ", all games and files on it will be gone !!!\n\n"));
-        else warn = VERB(AR, warn, o == ORT_M2 ? T("Die M.2-SSD", "The M.2 SSD") : T("Der USB-Speicher", "The USB storage"), T(" bleibt unangetastet.\n\n", " stays untouched.\n\n"));
+        if (leeren[o]) warn = VERB(AR, warn, T3("!!! ACHTUNG: ", "!!! WARNING: ", "!!! ВНИМАНИЕ: "), o == ORT_M2 ? T3("DIE M.2-SSD", "THE M.2 SSD", "SSD M.2") : T3("DER USB-SPEICHER", "THE USB STORAGE", "USB-ХРАНИЛИЩЕ"),
+                                   T3(" WIRD MIT GELEERT – ", " WILL BE WIPED TOO – ", " ТОЖЕ БУДЕТ ОЧИЩЕНО — "), zahl(AR, gewAnz[o]), eintraege(gewAnz[o]), T3(", alle Spiele und Dateien darauf sind danach weg !!!\n\n", ", all games and files on it will be gone !!!\n\n", ", все игры и файлы на накопителе будут удалены !!!\n\n"));
+        else warn = VERB(AR, warn, o == ORT_M2 ? T3("Die M.2-SSD", "The M.2 SSD", "SSD M.2") : T3("Der USB-Speicher", "The USB storage", "USB-хранилище"), T3(" bleibt unangetastet.\n\n", " stays untouched.\n\n", " останется без изменений.\n\n"));
     }
-    if (jbAnz > 0 && !jbLoeschen) warn = VERB(AR, warn, T("Die Jailbreak-Einstiege bleiben.\n\n", "The jailbreak entries stay.\n\n"));
+    if (jbAnz > 0 && !jbLoeschen) warn = VERB(AR, warn, T3("Die Jailbreak-Einstiege bleiben.\n\n", "The jailbreak entries stay.\n\n", "Точки входа джейлбрейка останутся.\n\n"));
     a->leeren_m2 = m2Leeren; a->leeren_usb = usbLeeren;   /* Codex-Prüfung 50: die Zusammenfassung muss wissen, was mit geleert wird */
     const char *antw = frage_text(a, VERB(AR, warn, ablauf_zusammenfassung(a, true), T3("\n\nZum Bestätigen LÖSCHEN eintippen (alles andere = abbrechen):", "\n\nType DELETE to confirm (anything else = cancel):", "\n\nВведите DELETE для подтверждения (любой другой ввод — отмена):")), T3("Endgültig löschen?", "Delete permanently?", "Удалить безвозвратно?"));
     bool bestaetigt = antw != NULL && (SP_EN ? !strcmp(antw, "DELETE") : (!strcmp(antw, "LOESCHEN") || !strcmp(antw, "LÖSCHEN")));
