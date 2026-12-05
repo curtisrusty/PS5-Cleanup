@@ -7436,7 +7436,7 @@ static void bilder_vorladen(void)
 }
 /* aus der Hauptschleife: Zustand und Liste für den Browser - nur wenn einer fragt; der Zustand höchstens alle 120 ms, die Liste bei einer
  * neuen Suche, beim Umschalten der Sprache und während des Zählens höchstens alle 1,5 s (dann ändern sich die Größen) */
-static Uint32 fd_zeit, fd_l_zeit; static int fd_l_fg = -1, fd_l_hg = -1, fd_l_en = -1, fd_l_sort = -1, fd_l_bf = -1; static bool fd_l_da = false, fd_dringend = true;
+static Uint32 fd_zeit, fd_l_zeit; static int fd_l_fg = -1, fd_l_hg = -1, fd_l_lang = -1, fd_l_sort = -1, fd_l_bf = -1; static bool fd_l_da = false, fd_dringend = true;
 static void fern_daten_raus(void)
 {
     fern_bilder();
@@ -7450,10 +7450,10 @@ static void fern_daten_raus(void)
     if (zm_befehl) ZM("ZEIT hg: Befehl bis Stand bauen %llu ms\n", (unsigned long long)(mess_a - zm_befehl));
     arena *alt = fa; fa = arena_neu();
     /* NEU 1.1: auch, wenn sich ein Kachelbild als nicht ladbar erwiesen hat (block_bild nimmt dann das Bild eines Teils) - höchstens alle 1,5 s */
-    if (fd_liste_ok() && (!fd_l_da || fd_l_fg != such_nr || fd_l_en != SP_EN || fd_l_sort != sortierung || ((fd_l_hg != A.hg_n || fd_l_bf != bild_fehlt_n) && jetzt - fd_l_zeit >= 1500))) {
+    if (fd_liste_ok() && (!fd_l_da || fd_l_fg != such_nr || fd_l_lang != (int)sprache_aktuell() || fd_l_sort != sortierung || ((fd_l_hg != A.hg_n || fd_l_bf != bild_fehlt_n) && jetzt - fd_l_zeit >= 1500))) {
         fd_liste_v++;
         char *l = fd_liste_json();
-        if (l) { fern_liste_geben(l); fd_l_da = true; fd_l_fg = such_nr; fd_l_en = SP_EN; fd_l_sort = sortierung; fd_l_hg = A.hg_n; fd_l_bf = bild_fehlt_n; fd_l_zeit = jetzt; }
+        if (l) { fern_liste_geben(l); fd_l_da = true; fd_l_fg = such_nr; fd_l_lang = (int)sprache_aktuell(); fd_l_sort = sortierung; fd_l_hg = A.hg_n; fd_l_bf = bild_fehlt_n; fd_l_zeit = jetzt; }
     }
     char *z = fd_zustand_json();
     arena_frei(fa); fa = alt; ablauf_texte_frei(&A);
@@ -7666,12 +7666,12 @@ static int programm(void)
         fern_dateien(D, (int)(sizeof D / sizeof D[0]));
     }
     fern_einrichten(fern_log, neu_zeichnen);   /* NEU 1.0.9: Bedienung im Browser - ab dem Start an (da_Chris86 08.11.2026: "Immer gleich an") */
-    { char ff[160] = ""; if (!fern_starten(sprache_aktuell(), ff, sizeof ff)) ui_log(NULL, VERB(K->a, T("Browser-Bedienung nicht verfügbar: ", "Browser control not available: "), ff)); }
+    { char ff[160] = ""; if (!fern_starten(sprache_aktuell(), ff, sizeof ff)) ui_log(NULL, VERB(K->a, T3("Browser-Bedienung nicht verfügbar: ", "Browser control not available: ", "Управление через браузер недоступно: "), ff)); }
 #ifdef HINTERGRUND
     {   /* NEU 1.3 (Probe): ohne Bild sieht man sonst nicht, dass PS5 Cleanup läuft */
         char ad[64]; fern_adresse(ad, sizeof ad);
-        plattform_melden(ad[0] ? VERB(K->a, T("PS5 Cleanup läuft im Hintergrund – im Browser: ", "PS5 Cleanup is running in the background – in the browser: "), ad)
-                               : T("PS5 Cleanup läuft im Hintergrund – Browser-Bedienung nicht verfügbar", "PS5 Cleanup is running in the background – browser control not available"));
+        plattform_melden(ad[0] ? VERB(K->a, T3("PS5 Cleanup läuft im Hintergrund – im Browser: ", "PS5 Cleanup is running in the background – in the browser: ", "PS5 Cleanup работает в фоне — в браузере: "), ad)
+                               : T3("PS5 Cleanup läuft im Hintergrund – Browser-Bedienung nicht verfügbar", "PS5 Cleanup is running in the background – browser control not available", "PS5 Cleanup работает в фоне — управление через браузер недоступно"));
     }
 #endif
 #ifdef MITSCHNITT
@@ -7879,7 +7879,7 @@ static int programm(void)
      * Ist die Selbstentfernung übergeben, hängt ihn der Hintergrundteil an "PS5 Cleanup wurde entfernt." an (eine Meldung,
      * richtige Reihenfolge); sonst kommt er sofort. In der Simulation keine Benachrichtigung. */
     if (ende_hinweis && !K->simulation) {
-        const char *hw = T("PS5 Cleanup: Fertig. Empfohlen: die PS5 bei Gelegenheit neu starten.", "PS5 Cleanup: Done. Recommended: restart the PS5 when convenient.");
+        const char *hw = T3("PS5 Cleanup: Fertig. Empfohlen: die PS5 bei Gelegenheit neu starten.", "PS5 Cleanup: Done. Recommended: restart the PS5 when convenient.", "PS5 Cleanup: готово. Рекомендуется перезапустить PS5 при первой возможности.");
         if (!(K->SELBST_UEBERGEBEN && plattform_hinweis_uebergeben(ende_hinweis, SP_EN))) plattform_melden(hw);
     }
     fern_stoppen();                                /* NEU 1.0.9: Browser-Bedienung endet mit der App */
