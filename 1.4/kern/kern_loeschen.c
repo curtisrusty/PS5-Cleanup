@@ -396,7 +396,7 @@ static const char *funde_jb(kern *k, const char *d)
     /* Codex-Prüfung 38: Spieldatei einer Kachel eines Einstiegs (auch gemeinsam genutzt, gesperrt oder ohne Kennung im Namen) */
     for (int x = 0; x < k->JB_QUELLEN.n; x++) {
         const char *q = k->JB_QUELLEN.e[x];
-        if ((strcmp(q, d) == 0 || (strncmp(q, d, ld) == 0 && q[ld] == '/')) && s_existiert(k->S, q)) return T("Spieldatei eines Jailbreak-Einstiegs", "game file of a jailbreak entry");
+        if ((strcmp(q, d) == 0 || (strncmp(q, d, ld) == 0 && q[ld] == '/')) && s_existiert(k->S, q)) return T3("Spieldatei eines Jailbreak-Einstiegs", "game file of a jailbreak entry", "игровой файл точки входа джейлбрейка");
     }
     for (int x = 0; x < k->Funde.n; x++) {
         eintrag *f = k->Funde.e[x];
@@ -530,8 +530,8 @@ static bool sysex_bereit(kern *k)
         k->SYSEX = r == 1 ? 1 : -1;
         k->SYSEX_GRUND = r == 1 ? NULL : (r == -2 ? T("/system_ex lässt sich in dieser Sitzung nicht mehr beschreibbar machen – nach einem Neustart der PS5 nochmal versuchen",
                                                        "/system_ex cannot be made writable again in this session – try again after restarting the PS5")
-                                                  : (t && t[0] ? t : (zugriff_system_ex_oeffnen ? T("/system_ex ließ sich nicht beschreibbar machen", "/system_ex could not be made writable")
-                                                                                                : T("auf diesem Gerät nicht möglich", "not possible on this device"))));
+                                                  : (t && t[0] ? t : (zugriff_system_ex_oeffnen ? T3("/system_ex ließ sich nicht beschreibbar machen", "/system_ex could not be made writable", "не удалось открыть /system_ex для записи")
+                                                                                                : T3("auf diesem Gerät nicht möglich", "not possible on this device", "невозможно на этом устройстве"))));
         if (zugriff_diagnose) zugriff_diagnose(a_fmt(A, "/system_ex öffnen -> %d %s", r, t ? t : ""));
     }
     return k->SYSEX > 0;
@@ -714,8 +714,8 @@ static const char *eingebunden_ohne_sm(kern *k)
     if (!zugriff_prog_laeuft || zugriff_prog_laeuft("shadowmount") != 0) return NULL;
     k->SM_SICHER_AUS = true;   /* NEU 1.4 (#260, 27.11.2026): dann bleibt nur, was gerade eingebunden ist (sm_eintrag_frei) */
     return s_existiert(k->S, "/user/data/krakenmount")
-        ? T("ShadowMount läuft nicht – die Spiele hat vermutlich Kraken Mount eingebunden.", "ShadowMount is not running – the games were probably mounted by Kraken Mount.")
-        : T("ShadowMount läuft nicht – die Spiele hat ein anderes Programm eingebunden.", "ShadowMount is not running – the games were mounted by another program.");
+        ? T3("ShadowMount läuft nicht – die Spiele hat vermutlich Kraken Mount eingebunden.", "ShadowMount is not running – the games were probably mounted by Kraken Mount.", "ShadowMount не запущен — игры, вероятно, подключены через Kraken Mount.")
+        : T3("ShadowMount läuft nicht – die Spiele hat ein anderes Programm eingebunden.", "ShadowMount is not running – the games were mounted by another program.", "ShadowMount не запущен — игры подключены другой программой.");
 }
 static smzustand unbekannt(kern *k, const char *grund)
 {
@@ -731,8 +731,8 @@ static smzustand sm_innen(kern *k)
         int frei = keine_spiele_eingebunden(k);
         if (frei == 1) { melde(k, T3("  ShadowMount ist nicht eingerichtet und es sind keine Spiele eingebunden.", "  ShadowMount is not set up and no games are mounted.", "  ShadowMount не настроен, игры не смонтированы.")); return SM_LAEUFT_NICHT; }
         const char *fremd = frei == 0 ? eingebunden_ohne_sm(k) : NULL;
-        return unbekannt(k, fremd ? fremd : frei == 0 ? T("Es sind Spiele eingebunden, aber ShadowMount ist nicht erreichbar.", "Games are mounted, but ShadowMount cannot be reached.")
-                                      : T("Ob Spiele eingebunden sind, ließ sich nicht prüfen.", "Could not check whether games are mounted."));
+        return unbekannt(k, fremd ? fremd : frei == 0 ? T3("Es sind Spiele eingebunden, aber ShadowMount ist nicht erreichbar.", "Games are mounted, but ShadowMount cannot be reached.", "Игры подключены, но ShadowMount недоступен.")
+                                      : T3("Ob Spiele eingebunden sind, ließ sich nicht prüfen.", "Could not check whether games are mounted.", "Не удалось проверить, подключены ли игры."));
     }
     /* NEU 1.4 (PS5-Test da_Chris86 25.11.2026 21:40: 8 s "wird vorbereitet", als hinge PS5 Cleanup): läuft ShadowMount sicher nicht (kein
      * Programm dieses Namens, auch kein eben gestartetes namenloses) und ist kein Spiel eingebunden, nicht 8 s auf eine Antwort warten. Ist es
@@ -744,7 +744,7 @@ static smzustand sm_innen(kern *k)
     /* nur eine Abmeldung NACH dem Anhalten zählt (alte Zeilen im Protokoll nicht) */
     int vorher = abmeldungen(s_text(k->S, SM_ORDNER "/debug.log"));
     if (!s_schreiben(k->S, SM_ORDNER "/STOP", NULL, 0))
-        return unbekannt(k, T("Die Stopp-Datei für ShadowMount ließ sich nicht anlegen.", "Could not create the stop file for ShadowMount."));
+        return unbekannt(k, T3("Die Stopp-Datei für ShadowMount ließ sich nicht anlegen.", "Could not create the stop file for ShadowMount.", "Не удалось создать файл остановки ShadowMount."));
     /* Läuft es, holt es sich die STOP-Datei innerhalb von ~3 s selbst ab. */
     bool abgeholt = false;
     double ende = jetzt() + 8;
@@ -758,8 +758,8 @@ static smzustand sm_innen(kern *k)
         if (frei == 1) { melde(k, T3("  ShadowMount läuft nicht (keine Reaktion, keine Spiele eingebunden).", "  ShadowMount is not running (no response, no games mounted).", "  ShadowMount не запущен (нет ответа, игры не смонтированы).")); return SM_LAEUFT_NICHT; }
         const char *fremd = frei == 0 ? eingebunden_ohne_sm(k) : NULL;
         if (fremd) return unbekannt(k, fremd);
-        return unbekannt(k, frei == 0 ? T("ShadowMount reagiert nicht (evtl. älter als 1.7), aber Spiele sind eingebunden.", "ShadowMount does not respond (maybe older than 1.7), but games are mounted.")
-                                      : T("ShadowMount reagiert nicht und ob Spiele eingebunden sind, ließ sich nicht prüfen.", "ShadowMount does not respond and it could not be checked whether games are mounted."));
+        return unbekannt(k, frei == 0 ? T3("ShadowMount reagiert nicht (evtl. älter als 1.7), aber Spiele sind eingebunden.", "ShadowMount does not respond (maybe older than 1.7), but games are mounted.", "ShadowMount не отвечает (возможно, версия ниже 1.7), но игры подключены.")
+                                      : T3("ShadowMount reagiert nicht und ob Spiele eingebunden sind, ließ sich nicht prüfen.", "ShadowMount does not respond and it could not be checked whether games are mounted.", "ShadowMount не отвечает, проверить наличие подключённых игр не удалось."));
     }
     k->SM_STOP_GESENDET = true;
     /* Bestätigung: Abmeldung im Protokoll oder alle Spiele ausgehängt (falls das Protokoll abgeschaltet ist) */
@@ -770,7 +770,7 @@ static smzustand sm_innen(kern *k)
         if (!abgemeldet && keine_spiele_eingebunden(k) == 1) { warte(k, 3000); abgemeldet = keine_spiele_eingebunden(k) == 1; }
         if (abgemeldet) { melde(k, T3("  ShadowMount ist beendet.", "  ShadowMount has stopped.", "  ShadowMount остановлен.")); k->SM_ANGEHALTEN = true; return SM_ANGEHALTEN_Z; }
     }
-    return unbekannt(k, T("ShadowMount hat sich nach 90 s nicht bestätigt beendet.", "ShadowMount did not confirm it stopped within 90 s."));
+    return unbekannt(k, T3("ShadowMount hat sich nach 90 s nicht bestätigt beendet.", "ShadowMount did not confirm it stopped within 90 s.", "ShadowMount не подтвердил остановку за 90 с."));
 }
 
 smzustand kern_shadowmount_anhalten(kern *k)
@@ -787,7 +787,7 @@ smzustand kern_shadowmount_anhalten(kern *k)
     VERSUCHE { z = sm_innen(k); }
     FANGE {
         if (ausn_art == AUSN_ABBRUCH) WEITERWERFEN();
-        z = unbekannt(k, VERB(A, T("ShadowMount-Zustand nicht feststellbar: ", "ShadowMount state unknown: "), ausn_text));
+        z = unbekannt(k, VERB(A, T3("ShadowMount-Zustand nicht feststellbar: ", "ShadowMount state unknown: ", "Состояние ShadowMount неизвестно: "), ausn_text));
     } ENDE_VERSUCHE;
     return z;
 }
@@ -1035,7 +1035,7 @@ const char *kern_groesse_satz(arena *a, groesse g)
 {
     const char *t = VERB(a, g.Gekappt ? T("mindestens", "at least") : T("etwa", "about"), " ", kern_groesse_text(a, g.Bytes),
                          T(" in ", " in "), zahl_n(a, g.Dateien, 0), T(" Dateien und ", " files and "), zahl_n(a, g.Ordner, 0), T(" Ordnern", " folders"));
-    if (g.Gekappt) t = VERB(a, t, T(" (große Ordner nicht ganz durchgezählt)", " (large folders not fully counted)"));
+    if (g.Gekappt) t = VERB(a, t, T3(" (große Ordner nicht ganz durchgezählt)", " (large folders not fully counted)", " (крупные папки подсчитаны не полностью)"));
     return t;
 }
 const char *kern_freigeraeumt_text(arena *a, groesse g)
@@ -1077,11 +1077,11 @@ static int sony_entfernen_innen(kern *k, const char *ordner, const char *id, con
     if (r.code == 226) { if (r.art & ANTW_DB_AUSGETRAGEN) k->AUS_KACHELDB++; *grund = antwort_grund(A, r); return 4; }   /* AUS_KACHELDB: NEU 1.3 (Codex-Prüfung 459) */
     if (r.code == 451) { *grund = antwort_grund(A, r); return 3; }
     k->SonyAbgelehnt = r.code == 553;   /* NEU 1.0.10 (Codex-Prüfung 171, 1): nur eine ausdrückliche Ablehnung des ersten Auftrags */
-    if (r.code != 200) { *grund = VERB(A, T("Entfernung unvollständig – ", "Removal incomplete – "), antwort_grund(A, r)); return 0; }   /* 01.11.2026: den Grund nennt die Plattform selbst */
+    if (r.code != 200) { *grund = VERB(A, T3("Entfernung unvollständig – ", "Removal incomplete – ", "Удаление не завершено — "), antwort_grund(A, r)); return 0; }   /* 01.11.2026: den Grund nennt die Plattform selbst */
     double bis = jetzt() + (k->SONY_WARTEN_S > 0 ? k->SONY_WARTEN_S : 300);   /* NEU 1.1: bis 5 Minuten (bis 1.0.10: 60 s) */
     while (s_existiert(k->S, ordner)) {
         /* Codex-Prüfung 32: dann NICHT selbst weiterlöschen (Sony arbeitet evtl. noch - Wettlauf) */
-        if (jetzt() > bis) { *grund = T("Sony löscht nach 5 Minuten noch im Hintergrund – der Rest bleibt vorerst stehen, später nochmal nachschauen", "Sony is still deleting in the background after 5 minutes – the rest stays for now, scan again later"); return 2; }
+        if (jetzt() > bis) { *grund = T3("Sony löscht nach 5 Minuten noch im Hintergrund – der Rest bleibt vorerst stehen, später nochmal nachschauen", "Sony is still deleting in the background after 5 minutes – the rest stays for now, scan again later", "Sony продолжает удаление в фоне спустя 5 минут — остаток пока сохранён, повторите сканирование позже"); return 2; }
         warte(k, 500);
     }
     return 1;
@@ -1359,10 +1359,10 @@ static const char *sm_schlusstext(kern *k, const pliste *gewaehlt)
         for (int j = 0; j < f->Pfade.n; j++) if (h_gleich(f->Pfade.e[j], SM_ORDNER) || h_gleich(f->Pfade.e[j], "/user/data")) smDatenWeg = true;
         if (f->Quelle[0]) kachelnWeg = true;
     }
-    if (smDatenWeg) return T("ShadowMount wurde mitgelöscht – richte es neu ein, dann erscheinen die Spiele auf der M.2 wieder als Kacheln.", "ShadowMount was deleted too – set it up again and the games on the M.2 will show up as tiles again.");
-    if (k->PROG_BEENDET) return T("Programme im Hintergrund wurden beendet – was du brauchst (z. B. PS4Mount), neu laden. Empfohlen: die PS5 neu starten.", "Background programs were closed – load again what you need (e.g. PS4Mount). Recommended: restart the PS5.");   /* da_Chris86 14.11.2026 11:00 */
-    if (k->SM_ANGEHALTEN) return T("ShadowMount wurde angehalten – zum Weiterspielen einfach neu laden.", "ShadowMount was stopped – just load it again to keep playing.");
-    if (kachelnWeg) return T("Die Spiele auf der Platte erscheinen wieder als Kacheln, sobald ShadowMount läuft.", "The games on the SSD/M.2 will show up as tiles again once ShadowMount is running.");
+    if (smDatenWeg) return T3("ShadowMount wurde mitgelöscht – richte es neu ein, dann erscheinen die Spiele auf der M.2 wieder als Kacheln.", "ShadowMount was deleted too – set it up again and the games on the M.2 will show up as tiles again.", "ShadowMount также удалён — настройте его заново, и игры на M.2 снова появятся в меню.");
+    if (k->PROG_BEENDET) return T3("Programme im Hintergrund wurden beendet – was du brauchst (z. B. PS4Mount), neu laden. Empfohlen: die PS5 neu starten.", "Background programs were closed – load again what you need (e.g. PS4Mount). Recommended: restart the PS5.", "Фоновые программы закрыты — запустите нужные заново (например, PS4Mount). Рекомендуется перезапустить PS5.");   /* da_Chris86 14.11.2026 11:00 */
+    if (k->SM_ANGEHALTEN) return T3("ShadowMount wurde angehalten – zum Weiterspielen einfach neu laden.", "ShadowMount was stopped – just load it again to keep playing.", "ShadowMount остановлен — запустите его снова, чтобы продолжить игру.");
+    if (kachelnWeg) return T3("Die Spiele auf der Platte erscheinen wieder als Kacheln, sobald ShadowMount läuft.", "The games on the SSD/M.2 will show up as tiles again once ShadowMount is running.", "Игры на SSD/M.2 снова появятся в меню после запуска ShadowMount.");
     return "";
 }
 
@@ -1418,13 +1418,13 @@ static int medien_ueber_sony_innen(kern *k, const eintrag *f, const char **grund
     for (int j = 0; j < f->Pfade.n; j++) {
         volatile bool frei = false;
         VERSUCHE { frei = schutz_vorab(k, f->Pfade.e[j]); } FANGE { if (ausn_art == AUSN_ABBRUCH) WEITERWERFEN(); frei = false; } ENDE_VERSUCHE;
-        if (!frei) { *grund = VERB(A, T("die Schutzprüfung lässt das Löschen nicht zu: ", "the protection check does not allow deleting: "), f->Pfade.e[j]); return 0; }
+        if (!frei) { *grund = VERB(A, T3("die Schutzprüfung lässt das Löschen nicht zu: ", "the protection check does not allow deleting: ", "проверка защиты запрещает удаление: "), f->Pfade.e[j]); return 0; }
     }
     sliste m = {0}, fremd = {0};
     for (int j = 0; j < f->Pfade.n; j++)
         if (h_m(f->Pfade.e[j], "^/user/av_contents/(photo|video)/") && s_existiert(k->S, f->Pfade.e[j])) medien_sammeln(k, f->Pfade.e[j], 0, &m, &fremd);
     if (fremd.n > 0) {
-        *grund = VERB(A, T("unbekannte Datei im Aufnahme-Ordner (Sony kann sie nicht zuordnen) – darum bleibt alles: ", "unknown file in the capture folder (Sony cannot assign it) – so everything stays: "), fremd.e[0]);
+        *grund = VERB(A, T3("unbekannte Datei im Aufnahme-Ordner (Sony kann sie nicht zuordnen) – darum bleibt alles: ", "unknown file in the capture folder (Sony cannot assign it) – so everything stays: ", "неизвестный файл в папке снимков (Sony не может его сопоставить) — поэтому всё сохранено: "), fremd.e[0]);
         return 0;
     }
     for (int i = 0; i < m.n; i++) {                       /* erst alle prüfen, dann löschen */
@@ -1460,11 +1460,11 @@ static int spielstand_austragen_innen(kern *k, const eintrag *f, const char **gr
         return 0;
     }
     const char *o = f->Pfade.n > 0 ? f->Pfade.e[0] : NULL;
-    if (!o || !zugriff_spielstand_pfad(o, NULL, NULL, NULL)) { *grund = T("kein Spielstand-Ordner", "not a saved data folder"); return 0; }
+    if (!o || !zugriff_spielstand_pfad(o, NULL, NULL, NULL)) { *grund = T3("kein Spielstand-Ordner", "not a saved data folder", "не является папкой сохранений"); return 0; }
     for (int j = 0; j < f->Pfade.n; j++) {
         volatile bool frei = false;
         VERSUCHE { frei = schutz_vorab(k, f->Pfade.e[j]); } FANGE { if (ausn_art == AUSN_ABBRUCH) WEITERWERFEN(); frei = false; } ENDE_VERSUCHE;
-        if (!frei) { *grund = VERB(A, T("die Schutzprüfung lässt das Löschen nicht zu: ", "the protection check does not allow deleting: "), f->Pfade.e[j]); return 0; }
+        if (!frei) { *grund = VERB(A, T3("die Schutzprüfung lässt das Löschen nicht zu: ", "the protection check does not allow deleting: ", "проверка защиты запрещает удаление: "), f->Pfade.e[j]); return 0; }
     }
     if (!wege_geprueft(k, f->Pfade.e, f->Pfade.n, grund)) return 0;   /* NEU 1.1.1: erst der Weg zu allen Dateien, dann die Liste */
     antwort r = s_befehl(k->S, BEF_SPIELSTAND_FRAGE, o);
@@ -1595,7 +1595,7 @@ static int playden_schliessen(kern *k)
         return 0;
     }
     if (k->simulation) { melde(k, T3("  SIMULATION: ob Playden läuft, lässt sich hier nicht prüfen.", "  SIMULATION: whether Playden is running cannot be checked here.", "  СИМУЛЯЦИЯ: здесь невозможно проверить, запущен ли Playden.")); return 1; }
-    k->PL_GRUND = T("ob Playden läuft, ließ sich nicht prüfen – bitte Playden schließen und nochmal löschen", "whether Playden is running could not be checked – please close Playden and delete again");
+    k->PL_GRUND = T3("ob Playden läuft, ließ sich nicht prüfen – bitte Playden schließen und nochmal löschen", "whether Playden is running could not be checked – please close Playden and delete again", "не удалось проверить, запущен ли Playden — закройте Playden и повторите удаление");
     melde(k, VERB(A, "  ", k->PL_GRUND));
     return 0;
 }
@@ -1764,7 +1764,7 @@ static int zusatz_sony(kern *k, const eintrag *f, const char **grund, volatile b
             volatile bool lesbar = true; sliste n0 = {0};
             /* Codex-Prüfung 173 (1): streng - ein Lesefehler ist ein Fehler, keine leere Liste (sonst gingen die Dateien ohne Sony) */
             VERSUCHE { n0 = s_namen(k->S, f->Pfade.e[j], true); } FANGE { if (ausn_art == AUSN_ABBRUCH) WEITERWERFEN(); lesbar = false; } ENDE_VERSUCHE;
-            if (!lesbar) { *grund = T("der Ordner der Zusatzinhalte ließ sich nicht lesen", "the add-on folder could not be read"); return gemacht ? 2 : 1; }
+            if (!lesbar) { *grund = T3("der Ordner der Zusatzinhalte ließ sich nicht lesen", "the add-on folder could not be read", "не удалось прочитать папку дополнений"); return gemacht ? 2 : 1; }
             for (int i = 0; i < n0.n; i++) if (h_m(n0.e[i], "^[A-Za-z0-9_-]{1,32}$")) sl_add(A, &namen, n0.e[i]);
         }
         for (int i = 0; i < namen.n; i++) {
@@ -1806,13 +1806,13 @@ static int update_sony(kern *k, const eintrag *f, const char **grund)
          * greifen sie oder gibt es eine zweite Kopie: kein Sony-Auftrag, der Ablauf löscht wie sonst (und hält dabei den Schutz ein) */
         volatile bool frei = false, zweite = true;
         VERSUCHE { frei = schutz_vorab(k, p); zweite = update_zweite_kopie(k, p); } FANGE { if (ausn_art == AUSN_ABBRUCH) WEITERWERFEN(); frei = false; } ENDE_VERSUCHE;
-        if (!frei || zweite) { if (weg) { *grund = T("Sony hat einen Teil des Updates entfernt, der Rest ist nicht eindeutig", "Sony removed part of the update, the rest is not clear"); return 2; } return 0; }
+        if (!frei || zweite) { if (weg) { *grund = T3("Sony hat einen Teil des Updates entfernt, der Rest ist nicht eindeutig", "Sony removed part of the update, the rest is not clear", "Sony удалила часть обновления, состояние остатка неясно"); return 2; } return 0; }
         n++;
         volatile antwort r = { 502, "" };
         VERSUCHE { r = s_befehl(k->S, BEF_UPDATE, p); } FANGE { if (ausn_art == AUSN_ABBRUCH) WEITERWERFEN(); r.code = 550; r.text = ausn_text; } ENDE_VERSUCHE;
         if (r.code == 502 || r.code == 226) return 0;
         if (r.code == 200) { weg++; continue; }
-        *grund = VERB(A, T("Sony hat das Update nicht entfernt: ", "Sony did not remove the update: "), antwort_grund(A, r));
+        *grund = VERB(A, T3("Sony hat das Update nicht entfernt: ", "Sony did not remove the update: ", "Sony не удалила обновление: "), antwort_grund(A, r));
         return (r.code == 551 || weg) ? 2 : 1;
     }
     return (n > 0 && weg == n && n == f->Pfade.n) ? 3 : 0;   /* weitere Pfade (selten): die löscht der Ablauf wie sonst */
@@ -1874,24 +1874,24 @@ static int p4m_abmeldungen(const char *log) { return log ? r_anzahl(log, "stoppe
 static int ps4mount_anhalten(kern *k)
 {
     k->P4M_GRUND = "";
-    melde(k, T("Halte ps4mount an (sonst hängt es PS4-Spiele wieder ein) ...", "Stopping ps4mount (otherwise it mounts PS4 games again) ..."));
-    if (k->simulation) { melde(k, T("  SIMULATION: Hier würde ps4mount angehalten – es wird nichts angehalten.", "  SIMULATION: ps4mount would be stopped here – nothing is stopped.")); return 1; }
+    melde(k, T3("Halte ps4mount an (sonst hängt es PS4-Spiele wieder ein) ...", "Stopping ps4mount (otherwise it mounts PS4 games again) ...", "Остановка ps4mount (иначе он снова подключит игры PS4) ..."));
+    if (k->simulation) { melde(k, T3("  SIMULATION: Hier würde ps4mount angehalten – es wird nichts angehalten.", "  SIMULATION: ps4mount would be stopped here – nothing is stopped.", "  SIMULATION: здесь ps4mount был бы остановлен — ничего не остановлено.")); return 1; }
     volatile int erg = 0;
     volatile antwort fr = { 502, "" };
     VERSUCHE { fr = s_befehl(k->S, BEF_PS4MOUNT_FRAGE, NULL); } FANGE { if (ausn_art == AUSN_ABBRUCH) WEITERWERFEN(); fr.code = 502; } ENDE_VERSUCHE;
-    if (fr.code == 250) { melde(k, T("  ps4mount läuft nicht.", "  ps4mount is not running.")); return 1; }
+    if (fr.code == 250) { melde(k, T3("  ps4mount läuft nicht.", "  ps4mount is not running.", "  ps4mount не запущен.")); return 1; }
     VERSUCHE {
         const char *lg0 = s_text(k->S, P4M_ORDNER "/log.txt");
         int vorher = p4m_abmeldungen(lg0), nein_vorher = lg0 ? r_anzahl(lg0, "not stopped: ") : 0;
         int aus_vorher = lg0 ? r_anzahl(lg0, "stopped: the games are unmounted") : 0;   /* NEU 1.3: nur diese Meldung heißt "ausgehängt" */
-        if (!s_schreiben(k->S, P4M_ORDNER "/stop", NULL, 0)) { k->P4M_GRUND = T("die Stopp-Datei für ps4mount ließ sich nicht anlegen", "the stop file for ps4mount could not be created"); }
+        if (!s_schreiben(k->S, P4M_ORDNER "/stop", NULL, 0)) { k->P4M_GRUND = T3("die Stopp-Datei für ps4mount ließ sich nicht anlegen", "the stop file for ps4mount could not be created", "не удалось создать файл остановки ps4mount"); }
         else {
             bool abgeholt = false;
             for (double ende = jetzt() + 8; jetzt() < ende; ) { warte(k, 500); if (!s_existiert(k->S, P4M_ORDNER "/stop")) { abgeholt = true; break; } }
             if (!abgeholt) {
                 s_befehl(k->S, BEF_DELE, P4M_ORDNER "/stop");
                 /* Codex-Prüfung 163 (3): niemand hat sie abgeholt - nur dann "läuft nicht", wenn das feststeht */
-                k->P4M_GRUND = T("ps4mount reagiert nicht auf die Stopp-Datei", "ps4mount does not react to the stop file");
+                k->P4M_GRUND = T3("ps4mount reagiert nicht auf die Stopp-Datei", "ps4mount does not react to the stop file", "ps4mount не реагирует на файл остановки");
             } else {
                 for (double ende = jetzt() + 60; jetzt() < ende && !erg; ) {
                     warte(k, 1000);
