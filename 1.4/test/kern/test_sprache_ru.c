@@ -19,5 +19,16 @@ int main(void)
     const char *expected[] = {"many", "one", "few", "few", "many", "many", "many", "many", "one", "few", "many", "one", "many", "one", "many"};
     for (unsigned i = 0; i < sizeof(counts)/sizeof(counts[0]); ++i)
         assert(!strcmp(ru_plural(counts[i], "one", "few", "many"), expected[i]));
+    /* Cyrillic case folding and UTF-8 decoding, including truncated input. */
+    assert(txt_gleich_ci("Привет, Ёж!", "ПРИВЕТ, ёЖ!"));
+    assert(!txt_gleich_ci("е", "ё"));
+    assert(txt_gleich_ci("Grüße", "GRüßE"));
+    const unsigned char *p = (const unsigned char *)"Яё";
+    assert(utf8_naechstes(&p) == 0x42F);
+    assert(utf8_naechstes(&p) == 0x451);
+    assert(*p == 0);
+    const unsigned char truncated[] = {0xD0, 0};
+    p = truncated;
+    assert(utf8_naechstes(&p) == 0xFFFD && *p == 0);
     return 0;
 }
