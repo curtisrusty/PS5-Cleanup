@@ -31,7 +31,7 @@ static bool frage_wahl(ablauf *a, const char *text, const char *titel, const cha
 static const char *frage_text(ablauf *a, const char *text, const char *titel) { return a->ui.frage_text ? a->ui.frage_text(a->ui.ctx, text, titel) : NULL; }
 static const char *zahl(arena *ar, long long n) { return a_fmt(ar, "%lld", n); }   /* string + int in C# (ohne Trenner) */
 /* NEU 1.1 (U11): Einzahl - "1 Eintrag" statt "1 Einträge" wie in 1.0.5 */
-static const char *eintraege(long long n) { return n == 1 ? T(" Eintrag", " entry") : T(" Einträge", " entries"); }
+static const char *eintraege(long long n) { return SP_RU ? ru_plural(n, " элемент", " элемента", " элементов") : (n == 1 ? T(" Eintrag", " entry") : T(" Einträge", " entries")); }
 /* NEU 1.0.7 (PS5-Test 03.11.2026, da_Chris86 beim Fenster "Vollständige Bereinigung": "Hier kann das nicht stimmen"): Seit "ein Block pro
  * Kachel" stehen Daten, Updates und Zusatzinhalte als eigene Zeilen unter ihrer Kachel - gezählt wurden Zeilen ("Apps: 22" bei rund 13 Apps).
  * Jetzt zählt jeder Block (Kachel samt allem darunter) einmal; die Zahl der Zeilen steht dahinter, wenn sie abweicht. */
@@ -236,11 +236,11 @@ const char *ablauf_bereich_kopf(ablauf *a, int k)
 const char *ablauf_stand_text(ablauf *a)
 {
     int n = 0; FUER_ALLE(f) if (f->Wahl) n++;
-    const char *t = n == 0 ? T3("Nichts ausgewählt.", "Nothing selected.", "Ничего не выбрано.") : VERB(TA, zahl(TA, n), eintraege(n), T(" ausgewählt.", " selected."));
+    const char *t = n == 0 ? T3("Nichts ausgewählt.", "Nothing selected.", "Ничего не выбрано.") : VERB(TA, zahl(TA, n), eintraege(n), T3(" ausgewählt.", " selected.", " выбрано."));
     if (n > 0) {
         groesse sum = {0}; bool alleDa = true;
         FUER_ALLE(f) if (f->Wahl && alleDa) { groesse *g = kern_eintrag_groesse_in(KN, TA, f, true); if (!g) alleDa = false; else plus(&sum, g); }
-        if (alleDa) t = VERB(TA, zahl(TA, n), eintraege(n), T(" ausgewählt (", " selected ("), groesse_kurz(TA, sum), ").");
+        if (alleDa) t = VERB(TA, zahl(TA, n), eintraege(n), T3(" ausgewählt (", " selected (", " выбрано ("), groesse_kurz(TA, sum), ").");
     }
     /* statt "TESTMODUS - es wird nichts gelöscht." in 1.0.5 */
     if (KN->simulation) t = VERB(TA, sim_kurz(a), "  ", t);
@@ -905,7 +905,7 @@ void ablauf_suchen(ablauf *a, const char *modell, const char *firmware)
     }
     liste_neu(a);
     if (KN->Funde.n == 0) logz(a, T3("Nichts zu tun – die PS5 ist bereits sauber.", "Nothing to do – the PS5 is already clean.", "Очистка не требуется — PS5 уже очищена."));
-    else logz(a, VERB(AR, zahl(AR, KN->Funde.n), eintraege(KN->Funde.n), T(" gefunden. Nichts wurde verändert.", " found. Nothing was changed.")));
+    else logz(a, VERB(AR, zahl(AR, KN->Funde.n), eintraege(KN->Funde.n), T3(" gefunden. Nichts wurde verändert.", " found. Nothing was changed.", " найдено. Ничего не изменено.")));
     { const char *h = h_trim(AR, kern_speicher_hinweis(KN)); if (h[0]) logz(a, h); }
     /* NEU 1.0.7 (da_Chris86 31.10.2026 19:56): installierte PS4-Spiele ins Protokoll (Name, Kennung, Ort, Größe, Update, Lizenz) */
     if (KN->PS4.n > 0) {

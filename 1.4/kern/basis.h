@@ -111,6 +111,16 @@ static inline const char *T3(const char *de, const char *en, const char *ru)
 { return SP_RU && ru ? ru : (SP_EN ? en : de); }
 static inline const char *T(const char *de, const char *en) { return SP_EN ? en : de; }
 
+/* Russian cardinal plural forms, including 11–14 and negative counts. */
+static inline const char *ru_plural(long long n, const char *one, const char *few, const char *many)
+{
+    int last = (int)(n % 10), last2 = (int)(n % 100);
+    if (last < 0) last = -last;
+    if (last2 < 0) last2 = -last2;
+    if (last2 >= 11 && last2 <= 14) return many;
+    return last == 1 ? one : (last >= 2 && last <= 4 ? few : many);
+}
+
 /* Kleinigkeiten */
 bool  txt_gleich(const char *a, const char *b);                 /* ordinal */
 bool  txt_beginnt(const char *s, const char *anfang);           /* ordinal */

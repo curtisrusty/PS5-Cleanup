@@ -15,5 +15,9 @@ int main(void)
     assert(!SP_RU && !SP_EN);
     SP_EN = true;
     assert(sprache_aktuell() == LANG_EN);
+    const int counts[] = {0, 1, 2, 4, 5, 11, 12, 14, 21, 22, 25, 101, 111, -21, -14};
+    const char *expected[] = {"many", "one", "few", "few", "many", "many", "many", "many", "one", "few", "many", "one", "many", "one", "many"};
+    for (unsigned i = 0; i < sizeof(counts)/sizeof(counts[0]); ++i)
+        assert(!strcmp(ru_plural(counts[i], "one", "few", "many"), expected[i]));
     return 0;
 }

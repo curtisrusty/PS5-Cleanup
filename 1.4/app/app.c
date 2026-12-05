@@ -111,7 +111,7 @@ EINBINDEN(start_jpg, "bilder_11/start_bild.jpg")   /* NEU 1.4 (da_Chris86 24.11.
 
 #define BREITE 1920
 #define HOEHE 1080
-#define EINTRAEGE(n) ((n) == 1 ? T(" Eintrag", " entry") : T(" Einträge", " entries"))   /* NEU 1.1 (U11): Einzahl */
+#define EINTRAEGE(n) (SP_RU ? ru_plural((n), " элемент", " элемента", " элементов") : ((n) == 1 ? T(" Eintrag", " entry") : T(" Einträge", " entries")))   /* NEU 1.1 (U11): Einzahl */
 #ifdef PRUEFLAUF
 #include "pruefen.h"
 #define VERSION_TEXT "1.4 Prüflauf (nur lesen)"
@@ -5176,6 +5176,12 @@ static void rm_nachfuehren(void)   /* aus dem Zeichnen: nach dem Senden weiter *
 }
 static const char *dauer_text(int s)
 {
+    if (SP_RU) {
+        int m = s / 60, r = s % 60;
+        if (s < 60) return a_fmt(fa, "%d %s", s, ru_plural(s, "секунда", "секунды", "секунд"));
+        return r ? a_fmt(fa, "%d %s %d %s", m, ru_plural(m, "минута", "минуты", "минут"), r, ru_plural(r, "секунда", "секунды", "секунд"))
+                 : a_fmt(fa, "%d %s", m, ru_plural(m, "минута", "минуты", "минут"));
+    }
     if (s < 60) return a_fmt(fa, T("%d Sekunden", "%d seconds"), s);
     int m = s / 60, r = s % 60;
     return r ? a_fmt(fa, T("%d Minuten %d Sekunden", "%d minutes %d seconds"), m, r) : a_fmt(fa, T("%d Minuten", "%d minutes"), m);
