@@ -409,7 +409,7 @@ static void az_start_suche(const cJSON *tv, int y, int h)   /* wie start_suche11
     int lw = 560, rx = R11_X + lw + 24, rw = BREITE - R11_X - rx;
     karte11(R11_X, y, lw, h, 20);
     {
-        zeilen z = umbrechen(1, 30, ab ? T("Wird abgebrochen …", "Cancelling …") : T("Ich schaue nach, was auf deiner PS5 liegt", "Looking at what is on your PS5"), lw - 64);
+        zeilen z = umbrechen(1, 30, ab ? T3("Wird abgebrochen …", "Cancelling …", "Отмена …") : T3("Ich schaue nach, was auf deiner PS5 liegt", "Looking at what is on your PS5", "Сканирование данных PS5"), lw - 64);
         for (int i = 0; i < z.n && i < 2; i++) text_mitte(R11_X + lw / 2, y + 32 + 34 + i * 38, 1, 30, S_TEXT_W, z.z[i]);
     }
     float cx = R11_X + lw / 2.f, cy = y + 32 + 76 + 30 + 135;
@@ -423,11 +423,11 @@ static void az_start_suche(const cJSON *tv, int y, int h)   /* wie start_suche11
         int gh = 96, gy = y + h - 32 - gh;
         gruen11(R11_X + 32, gy, lw - 64, gh, 14);
         symbol(SYM_SCHILD_HAKEN, R11_X + 32 + 20, gy + gh / 2 - 14, 28, S_GRUEN);
-        zeilen z = umbrechen(0, 26, T("Es wird nur nachgeschaut – nichts wird verändert.", "Only looking – nothing is changed."), lw - 64 - 20 - 28 - 16 - 16);
+        zeilen z = umbrechen(0, 26, T3("Es wird nur nachgeschaut – nichts wird verändert.", "Only looking – nothing is changed.", "Только сканирование — без изменений."), lw - 64 - 20 - 28 - 16 - 16);
         for (int i = 0; i < z.n && i < 2; i++) text(R11_X + 32 + 20 + 28 + 16, gy + gh / 2 - (z.n - 1) * 17 + 9 + i * 34, 0, 26, S_TEXT, z.z[i]);
     }
     karte11(rx, y, rw, h, 20);
-    text_gesperrt(rx + 28, y + 28 + 24, 1, 24, S_GRAU2, T("LAUFWERKE", "DRIVES"), .14f);
+    text_gesperrt(rx + 28, y + 28 + 24, 1, 24, S_GRAU2, T3("LAUFWERKE", "DRIVES", "НАКОПИТЕЛИ"), .14f);
     int ly = y + 28 + 24 + 20;
     const cJSON *d; int di = 0;
     cJSON_ArrayForEach(d, az_o(s, "lw")) {
@@ -439,7 +439,7 @@ static void az_start_suche(const cJSON *tv, int y, int h)   /* wie start_suche11
         const char *nm = az_s(d, "n");
         text(rx + 28 + 20, ly + 40, 1, 28, S_TEXT_W, nm);
         text(rx + 28 + 20 + textbreite(1, 28, nm) + 16, ly + 40, 0, 24, S_GRAU, az_s(d, "g"));
-        const char *st = zu == 2 ? T("fertig", "done") : zu == 1 ? T("läuft …", "running …") : T("wartet", "waiting");
+        const char *st = zu == 2 ? T3("fertig", "done", "готово") : zu == 1 ? T3("läuft …", "running …", "в процессе …") : T3("wartet", "waiting", "ожидание");
         text_rechts(rx + rw - 28 - 20, ly + 40, 1, 26, zu == 2 ? S_GRUEN : zu == 1 ? S_TUERKIS : S_GRAU, st);
         int bx = rx + 28 + 20, bw = rw - 56 - 40;
         { flaeche sb = { false, V1(0xFFFFFF, .08f), 0, 0, 0, 0, 0, 0 }; flaeche_zeichnen(bx, ly + 58, bw, 10, 5, &sb); }
@@ -449,9 +449,9 @@ static void az_start_suche(const cJSON *tv, int y, int h)   /* wie start_suche11
     az_wusstest(tv, rx + 28, ly + 6, rw - 56);
     {
         int n = az_n(s, "gef", 0), by = y + h - 36;
-        if (az_b(s, "pruef")) text(rx + 28, by, 0, 28, S_TEXT2, T("Zuerst die Sicherheitsprüfung: was geschützt bleiben muss …", "First the safety check: what must stay protected …"));
+        if (az_b(s, "pruef")) text(rx + 28, by, 0, 28, S_TEXT2, T3("Zuerst die Sicherheitsprüfung: was geschützt bleiben muss …", "First the safety check: what must stay protected …", "Проверка защищённых данных …"));
         else {
-            const char *t1 = T("Bisher gefunden:", "Found so far:"), *t2 = a_fmt(fa, "%d", (int)(weich(7, n) + .5)), *t3 = az_s(s, "eintr");   /* 1.4: zählt hoch */
+            const char *t1 = T3("Bisher gefunden:", "Found so far:", "Найдено:"), *t2 = a_fmt(fa, "%d", (int)(weich(7, n) + .5)), *t3 = az_s(s, "eintr");   /* 1.4: zählt hoch */
             int x = rx + 28; text(x, by, 0, 28, S_TEXT2, t1); x += textbreite(0, 28, t1) + 16;
             text(x, by + 4, 3, 40, S_TEXT_W, t2); x += textbreite(3, 40, t2); text(x, by, 3, 28, S_TEXT_W, t3);
         }
@@ -462,11 +462,11 @@ static void az_start_nachher(const cJSON *tv, int y, int h)   /* wie start_nachh
     const cJSON *x = az_o(tv, "nachher");
     karte11(R11_X, y, BREITE - 2 * R11_X, h, 20);
     int tx = R11_X + 32, ty = y + 28;
-    text(tx, ty + 30, 1, 30, S_TEXT_W, T("Das liegt auf deiner PS5", "This is on your PS5"));
-    text(tx + textbreite(1, 30, T("Das liegt auf deiner PS5", "This is on your PS5")) + 20, ty + 30, 0, 24, S_GRAU, kuerzen(0, 24, az_s(x, "zusatz"), 900));
+    text(tx, ty + 30, 1, 30, S_TEXT_W, T3("Das liegt auf deiner PS5", "This is on your PS5", "Данные на вашей PS5"));
+    text(tx + textbreite(1, 30, T3("Das liegt auf deiner PS5", "This is on your PS5", "Данные на вашей PS5")) + 20, ty + 30, 0, 24, S_GRAU, kuerzen(0, 24, az_s(x, "zusatz"), 900));
     const char *gross = az_s(x, "gross");
     text_rechts(BREITE - R11_X - 32, ty + 36, 3, 52, S_TEXT_W, gross);
-    if (az_b(x, "zaehlt")) text_rechts(BREITE - R11_X - 32 - textbreite(3, 52, gross) - 16, ty + 36, 0, 24, S_GRAU, T("wird noch gezählt …", "still counting …"));
+    if (az_b(x, "zaehlt")) text_rechts(BREITE - R11_X - 32 - textbreite(3, 52, gross) - 16, ty + 36, 0, 24, S_GRAU, T3("wird noch gezählt …", "still counting …", "подсчёт …"));
     int ky = ty + 60 + 16, kh = y + h - 24 - ky, gap = 16, kw = (BREITE - 2 * R11_X - 64 - 6 * gap) / 7, ki = 0;
     const cJSON *z;
     cJSON_ArrayForEach(z, az_o(x, "k")) { bereichskachel11(tx + ki * (kw + gap), ky, kw, kh, az_n(z, "k", 0), az_s(z, "g"), az_s(z, "z")); ki++; }
@@ -482,22 +482,22 @@ static void az_schirm_start(const cJSON *tv)
         int h = FUSS11_Y - 24 - y;
         if (suche) az_start_suche(tv, y, h); else start_vorher11(y, h);
         fussknopf kn[4]; int n = 0;
-        if (suche) { if (az_b(az_o(tv, "suche"), "abbr") && !az_b(az_o(tv, "suche"), "ab")) kn[n++] = (fussknopf){ KN_O, T("Abbrechen", "Cancel"), false }; }
+        if (suche) { if (az_b(az_o(tv, "suche"), "abbr") && !az_b(az_o(tv, "suche"), "ab")) kn[n++] = (fussknopf){ KN_O, T3("Abbrechen", "Cancel", "Отмена"), false }; }
         else {
-            kn[n++] = (fussknopf){ KN_X, T("Nachschauen", "Scan"), false };
+            kn[n++] = (fussknopf){ KN_X, T3("Nachschauen", "Scan", "Сканировать"), false };
             kn[n++] = (fussknopf){ KN_QUADRAT, T3("English", "Русский", "Deutsch"), false };
-            kn[n++] = (fussknopf){ KN_OPT, T("Optionen", "Options"), false };
-            kn[n++] = (fussknopf){ KN_O, T("halten: Beenden", "hold: Quit"), false };
+            kn[n++] = (fussknopf){ KN_OPT, T3("Optionen", "Options", "Настройки"), false };
+            kn[n++] = (fussknopf){ KN_O, T3("halten: Beenden", "hold: Quit", "удерж.: Выход"), false };
         }
         fuss11(kn, n, NULL);
     } else {
         int wh = 150, wy = FUSS11_Y - 24 - wh, h = wy - 24 - y;
         az_start_nachher(tv, y, h);
         int ww = (BREITE - 2 * R11_X - 24) / 2;
-        weg11(R11_X, wy, ww, wh, true, KN_X, T("Selbst auswählen", "Choose yourself"), T("Du hakst an, was weg soll. Nichts ist vorher angehakt.", "You tick what should go. Nothing is ticked beforehand."));
-        weg11(R11_X + ww + 24, wy, ww, wh, false, KN_DREIECK, T("Alles bereinigen", "Clean up everything"), T("Alles auf einmal – wie frisch eingerichtet, ohne Reset. Geschütztes bleibt.", "Everything at once – like freshly set up, without a reset. Protected data stays."));
-        fussknopf kn[4] = { { KN_QUADRAT, T3("English", "Русский", "Deutsch"), false }, { KN_R1, T("Nochmal nachschauen", "Scan again"), false },
-                            { KN_O, T("halten: Beenden", "hold: Quit"), false }, { KN_OPT, T("Optionen", "Options"), false } };
+        weg11(R11_X, wy, ww, wh, true, KN_X, T3("Selbst auswählen", "Choose yourself", "Выбрать вручную"), T3("Du hakst an, was weg soll. Nichts ist vorher angehakt.", "You tick what should go. Nothing is ticked beforehand.", "Отметьте нужное для удаления. Изначально ничего не выбрано."));
+        weg11(R11_X + ww + 24, wy, ww, wh, false, KN_DREIECK, T3("Alles bereinigen", "Clean up everything", "Очистить всё"), T3("Alles auf einmal – wie frisch eingerichtet, ohne Reset. Geschütztes bleibt.", "Everything at once – like freshly set up, without a reset. Protected data stays.", "Полная очистка без сброса. Защищённые данные сохраняются."));
+        fussknopf kn[4] = { { KN_QUADRAT, T3("English", "Русский", "Deutsch"), false }, { KN_R1, T3("Nochmal nachschauen", "Scan again", "Повторить сканирование"), false },
+                            { KN_O, T3("halten: Beenden", "hold: Quit", "удерж.: Выход"), false }, { KN_OPT, T3("Optionen", "Options", "Настройки"), false } };
         const char *a = az_s(AZ, "adresse");
         fuss11(kn, 4, a[0] ? (strncmp(a, "http://", 7) ? a : a + 7) : NULL);
     }
@@ -655,7 +655,7 @@ static void az_schirm_liste(const cJSON *tv)
     {   /* Kopf: Schriftzug | Was soll weg? ... Schritte, Auswahl-Pille */
         int cy = R11_O + 22, x = R11_X;
         x += logo11(x, cy - 22) + 24; rechteck(x, cy - 17, 2, 34, 0x222C3A); x += 26;
-        text(x, gl11(cy - 22, 44, 30), 1, 30, S_TEXT, T("Was soll weg?", "What should go?")); x += textbreite(1, 30, T("Was soll weg?", "What should go?")) + 24;
+        text(x, gl11(cy - 22, 44, 30), 1, 30, S_TEXT, T3("Was soll weg?", "What should go?", "Что удалить?")); x += textbreite(1, 30, T3("Was soll weg?", "What should go?", "Что удалить?")) + 24;
         x = warn_pillen11(x, cy);
         const char *pt = az_s(lv, "kurz");
         int pw = 24 + 34 + 12 + textbreite(1, 26, pt) + 24, px = BREITE - R11_X - pw;
@@ -665,7 +665,7 @@ static void az_schirm_liste(const cJSON *tv)
         symbol(SYM_HAKEN, px + 24, cy - 17, 34, gw ? (jbp ? S_GOLD : S_SYM) : S_GRAU2);
         text(px + 24 + 34 + 12, gl11(cy - 25, 50, 26), 1, 26, gw ? S_TEXT_W : S_GRAU, pt);
         /* 1.4: Optionen-Knopf neben der Auswahl-Pille wie in der App (app.c, NEU 1.3) */
-        const char *ot = T("Optionen", "Options");
+        const char *ot = T3("Optionen", "Options", "Настройки");
         int ow = 12 + 42 + 12 + textbreite(1, 26, ot) + 22, ox = px - 16 - ow;   /* 1.4: Zeichen im Ring wie die Taste in der Fußleiste */
         { flaeche f = { false, V1(0xFFFFFF, .07f), 0x3B4A63, 1, 1, 1, 0, 0 }; flaeche_zeichnen(ox, cy - 25, ow, 50, 25, &f); }
         knopf11(KN_OPT, ox + 12, cy, S_TEXT_W);   /* NEU 1.4 (da_Chris86 25.11.2026): dasselbe Zeichen wie unten in der Leiste */
@@ -735,7 +735,7 @@ static void az_schirm_liste(const cJSON *tv)
     if (az_al_py < 0) az_al_py = 0;
     for (int i = 0; i < nz; i++) if (z[i].y >= az_al_py) { az_al_py = z[i].y; break; }
     int erster = -1, letzter = -1;
-    if (nz == 0) text(ox, oy + 40, 0, 24, N_GRAU2, T("Nichts gefunden – hier ist alles sauber.", "Nothing found – all clean here."));
+    if (nz == 0) text(ox, oy + 40, 0, 24, N_GRAU2, T3("Nichts gefunden – hier ist alles sauber.", "Nothing found – all clean here.", "Ничего не найдено — здесь чисто."));
     for (int i = 0; i < nz; i++) {
         if (z[i].y < az_al_py || z[i].y + z[i].h > az_al_py + oh) continue;
         int ry = oy + z[i].y - az_al_py; const cJSON *b = cJSON_GetArrayItem(bls, z[i].b);
@@ -757,7 +757,7 @@ static void az_schirm_liste(const cJSON *tv)
     az_kasten(tv, kx, y0, kw, ph);
     bool auswahl = az_b(lv, "auswahl");
     {
-        const char *wt = T("Weiter zum Löschen", "Continue to delete");
+        const char *wt = T3("Weiter zum Löschen", "Continue to delete", "Перейти к удалению");
         int bw = 24 + 32 + 16 + textbreite(1, 26, wt) + 24, bh = 60, bx = BREITE - R11_X - bw, by = FUSS11_Y + 22 - bh / 2;
         if (auswahl) { leuchten(bx, by, bw, bh, 16, 20, S_BLAU, .45f); flaeche f = F_HAUPT11(); flaeche_zeichnen(bx, by, bw, bh, 16, &f); }
         else { flaeche f = F_NEBEN11(); flaeche_zeichnen(bx, by, bw, bh, 16, &f); }
@@ -769,9 +769,9 @@ static void az_schirm_liste(const cJSON *tv)
         int nt_mb = mb >= 0 && mb < nb ? cJSON_GetArraySize(az_o(cJSON_GetArrayItem(bls, mb), "t")) : 0;
         bool im_block = nb > 0 && mt >= 0, teile = nb > 0 && mt < 0 && nt_mb > 1;
         struct { int art; const char *k, *t; } tn[6] = {
-            { KN_X, NULL, T("Haken setzen", "Tick") }, { im_block ? -3 : teile ? -2 : 0, NULL, im_block ? T("Zurück zum Block", "Back to block") : teile ? T("Teile wählen", "Choose parts") : NULL },
-            { KN_DREIECK, NULL, T("Alle an/aus", "All on/off") },
-            { -1, "L1R1", T("Bereich", "Area") }, { -1, "L2R2", T("Seite", "Page") }, { KN_O, NULL, T("Zurück", "Back") } };
+            { KN_X, NULL, T3("Haken setzen", "Tick", "Отметить") }, { im_block ? -3 : teile ? -2 : 0, NULL, im_block ? T3("Zurück zum Block", "Back to block", "К группе") : teile ? T3("Teile wählen", "Choose parts", "Выбрать части") : NULL },
+            { KN_DREIECK, NULL, T3("Alle an/aus", "All on/off", "Выбрать/снять всё") },
+            { -1, "L1R1", T3("Bereich", "Area", "Раздел") }, { -1, "L2R2", T3("Seite", "Page", "Страница") }, { KN_O, NULL, T3("Zurück", "Back", "Назад") } };
         for (int i = 0; i < 6; i++) {
             if (!tn[i].t) continue;
             int kw2 = tn[i].art >= 0 || tn[i].art <= -2 ? 42 : 0;
@@ -814,7 +814,7 @@ static int az_bleibt_karte(int x, int y, int w, const cJSON *bl, bool zeichnen) 
     if (!zeichnen) return h;
     gruen11(x, y, w, h, 20);
     { int scx = x + 28 + 22, scy = y + 24 + 22; kreis(scx, scy, 26, farbmisch(S_GRUEN, S_HG, .22f)); ring(scx, scy, 25, 2, S_GRUEN); symbol(SYM_SCHILD_HAKEN, scx - 16, scy - 16, 32, S_GRUEN); }   /* 1.4 (PS5-Test 25.11.2026: Schild zu blass) */
-    text(x + 28 + 44 + 16, gl11(y + 24, 44, 32), 3, 32, S_TEXT_W, T("Bleibt unangetastet", "Stays untouched"));
+    text(x + 28 + 44 + 16, gl11(y + 24, 44, 32), 3, 32, S_TEXT_W, T3("Bleibt unangetastet", "Stays untouched", "Останется без изменений"));
     int yy = y + 24 + 44 + 16;
     for (int i = 0; i < n; i += 2) {
         int m = 1;
@@ -836,9 +836,9 @@ static int az_speicher_danach(int x, int y, int w, const cJSON *sd, bool zeichne
     if (max_h > 0 && h > max_h) { p = (max_h - 70) / n; if (p < 40) return 0; h = 70 + n * p; }
     if (!zeichnen) return h;
     karte11(x, y, w, h, 20);
-    text_gesperrt(x + 24, y + 20 + 24, 1, 24, S_GRAU2, T("SPEICHER DANACH", "STORAGE AFTERWARDS"), .14f);
+    text_gesperrt(x + 24, y + 20 + 24, 1, 24, S_GRAU2, T3("SPEICHER DANACH", "STORAGE AFTERWARDS", "ПАМЯТЬ ПОСЛЕ ОЧИСТКИ"), .14f);
     {
-        const char *l1 = T("bleibt", "stays"), *l2 = T("wird frei", "freed");
+        const char *l1 = T3("bleibt", "stays", "останется"), *l2 = T3("wird frei", "freed", "освободится");
         int lx = x + w - 24 - textbreite(0, 24, l2); text(lx, y + 20 + 24, 0, 24, S_GRAU, l2); rund(lx - 24, y + 20 + 7, 16, 16, 4, S_TUERKIS);
         lx -= 24 + 20 + textbreite(0, 24, l1); text(lx, y + 20 + 24, 0, 24, S_GRAU, l1); rund(lx - 24, y + 20 + 7, 16, 16, 4, S_GRAU3);
     }
