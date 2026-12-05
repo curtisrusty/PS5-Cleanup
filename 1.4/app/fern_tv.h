@@ -262,7 +262,7 @@ static void fd_komplett(cJSON *t)
     const char *jn = kopf_jb_name();
     fj_s(x, "bleibt", VERB(fa, T3("Laufwerkskopplung, Lizenzen und Konten, Systemsoftware", "Disc drive pairing, licenses and accounts, system software", "Привязка дисковода, лицензии и учётные записи, системное ПО"),
                        jn ? VERB(fa, T3(", Jailbreak ", ", jailbreak ", ", джейлбрейк "), jn) : "", T3(", der Bereich Jailbreak und alles auf dem USB-Laufwerk.", ", the jailbreak area and everything on the USB drive.", ", раздел джейлбрейка и все данные на USB-накопителе.")));
-    pthread_mutex_lock(&G.m); char ein[64]; snprintf(ein, sizeof ein, "%s", G.eingabe); pthread_mutex_unlock(&G.m);
+    pthread_mutex_lock(&G.m); char ein[64]; utf8_kopie(ein, sizeof ein, G.eingabe); pthread_mutex_unlock(&G.m);
     fj_s(x, "eingabe", ein); fj_b(x, "passt", eingabe_passt()); fj_s(x, "wort", T("LÖSCHEN", "DELETE"));
     fd_speicher_danach(x, weg);
 }

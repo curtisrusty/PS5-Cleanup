@@ -12,6 +12,9 @@
  * Fäden: Der Hauptfaden zeichnet und liest den Controller. Suchen/Löschen läuft im Arbeits-Faden
  * (wie Starte() in 1.0.5); Fragen aus dem Arbeits-Faden warten, bis der Nutzer geantwortet hat.
  */
+#if defined(VORSCHAU) && !defined(_GNU_SOURCE)
+#define _GNU_SOURCE
+#endif
 #include <SDL2/SDL.h>
 #include <pthread.h>
 #include <sched.h>     /* NEU 1.4: sched_yield (Zeichnen auf mehreren Kernen, stil_11.h) */
@@ -6082,7 +6085,7 @@ static void taste_komplett11(int t)
     else if (t == T_DREIECK) {
         if (!eingabe_passt()) tastatur_auf();
         else {
-            pthread_mutex_lock(&G.m); snprintf(KB.wort, sizeof KB.wort, "%s", G.eingabe); pthread_mutex_unlock(&G.m);
+            pthread_mutex_lock(&G.m); utf8_kopie(KB.wort, sizeof KB.wort, G.eingabe); pthread_mutex_unlock(&G.m);
             KB.auto_an = true; memcpy(KB.auto_leeren, KB.leeren, sizeof KB.leeren);
             kv_da = false; komplett_vorschau_holen(); KB.auto_voll = kv_voll;
             KB.auto_gezeigt = 0; for (int o = ORT_INTERN; o <= ORT_USB; o++) if (o == ORT_INTERN || KB.leeren[o]) KB.auto_gezeigt += kv_wahl[o].bytes;   /* 1.1 (Codex-Prüfung 345): Größen nicht alle bekannt - die Abschlussfrage wird gezeigt */
@@ -6216,7 +6219,7 @@ static void *upd_lade_faden(void *x)
         else {   /* NEU 1.1 (PS5-Test 15.11.2026): der wirkliche Name (auch _2 ..) und ob sie schon da lag */
             ziel = VERB(a, wo, g2[0] ? VERB(a, " (", g2, ")") : "");
             UPD.schon_da = da;
-            const char *sl = strrchr(wo, '/'); snprintf(UPD.datei, sizeof UPD.datei, "%s", sl ? sl + 1 : wo);
+            const char *sl = strrchr(wo, '/'); utf8_kopie(UPD.datei, sizeof UPD.datei, sl ? sl + 1 : wo);
             /* NEU 1.3: ehrlich sagen, was mit der alten Version ist - "gelöscht" nur, wenn das Löschen wirklich geklappt hat */
             if (weg) snprintf(UPD.altinfo, sizeof UPD.altinfo, T(" Die alte Version ist gelöscht: %s.", " The old version has been deleted: %s."), alt);
             else if (alt[0] && strcmp(alt, wo)) snprintf(UPD.altinfo, sizeof UPD.altinfo, T(" Die alte Version bleibt daneben: %s.", " The old version stays next to it: %s."), alt);
@@ -7863,7 +7866,7 @@ static int programm(void)
             if (mess_taste_ab) { mess_dazu(&MW_TASTE, mess_b - mess_taste_ab, 100); mess_taste_ab = 0; }
             if (!mess_erstes_bild) {
                 mess_erstes_bild = true; char z[160];
-                snprintf(z, sizeof z, T("Zeit: Start bis erstes Bild %llu ms", "Time: start to first frame %llu ms"), (unsigned long long)(mess_b - mess_start));
+                snprintf(z, sizeof z, T3("Zeit: Start bis erstes Bild %llu ms", "Time: start to first frame %llu ms", "Время до первого кадра: %llu мс"), (unsigned long long)(mess_b - mess_start));
                 ui_log(NULL, z);
             }
         }

@@ -442,7 +442,7 @@ static void start_vorher11(int y, int h)
     gold11(rx + 32, gy, rw - 64, 72, 14, 1);
     symbol(SYM_WARNUNG, rx + 32 + 18, gy + 22, 28, S_GOLD);
     text(rx + 32 + 60, gy + 30, 1, 24, S_GOLD_T, kuerzen(1, 24, T3("Vorher alle Programme schließen, die weg sollen.", "First close all programs you want to remove.", "Сначала закройте все программы, которые хотите удалить."), rw - 64 - 80));
-    text(rx + 32 + 60, gy + 58, 0, 22, S_TEXT2, kuerzen(0, 22, T3("Am sichersten: PS5 neu starten und nur Jailbreak und PS5 Cleanup laden.", "Safest: restart the PS5 and load only the jailbreak and PS5 Cleanup.", "Безопаснее всего перезапустить PS5 и запустить только джейлбрейк и PS5 Cleanup."), rw - 64 - 80));
+    text(rx + 32 + 60, gy + 58, 0, 22, S_TEXT2, kuerzen(0, 22, T3("Am sichersten: PS5 neu starten und nur Jailbreak und PS5 Cleanup laden.", "Safest: restart the PS5 and load only the jailbreak and PS5 Cleanup.", "Перезапустите PS5. Запустите только джейлбрейк и PS5 Cleanup."), rw - 64 - 80));
 }
 static Uint32 suche_seit11;   /* wann das Nachschauen begann (für "noch etwa …") */
 /* NEU 1.1 (da_Chris86 16.11.2026: "Das soll schon der Echtzeit entsprechen"): Prozent beim Nachschauen. Die Sicherheitsprüfung (Schritt 0)
