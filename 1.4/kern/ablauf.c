@@ -551,13 +551,13 @@ static void loesche_jetzt(ablauf *a)
             /* NEU 1.0.10 (PS5-Test 13.11.2026 11:56, Hitman: alles blieb unverändert, trotzdem kam "Löschung abgeschlossen - PS5 Cleanup jetzt
              * auch entfernen?"): bei der Auswahl bleibt PS5 Cleanup ohne Frage, wenn etwas Gewähltes unverändert oder nur teilweise entfernt
              * blieb - es wird vielleicht noch gebraucht. Die vollständige Bereinigung bleibt wie entschieden (28.10.: geht ohne Frage mit). */
-            selbst_text = T("PS5 Cleanup bleibt, weil nicht alles Gewählte entfernt wurde (Grund steht oben) – so kannst du es nochmal versuchen.",
-                            "PS5 Cleanup stays because not everything selected was removed (reason above) – so you can try again.");
+            selbst_text = T3("PS5 Cleanup bleibt, weil nicht alles Gewählte entfernt wurde (Grund steht oben) – so kannst du es nochmal versuchen.",
+                            "PS5 Cleanup stays because not everything selected was removed (reason above) – so you can try again.", "PS5 Cleanup останется, поскольку не всё выбранное удалено (причина указана выше). Вы сможете повторить попытку.");
             logz(a, selbst_text);
         } else {
             bool weg = a->selbst_modus == 1
-                || frage_wahl(a, T("Löschung abgeschlossen.\n\nPS5 Cleanup jetzt auch entfernen (Programm, eigene Daten und Kachel)?\n\nBEHALTEN: PS5 Cleanup bleibt für die nächste Bereinigung.\n\nENTFERNEN: PS5 Cleanup löscht sich jetzt selbst.",
-                                     "Deletion finished.\n\nRemove PS5 Cleanup too now (program, its data and tile)?\n\nKEEP: PS5 Cleanup stays for the next cleanup.\n\nREMOVE: PS5 Cleanup deletes itself now."),
+                || frage_wahl(a, T3("Löschung abgeschlossen.\n\nPS5 Cleanup jetzt auch entfernen (Programm, eigene Daten und Kachel)?\n\nBEHALTEN: PS5 Cleanup bleibt für die nächste Bereinigung.\n\nENTFERNEN: PS5 Cleanup löscht sich jetzt selbst.",
+                                     "Deletion finished.\n\nRemove PS5 Cleanup too now (program, its data and tile)?\n\nKEEP: PS5 Cleanup stays for the next cleanup.\n\nREMOVE: PS5 Cleanup deletes itself now.", "Удаление завершено.\n\nУдалить также PS5 Cleanup (программу, её данные и плитку)?\n\nОСТАВИТЬ: PS5 Cleanup останется для следующей очистки.\n\nУДАЛИТЬ: PS5 Cleanup удалит себя."),
                               "PS5 Cleanup", T3("Behalten", "Keep", "Оставить"), T3("Entfernen", "Remove", "Удалить"));
             if (weg) {
                 logz(a, T3("Entferne PS5 Cleanup selbst ...", "Removing PS5 Cleanup itself ...", "Удаление самого PS5 Cleanup ..."));
@@ -576,11 +576,11 @@ static void loesche_jetzt(ablauf *a)
                 /* NEU 1.0.6 (da_Chris86 29.10.2026 23:08): Kachel + Startordner entfernt der Hintergrundteil nach dem Beenden -
                  * "vollständig entfernt" meldet erst er, nachdem er es geprüft hat (Benachrichtigung + Kernel-Protokoll) */
                 if (f == 0 && KN->SELBST_UEBERGEBEN)
-                    selbst_text = T("PS5 Cleanup hat seine Dateien entfernt. Die Kachel wird entfernt, gleich nachdem du ✕ oder ○ gedrückt hast – danach kommt eine Benachrichtigung.",
-                                    "PS5 Cleanup has removed its files. The tile is removed right after you press ✕ or ○ – a notification follows.");   /* da_Chris86 30.10.2026 09:07 */
+                    selbst_text = T3("PS5 Cleanup hat seine Dateien entfernt. Die Kachel wird entfernt, gleich nachdem du ✕ oder ○ gedrückt hast – danach kommt eine Benachrichtigung.",
+                                    "PS5 Cleanup has removed its files. The tile is removed right after you press ✕ or ○ – a notification follows.", "PS5 Cleanup удалил свои файлы. Плитка будет удалена после нажатия ✕ или ○, затем появится уведомление.");   /* da_Chris86 30.10.2026 09:07 */
                 if (f == 0 && sl_enthaelt(&KN->GEISTER, "PS5 Cleanup"))
-                    selbst_text = ((KN->simulation ? T("PS5 Cleanup würde seine Dateien entfernen – die eigene Kachel bliebe im Menü sichtbar.", "PS5 Cleanup would remove its files – its tile would stay visible in the menu.")
-                                                                         : T("PS5 Cleanup hat seine Dateien entfernt – die eigene Kachel bleibt im Menü sichtbar.", "PS5 Cleanup has removed its files – its tile stays visible in the menu.")));
+                    selbst_text = ((KN->simulation ? T3("PS5 Cleanup würde seine Dateien entfernen – die eigene Kachel bliebe im Menü sichtbar.", "PS5 Cleanup would remove its files – its tile would stay visible in the menu.", "PS5 Cleanup удалил бы свои файлы, но плитка осталась бы в меню.")
+                                                                         : T3("PS5 Cleanup hat seine Dateien entfernt – die eigene Kachel bleibt im Menü sichtbar.", "PS5 Cleanup has removed its files – its tile stays visible in the menu.", "PS5 Cleanup удалил свои файлы, но плитка остаётся в меню.")));
                 logz(a, selbst_text);
             }
         }
@@ -591,8 +591,8 @@ static void loesche_jetzt(ablauf *a)
         erg.Fehler = 1;
         strcpy(KN->RM_SCHRITT, "datei"); strcpy(KN->RM_CODE, "g-rechte");
         kern_rm_fehler_dazu(KN, "datei", "sonst");
-        logz(a, T("SICHERHEITSSTOPP: Nach dem Wechsel auf den Benutzer eines Programms bekam PS5 Cleanup seine Rechte nicht zurück. Bitte PS5 Cleanup beenden und neu starten.",
-                  "SAFETY STOP: after switching to an app's user, PS5 Cleanup did not get its rights back. Please close PS5 Cleanup and start it again."));
+        logz(a, T3("SICHERHEITSSTOPP: Nach dem Wechsel auf den Benutzer eines Programms bekam PS5 Cleanup seine Rechte nicht zurück. Bitte PS5 Cleanup beenden und neu starten.",
+                  "SAFETY STOP: after switching to an app's user, PS5 Cleanup did not get its rights back. Please close PS5 Cleanup and start it again.", "ЗАЩИТНАЯ ОСТАНОВКА: после переключения на пользователя приложения PS5 Cleanup не восстановил свои права. Закройте PS5 Cleanup и запустите снова."));
     }
     logz(a, "");
     const char *kopf, *kopf_meldung, *frei;
@@ -612,9 +612,9 @@ static void loesche_jetzt(ablauf *a)
     }
     /* NEU 1.0.6 (da_Chris86 28.10.2026): Ein Eintrag, dessen Kachel Sony nicht entfernt hat, gilt nicht als ganz entfernt */
     if (erg.Teilweise > 0 && erg.Fehler == 0) {
-        const char *tw = VERB(AR, zahl(AR, erg.Teilweise), erg.Teilweise == 1 ? T(" Eintrag wurde nur teilweise entfernt", " entry was only partly removed")
-                                                                            : T(" Einträge wurden nur teilweise entfernt", " entries were only partly removed"),
-                              (T(" – was übrig ist, steht im Protokoll.", " – the log shows what is left.")));   /* PS5-Test 03.11.2026: nicht immer eine Kachel */
+        const char *tw = VERB(AR, zahl(AR, erg.Teilweise), erg.Teilweise == 1 ? T3(" Eintrag wurde nur teilweise entfernt", " entry was only partly removed", " — элемент удалён лишь частично")
+                                                                            : T3(" Einträge wurden nur teilweise entfernt", " entries were only partly removed", " — количество частично удалённых элементов"),
+                              (T3(" – was übrig ist, steht im Protokoll.", " – the log shows what is left.", " — оставшиеся данные указаны в журнале.")));   /* PS5-Test 03.11.2026: nicht immer eine Kachel */
         if (KN->simulation) kopf = kopf_meldung = VERB(AR, T3("SIMULATION fertig – es wurde NICHTS gelöscht. ", "SIMULATION done – NOTHING was deleted. ", "СИМУЛЯЦИЯ завершена — НИЧЕГО не удалено. "), T3("Beim echten Löschen: ", "Real deleting: ", "При реальном удалении: "), tw);
         else kopf = kopf_meldung = VERB(AR, T3("Fertig – aber ", "Done – but ", "Завершено, но "), tw);
     }
@@ -635,11 +635,11 @@ static void loesche_jetzt(ablauf *a)
                                        T3(" (siehe unten).", " (see below).", " (см. ниже)."));
         else
             kopf = kopf_meldung = VERB(AR, T3("Fertig – aber ", "Done – but ", "Завершено, но "), z,
-                                       eins ? T(" Eintrag ließ sich nicht ganz entfernen", " entry could not be fully removed") : T(" Einträge ließen sich nicht ganz entfernen", " entries could not be fully removed"),
+                                       eins ? T3(" Eintrag ließ sich nicht ganz entfernen", " entry could not be fully removed", " — элемент не удалось полностью удалить") : T3(" Einträge ließen sich nicht ganz entfernen", " entries could not be fully removed", " — количество элементов, не удалённых полностью"),
                                        T3(" (siehe unten).", " (see below).", " (см. ниже)."));
     }
     if (erg.Angehalten && erg.Rest == 0) {   /* Codex-Prüfung 75: angehalten erst beim letzten Eintrag - gelöscht ist alles, nur der Schluss fehlt */
-        const char *fz = erg.Fehler ? VERB(AR, T(", dazu ", ", plus "), zahl(AR, erg.Fehler), T(" Fehler", " error(s)")) : "";
+        const char *fz = erg.Fehler ? VERB(AR, T3(", dazu ", ", plus ", ", дополнительно: "), zahl(AR, erg.Fehler), T3(" Fehler", " error(s)", " (число ошибок)")) : "";
         if (KN->simulation) kopf = kopf_meldung = T3("SIMULATION angehalten – es wurde NICHTS gelöscht. Es war schon der letzte Eintrag.", "SIMULATION stopped – NOTHING was deleted. It was already the last entry.", "СИМУЛЯЦИЯ остановлена — НИЧЕГО не удалено. Это был последний элемент.");
         else {
             kopf = VERB(AR, T3("Angehalten – es war schon der letzte Eintrag", "Stopped – it was already the last entry", "Остановлено — это был последний элемент"), fz, T3(" (siehe oben).", " (see above).", " (см. выше)."));
@@ -647,12 +647,12 @@ static void loesche_jetzt(ablauf *a)
         }
     } else if (erg.Angehalten) {   /* NEU 1.0.8 (3.4): ehrlich sagen, dass nicht alles gelöscht ist */
         const char *rest = VERB(AR, zahl(AR, erg.Rest), erg.Rest == 1 ? T(" Eintrag wurde", " entry was") : T(" Einträge wurden", " entries were"));
-        if (KN->simulation) kopf = kopf_meldung = VERB(AR, T("SIMULATION angehalten – es wurde NICHTS gelöscht. ", "SIMULATION stopped – NOTHING was deleted. "), rest, T(" nicht mehr geprüft.", " not checked any more."));
+        if (KN->simulation) kopf = kopf_meldung = VERB(AR, T3("SIMULATION angehalten – es wurde NICHTS gelöscht. ", "SIMULATION stopped – NOTHING was deleted. ", "СИМУЛЯЦИЯ остановлена — НИЧЕГО не удалено. "), rest, T(" nicht mehr geprüft.", " not checked any more."));
         else {
-            kopf = VERB(AR, T("Angehalten – ", "Stopped – "), rest, T(" nicht gelöscht", " not deleted"),
-                        erg.Fehler ? VERB(AR, T(", dazu ", ", plus "), zahl(AR, erg.Fehler), T(" Fehler", " error(s)")) : "", T3(" (siehe oben).", " (see above).", " (см. выше)."));
-            kopf_meldung = VERB(AR, T("Angehalten – ", "Stopped – "), rest, T(" nicht gelöscht", " not deleted"),
-                                erg.Fehler ? VERB(AR, T(", dazu ", ", plus "), zahl(AR, erg.Fehler), T(" Fehler", " error(s)")) : "", T3(" (siehe Protokoll).", " (see log).", " (см. журнал)."));
+            kopf = VERB(AR, T3("Angehalten – ", "Stopped – ", "Остановлено — "), rest, T(" nicht gelöscht", " not deleted"),
+                        erg.Fehler ? VERB(AR, T3(", dazu ", ", plus ", ", дополнительно: "), zahl(AR, erg.Fehler), T3(" Fehler", " error(s)", " (число ошибок)")) : "", T3(" (siehe oben).", " (see above).", " (см. выше)."));
+            kopf_meldung = VERB(AR, T3("Angehalten – ", "Stopped – ", "Остановлено — "), rest, T(" nicht gelöscht", " not deleted"),
+                                erg.Fehler ? VERB(AR, T3(", dazu ", ", plus ", ", дополнительно: "), zahl(AR, erg.Fehler), T3(" Fehler", " error(s)", " (число ошибок)")) : "", T3(" (siehe Protokoll).", " (see log).", " (см. журнал)."));
         }
     }
     logz(a, kopf);
@@ -661,8 +661,8 @@ static void loesche_jetzt(ablauf *a)
      * Datenbanken stehen immer dabei, auch wenn dabei kein Platz frei wurde */
     if (!KN->simulation && (KN->AUS_SPIELSTAND > 0 || KN->AUS_KACHELDB > 0)) {
         const char *t = T3("Außerdem geändert:", "Also changed:", "Также изменено:");
-        if (KN->AUS_SPIELSTAND > 0) t = VERB(AR, t, " ", zahl(AR, KN->AUS_SPIELSTAND), T(" Spielstand-Gruppe(n) aus Sonys Spielstand-Liste ausgetragen", " saved data group(s) removed from Sony's saved data list"));
-        if (KN->AUS_KACHELDB > 0) t = VERB(AR, t, KN->AUS_SPIELSTAND > 0 ? "," : "", " ", zahl(AR, KN->AUS_KACHELDB), T(" Kachel(n) aus Sonys Datenbank ausgetragen", " tile(s) removed from Sony's database"));
+        if (KN->AUS_SPIELSTAND > 0) t = VERB(AR, t, " ", zahl(AR, KN->AUS_SPIELSTAND), T3(" Spielstand-Gruppe(n) aus Sonys Spielstand-Liste ausgetragen", " saved data group(s) removed from Sony's saved data list", " — число групп сохранений, исключённых из списка Sony"));
+        if (KN->AUS_KACHELDB > 0) t = VERB(AR, t, KN->AUS_SPIELSTAND > 0 ? "," : "", " ", zahl(AR, KN->AUS_KACHELDB), T3(" Kachel(n) aus Sonys Datenbank ausgetragen", " tile(s) removed from Sony's database", " — число плиток, исключённых из базы данных Sony"));
         logz(a, VERB(AR, t, T3(" (siehe Protokoll).", " (see log).", " (см. журнал).")));
     }
     logz(a, kern_kopplungs_text(KN));
@@ -672,8 +672,8 @@ static void loesche_jetzt(ablauf *a)
     {   /* NEU 1.0.7 (da_Chris86 31.10.2026 19:56): was bleibt, benennen - Neuaufbau nicht empfehlen, PS4-Folgen nennen */
         const char *rt = kern_rest_text(KN, AR);
         if (rt[0]) { sliste z = r_split(AR, rt, "\n"); for (int i = 0; i < z.n; i++) logz(a, z.e[i]); }
-        if (KN->PS4_GESCHUETZT > 0) logz(a, VERB(AR, zahl(AR, KN->PS4_GESCHUETZT), T(" Einträge hat der PS4-Schutz zurückgehalten – sie gehören zu installierten PS4-Spielen, die nicht gewählt waren.",
-                                                                              " entries were held back by the PS4 protection – they belong to installed PS4 games that were not selected.")));
+        if (KN->PS4_GESCHUETZT > 0) logz(a, VERB(AR, zahl(AR, KN->PS4_GESCHUETZT), T3(" Einträge hat der PS4-Schutz zurückgehalten – sie gehören zu installierten PS4-Spielen, die nicht gewählt waren.",
+                                                                              " entries were held back by the PS4 protection – they belong to installed PS4 games that were not selected.", " — число элементов, сохранённых защитой PS4: они относятся к установленным играм PS4, которые не были выбраны.")));
     }
     a->rm_gewaehlt = rm_n; a->rm_fehler = erg.Fehler; a->rm_teilweise = erg.Teilweise; a->rm_geschuetzt = erg.Geschuetzt; a->rm_unveraendert = erg.Unveraendert; a->rm_abgebrochen = rm_ab || erg.Angehalten; a->rm_da = true;   /* NEU 1.0.7: QR-Rückmeldung */
     a->rm_frei = erg.Frei;   /* NEU 1.0.8 (4.5): "X frei geräumt" */
@@ -681,7 +681,7 @@ static void loesche_jetzt(ablauf *a)
     /* neu nachschauen, damit die Liste stimmt. Klappt das nicht, keine alte Liste stehen lassen. */
     if (KN->simulation && a->neue_verbindung) {
         zugriff *z = a->neue_verbindung(a->verbindung_ctx);
-        if (z) { kern_verbinden(KN, z); logz(a, T("SIMULATION: Die Liste zeigt wieder den echten Stand – es wurde nichts gelöscht.", "SIMULATION: the list shows the real state again – nothing was deleted.")); }
+        if (z) { kern_verbinden(KN, z); logz(a, T3("SIMULATION: Die Liste zeigt wieder den echten Stand – es wurde nichts gelöscht.", "SIMULATION: the list shows the real state again – nothing was deleted.", "СИМУЛЯЦИЯ: список снова отражает фактическое состояние — ничего не удалено.")); }
     }
     /* NEU 1.0.10 (PS5-Test 13.11.2026 16:55, da_Chris86: "immer wenn ich auf Beenden drücke, kommt: Schaue nach, was übrig ist"): wurde am
      * Ende "Beenden" gewählt, endet die Oberfläche gleich danach - das neue Nachschauen (über eine Minute) entfällt, die Liste gilt als leer */
@@ -924,9 +924,9 @@ void ablauf_suchen(ablauf *a, const char *modell, const char *firmware)
 /* NEU 1.0.7: Text der Sicherheitsbremse (Speicher knapp) */
 static void bremse_melden(ablauf *a)
 {
-    logz(a, VERB(AR, T("SICHERHEITSSTOPP: Der Arbeitsspeicher der PS5 wird knapp (", "SAFETY STOP: The PS5 is running low on memory ("), (const char *)zugriff_speicher_grund,
-                 T("). PS5 Cleanup hat angehalten, damit die Konsole nicht einfriert. Bitte PS5 Cleanup beenden (○ halten), die PS5 neu starten und es dann nochmal versuchen.",
-                   "). PS5 Cleanup has stopped so the console does not freeze. Please quit PS5 Cleanup (hold ○), restart the PS5 and then try again.")));
+    logz(a, VERB(AR, T3("SICHERHEITSSTOPP: Der Arbeitsspeicher der PS5 wird knapp (", "SAFETY STOP: The PS5 is running low on memory (", "ЗАЩИТНАЯ ОСТАНОВКА: на PS5 заканчивается оперативная память ("), (const char *)zugriff_speicher_grund,
+                 T3("). PS5 Cleanup hat angehalten, damit die Konsole nicht einfriert. Bitte PS5 Cleanup beenden (○ halten), die PS5 neu starten und es dann nochmal versuchen.",
+                   "). PS5 Cleanup has stopped so the console does not freeze. Please quit PS5 Cleanup (hold ○), restart the PS5 and then try again.", "). PS5 Cleanup остановлен во избежание зависания консоли. Выйдите из PS5 Cleanup (удерживайте ○), перезапустите PS5 и повторите попытку.")));
 }
 void ablauf_starte(ablauf *a, void (*fn)(void *), void *arg)
 {
