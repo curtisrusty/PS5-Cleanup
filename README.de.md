@@ -2,7 +2,7 @@
 
 <img src="bilder/1.4/banner.jpg" width="100%" alt="PS5 Cleanup – Clean up your PS5, no reinstall, no reset">
 
-🇬🇧 [English](README.md) · 🇩🇪 **Deutsch**
+🇬🇧 [English](README.md) · 🇩🇪 **Deutsch** · 🇷🇺 [Русский](README.ru.md)
 
 **Deine PS5 aufräumen wie frisch eingerichtet – ohne Neuinstallation, ohne Zurücksetzen.**
 
