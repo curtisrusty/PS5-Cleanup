@@ -422,7 +422,7 @@ static void start_vorher11(int y, int h)
     int lw = 620, rx = R11_X + lw + 24, rw = BREITE - R11_X - rx;
     karte11(R11_X, y, lw, h, 20);
     text(R11_X + 32, y + 32 + 40, 3, 40, S_TEXT_W, T3("Bereit zum Nachschauen", "Ready to scan", "Готово к сканированию"));
-    int ah = absatz_max(R11_X + 32, y + 32 + 40 + 44, 0, 26, S_TEXT2, T3("PS5 Cleanup schaut nach, was auf deiner PS5 liegt. Dabei wird nur gelesen – nichts wird verändert.", "PS5 Cleanup looks at what is on your PS5. It only reads – nothing is changed.", "PS5 Cleanup проверяет содержимое PS5. Только чтение — ничего не изменяется."), lw - 64, 36, 3);
+    int ah = absatz_max(R11_X + 32, y + 32 + 40 + 44, 0, 26, S_TEXT2, T3("PS5 Cleanup schaut nach, was auf deiner PS5 liegt. Dabei wird nur gelesen – nichts wird verändert.", "PS5 Cleanup looks at what is on your PS5. It only reads – nothing is changed.", "PS5 Cleanup проверяет содержимое PS5. Только чтение - ничего не изменяется."), lw - 64, 36, 3);
     { int oben = y + 32 + 40 + 44 + ah - 6, by = y + h - 32 - 76; start_neu11(R11_X + 32, oben, lw - 64, by - 24 - oben); }   /* NEU 1.3 */
     { int by = y + h - 32 - 76; leuchten(R11_X + 32, by, lw - 64, 76, 18, 20, S_BLAU, .45f); flaeche f = F_HAUPT11(); flaeche_zeichnen(R11_X + 32, by, lw - 64, 76, 18, &f);
       const char *t = T3("Nachschauen", "Scan", "Сканировать"); int tw = textbreite(3, 30, t), gx = R11_X + 32 + (lw - 64 - (42 + 14 + tw)) / 2;
@@ -503,7 +503,7 @@ static void start_suche11(int y, int h)
         int gh = 96, gy = y + h - 32 - gh;
         gruen11(R11_X + 32, gy, lw - 64, gh, 14);
         symbol(SYM_SCHILD_HAKEN, R11_X + 32 + 20, gy + gh / 2 - 14, 28, S_GRUEN);
-        zeilen z = umbrechen(0, 26, T3("Es wird nur nachgeschaut – nichts wird verändert.", "Only looking – nothing is changed.", "Только проверка — ничего не изменяется."), lw - 64 - 20 - 28 - 16 - 16);
+        zeilen z = umbrechen(0, 26, T3("Es wird nur nachgeschaut – nichts wird verändert.", "Only looking – nothing is changed.", "Только проверка - ничего не изменяется."), lw - 64 - 20 - 28 - 16 - 16);
         for (int i = 0; i < z.n && i < 2; i++) text(R11_X + 32 + 20 + 28 + 16, gy + gh / 2 - (z.n - 1) * 17 + 9 + i * 34, 0, 26, S_TEXT, z.z[i]);
     }
     /* rechts: Laufwerke */
@@ -600,7 +600,7 @@ static void schirm_start11(void)
         start_nachher11(y, h);
         int ww = (BREITE - 2 * R11_X - 24) / 2;
         weg11(R11_X, wy, ww, wh, true, KN_X, T3("Selbst auswählen", "Choose yourself", "Выбрать вручную"), T3("Du hakst an, was weg soll. Nichts ist vorher angehakt.", "You tick what should go. Nothing is ticked beforehand.", "Отметьте, что нужно удалить. Изначально ничего не отмечено."));
-        weg11(R11_X + ww + 24, wy, ww, wh, false, KN_DREIECK, T3("Alles bereinigen", "Clean up everything", "Полная очистка"), T3("Alles auf einmal – wie frisch eingerichtet, ohne Reset. Geschütztes bleibt.", "Everything at once – like freshly set up, without a reset. Protected data stays.", "Всё сразу — как после первоначальной настройки, без сброса. Защищённые данные сохраняются."));
+        weg11(R11_X + ww + 24, wy, ww, wh, false, KN_DREIECK, T3("Alles bereinigen", "Clean up everything", "Полная очистка"), T3("Alles auf einmal – wie frisch eingerichtet, ohne Reset. Geschütztes bleibt.", "Everything at once – like freshly set up, without a reset. Protected data stays.", "Всё сразу - как после первоначальной настройки, без сброса. Защищённые данные сохраняются."));
         /* NEU 1.1 (da_Chris86 16.11.2026 17:58): ✕ und △ stehen schon als große Knöpfe darüber - die Leiste bietet, was sonst nur in den
          * Optionen steht: □ Sprache (schaut danach neu nach), R1 Nochmal nachschauen. Den Testmodus bewusst nicht auf eine Taste (ein
          * versehentlicher Druck schaltete den Schutz aus) */
@@ -642,7 +642,7 @@ static void deinst_zeilen11(int x, int y, int w, int h)
     int g = 12, rh = (h - 3 * g) / 4; if (rh > 104) rh = 104;
     zeile11(x, y, w, rh, SYM_HAKEN, S_GRUEN, T3("Eigene Daten", "Its own data", "Собственные данные"), T3("sind schon entfernt", "are already removed", "уже удалены"));
     zeile11(x, y + (rh + g), w, rh, SYM_INFO, S_TEXT2, T3("Programm, App und Kachel", "Program, app and tile", "Программа, приложение и плитка"), T3("gehen weg, sobald du beendest oder neu startest", "go away as soon as you quit or restart", "исчезнут после выхода или перезапуска"));
-    zeile11(x, y + 2 * (rh + g), w, rh, SYM_INFO, S_TEXT2, T3("Protokolle auf der Konsole", "Logs on the console", "Журналы на консоли"), T3("werden mit entfernt – auf einem USB-Laufwerk bleiben sie", "are removed too – on a USB drive they stay", "также удаляются — на USB-накопителе сохраняются"));
+    zeile11(x, y + 2 * (rh + g), w, rh, SYM_INFO, S_TEXT2, T3("Protokolle auf der Konsole", "Logs on the console", "Журналы на консоли"), T3("werden mit entfernt – auf einem USB-Laufwerk bleiben sie", "are removed too – on a USB drive they stay", "также удаляются - на USB-накопителе сохраняются"));
     zeile11(x, y + 3 * (rh + g), w, rh, SYM_SCHILD_HAKEN, S_GRUEN, T3("Deine Spiele, Spielstände und Daten", "Your games, saves and data", "Ваши игры, сохранения и данные"), T3("bleiben, wie sie sind", "stay as they are", "остаются без изменений"));
 }
 /* NEU 1.4: rechts daneben - was die beiden Knöpfe bewirken (statt die Überschrift zu wiederholen) */
@@ -652,6 +652,6 @@ static void deinst_info11(int x, int y, int w, int h)
     int cx = x + 24 + 32; ring(cx, y + h / 2, 31, 2, S_TEXT2); symbol(SYM_INFO, cx - 18, y + h / 2 - 18, 36, S_TEXT_W);
     int tx = cx + 32 + 24, tb = x + w - 24 - tx;
     text(tx, y + 52, 3, 28, S_TEXT_W, T3("Neu starten oder Beenden?", "Restart or quit?", "Перезапустить или выйти?"));
-    zeilen z = umbrechen(0, 24, T3("Neu starten lädt alles frisch – den Jailbreak danach neu laden. Beenden lässt den Jailbreak geladen.", "Restart loads everything fresh – load the jailbreak again afterwards. Quit keeps the jailbreak loaded.", "Перезапуск заново загружает систему — затем снова запустите джейлбрейк. При выходе джейлбрейк остаётся активным."), tb);
+    zeilen z = umbrechen(0, 24, T3("Neu starten lädt alles frisch – den Jailbreak danach neu laden. Beenden lässt den Jailbreak geladen.", "Restart loads everything fresh – load the jailbreak again afterwards. Quit keeps the jailbreak loaded.", "Перезапуск заново загружает систему - затем снова запустите джейлбрейк. При выходе джейлбрейк остаётся активным."), tb);
     for (int i = 0; i < z.n && i < 4; i++) text(tx, y + 94 + i * 34, 0, 24, S_TEXT2, z.z[i]);
 }

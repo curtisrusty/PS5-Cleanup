@@ -154,14 +154,14 @@ bool kern_ps4_geschuetzt(kern *k, const char *p, const char **grund)
             for (int j = 0; j < s->lizenzen.n && !drin; j++) if (txt_beginnt(VERB(A, "/user/license/", s->lizenzen.e[j]), vor)) drin = true;
             if (drin) {
                 *grund = VERB(A, T3("enthält das installierte PS4-Spiel ", "contains the installed PS4 game ", "содержит установленную игру PS4 "), s->name, " (", s->id, ", ", kern_ps4_ort_text(s->ort),
-                              T3(") – das Spiel selbst ist nicht gewählt", ") – the game itself is not selected", ") — сама игра не выбрана"));
+                              T3(") – das Spiel selbst ist nicht gewählt", ") – the game itself is not selected", ") - сама игра не выбрана"));
                 return true;
             }
         }
         if (k->PS4_UNKLAR) {
             static const char *const ORTE_PS4[] = { "/user/app/", "/user/patch/", "/user/addcont/", "/user/license/", "/user/appmeta/", M2 "/user/app/", USB_ERW "/user/app/", NULL };
             for (int j = 0; ORTE_PS4[j]; j++) if (txt_beginnt(ORTE_PS4[j], vor)) {
-                *grund = T3("enthält Ordner der PS4-Spiele – die PS4-Spiele ließen sich nicht erfassen, darum bleibt es", "contains folders of the PS4 games – the PS4 games could not be listed, so it stays", "содержит папки игр PS4 — не удалось получить список игр PS4, поэтому данные сохраняются");
+                *grund = T3("enthält Ordner der PS4-Spiele – die PS4-Spiele ließen sich nicht erfassen, darum bleibt es", "contains folders of the PS4 games – the PS4 games could not be listed, so it stays", "содержит папки игр PS4 - не удалось получить список игр PS4, поэтому данные сохраняются");
                 return true;
             }
         }
@@ -181,12 +181,12 @@ bool kern_ps4_geschuetzt(kern *k, const char *p, const char **grund)
         for (int i = 0; i < k->PS4_WEG.n; i++) { htreffer t = h_mt(A, k->PS4_WEG.e[i].k, "\\|(CUSA\\d{5})$"); if (t.ok && !strcmp(t.gr[1], id) && (!basis || txt_beginnt(k->PS4_WEG.e[i].k, VERB(A, basis, "|")))) gewaehlt = true; }
         if (gewaehlt) return false;
         *grund = VERB(A, T3("könnte zu einem installierten PS4-Spiel gehören (", "might belong to an installed PS4 game (", "может относиться к установленной игре PS4 ("), id,
-                      T3(") – die PS4-Spiele ließen sich nicht erfassen, darum bleibt es", ") – the PS4 games could not be listed, so it stays", ") — не удалось получить список игр PS4, поэтому данные сохраняются"));
+                      T3(") – die PS4-Spiele ließen sich nicht erfassen, darum bleibt es", ") – the PS4 games could not be listed, so it stays", ") - не удалось получить список игр PS4, поэтому данные сохраняются"));
         return true;
     }
     if (!installiert || alle_weg) return false;
     *grund = VERB(A, T3("gehört zum installierten PS4-Spiel ", "belongs to the installed PS4 game ", "относится к установленной игре PS4 "), wer->name, " (", wer->id, ", ", kern_ps4_ort_text(wer->ort),
-                  T3(") – das Spiel selbst ist nicht gewählt", ") – the game itself is not selected", ") — сама игра не выбрана"));
+                  T3(") – das Spiel selbst ist nicht gewählt", ") – the game itself is not selected", ") - сама игра не выбрана"));
     return true;
 }
 
@@ -196,14 +196,14 @@ const char *kern_ps4_zeile(arena *a, const ps4_spiel *s)
     if (s->unklar) z = VERB(a, z, T3("Inhalt nicht eindeutig (gilt als installiert)", "contents unclear (treated as installed)", "содержимое не определено (считается установленным)"));
     else if (s->app_da) z = VERB(a, z, kern_groesse_text(a, s->app_bytes));
     else if (s->p4m) z = VERB(a, z, T3("nur leerer Ordner – über ps4mount eingebunden, aber nicht eingehängt (ps4mount läuft nicht; die Daten sind nicht verloren)",
-                                     "empty folder only – set up via ps4mount but not mounted (ps4mount is not running; the data is not lost)", "только пустая папка — настроена через ps4mount, но не смонтирована (ps4mount не запущен; данные не потеряны)"));
+                                     "empty folder only – set up via ps4mount but not mounted (ps4mount is not running; the data is not lost)", "только пустая папка - настроена через ps4mount, но не смонтирована (ps4mount не запущен; данные не потеряны)"));
     else z = VERB(a, z, T3("Installationsdaten FEHLEN (nur leerer Ordner)", "installation data MISSING (empty folder only)", "Установочные данные ОТСУТСТВУЮТ (только пустая папка)"));
     if (s->patch_da) z = VERB(a, z, " – Update ", s->version[0] ? s->version : "", " ", kern_groesse_text(a, s->patch_bytes));
     else if (s->version[0]) z = VERB(a, z, " – Version ", s->version);
     if (s->dlc > 0) z = VERB(a, z, " – ", a_fmt(a, "%d", s->dlc), T(" Zusatzinhalt(e)", " add-on(s)"));
     z = VERB(a, z, " – ", s->lizenzen.n == 0 ? T3("keine Lizenzdatei", "no license file", "нет файла лицензии") : s->fake ? T3("Fake-Lizenz", "fake license", "поддельная лицензия") : T3("Lizenz", "license", "лицензия"));
-    if (s->eingetragen == 1) z = VERB(a, z, T3(" – im Menü", " – in the menu", " — в меню"));
-    else if (s->eingetragen == 0) z = VERB(a, z, T3(" – NICHT im Menü eingetragen", " – NOT registered in the menu", " — НЕ зарегистрировано в меню"));
+    if (s->eingetragen == 1) z = VERB(a, z, T3(" – im Menü", " – in the menu", " - в меню"));
+    else if (s->eingetragen == 0) z = VERB(a, z, T3(" – NICHT im Menü eingetragen", " – NOT registered in the menu", " - НЕ зарегистрировано в меню"));
     return z;
 }
 

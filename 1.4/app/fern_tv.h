@@ -129,19 +129,19 @@ static void fd_optionen(cJSON *t)
 #ifdef NUR_LESEN
             t2 = T3("diese Testversion schaut immer nur nach", "this test version only ever looks", "Эта тестовая версия только сканирует");
 #else
-            t2 = testmodus ? T3("an – es wird nur angeschaut", "on – only looking", "Вкл. — только сканирование") : T3("aus – Löschen ist möglich", "off – deleting is possible", "Выкл. — удаление возможно");
+            t2 = testmodus ? T3("an – es wird nur angeschaut", "on – only looking", "Вкл. - только сканирование") : T3("aus – Löschen ist möglich", "off – deleting is possible", "Выкл. - удаление возможно");
 #endif
             break;
         case OP_NOCHMAL: t1 = T3("Nochmal nachschauen", "Scan again", "Повторить сканирование"); t2 = T3("sucht alles noch einmal", "searches everything again", "Повторное сканирование всех данных"); break;
         case OP_SORT: t1 = T3("Reihenfolge", "Order", "Порядок"); t2 = sortierung == SORT_AZ ? "A–Z" : T3("größte zuerst", "largest first", "Сначала крупные"); break;
-        case OP_ORDNER: t1 = T3("Ordner anzeigen", "Show folders", "Показать папки"); t2 = ordner_zeigen ? T3("an – im Kasten rechts", "on – in the box on the right", "Вкл. — в панели справа") : T3("aus", "off", "Выкл."); break;
+        case OP_ORDNER: t1 = T3("Ordner anzeigen", "Show folders", "Показать папки"); t2 = ordner_zeigen ? T3("an – im Kasten rechts", "on – in the box on the right", "Вкл. - в панели справа") : T3("aus", "off", "Выкл."); break;
         case OP_BROWSER: t1 = T3("Bedienung im Browser", "Browser control", "Управление в браузере"); if (fern_an()) { fern_adresse(a, sizeof a); t2 = VERB(fa, T3("an · ", "on · ", "Вкл. · "), txt_beginnt(a, "http://") ? a + 7 : a); } else t2 = T3("nicht verfügbar", "not available", "Недоступно"); break;
         case OP_PROT: t1 = T3("Protokoll speichern", "Save log", "Сохранить журнал");   /* 1.4 (da_Chris86 25.11.2026: ohne USB-Laufwerk stand trotzdem "auf das USB-Laufwerk") */
             t2 = prot_stick_f ? T3("schon auf dem USB-Laufwerk · □ ansehen", "already on the USB drive · □ view", "Уже на USB-накопителе · □ просмотр")
                : plattform_stick_ordner() ? T3("auf das USB-Laufwerk · □ ansehen", "to the USB drive · □ view", "На USB-накопитель · □ просмотр")
                : T3("geht mit USB-Laufwerk – keins steckt · □ ansehen", "needs a USB drive – none plugged in · □ view", "Требуется USB-накопитель · □ просмотр"); break;
         case OP_APP: app_opt_texte(&t1, &t2); break;   /* NEU 1.4 */
-        case OP_DEINST: t1 = T3("PS5 Cleanup deinstallieren", "Uninstall PS5 Cleanup", "Удалить PS5 Cleanup"); t2 = (GESUCHT && ablauf_verbunden(&A)) ? T3("Programm, eigene Daten, Kachel und App – mit Rückfrage", "program, its data, tile and app – asks first", "Программа, её данные, плитка и приложение — с подтверждением") : T3("schaut zuerst kurz nach, dann kommt die Rückfrage", "scans first, then asks", "Сначала сканирование, затем подтверждение"); break;
+        case OP_DEINST: t1 = T3("PS5 Cleanup deinstallieren", "Uninstall PS5 Cleanup", "Удалить PS5 Cleanup"); t2 = (GESUCHT && ablauf_verbunden(&A)) ? T3("Programm, eigene Daten, Kachel und App – mit Rückfrage", "program, its data, tile and app – asks first", "Программа, её данные, плитка и приложение - с подтверждением") : T3("schaut zuerst kurz nach, dann kommt die Rückfrage", "scans first, then asks", "Сначала сканирование, затем подтверждение"); break;
         default: t1 = T3("Rückmeldung geben", "Give feedback", "Оставить отзыв"); t2 = T3("Direkt senden · ohne Internet per QR-Code", "Send directly · without internet via QR code", "Отправить напрямую · без интернета через QR-код"); break;
         }
         cJSON *r = cJSON_CreateObject(); fj_n(r, "id", ids[i]); fj_s(r, "t1", t1); fj_s(r, "t2", t2); cJSON_AddItemToArray(z, r);
@@ -157,7 +157,7 @@ static void fd_update(cJSON *t)
     char un[32]; upd_holen(un, sizeof un);
     int st = __atomic_load_n(&UPD.stand, __ATOMIC_ACQUIRE);
     fj_n(x, "st", st); fj_n(x, "f", UPD.fokus); fj_s(x, "un", un); fj_s(x, "alt", VERSION_NUMMER);
-    fj_s(x, "ort", VERB(fa, upd_ort_name(), T3(" – dort, wo PS5 Cleanup jetzt liegt", " – where PS5 Cleanup is now", " — там, где сейчас PS5 Cleanup")));
+    fj_s(x, "ort", VERB(fa, upd_ort_name(), T3(" – dort, wo PS5 Cleanup jetzt liegt", " – where PS5 Cleanup is now", " - там, где сейчас PS5 Cleanup")));
     fj_b(x, "ab", upd_alte_elf(fa)[0] != 0);   /* NEU 1.3: alte Programmdatei eindeutig bekannt - nur dann "Ja, ersetzen" */
     if (st == 2) { fj_s(x, "ziel", UPD.ziel); fj_s(x, "datei", UPD.datei); fj_b(x, "da", UPD.schon_da); fj_s(x, "ai", UPD.altinfo); }
     if (st == 3) fj_s(x, "grund", UPD.grund);
@@ -188,8 +188,8 @@ static void fd_rm(cJSON *t)
         fj_s(x, "ja2", kp ? T3("Auf den gewählten Laufwerken ist alles weg", "Everything on the chosen drives is gone", "Все данные на выбранных накопителях удалены") : T3("Alles Ausgewählte ist weg", "Everything selected is gone", "Всё выбранное удалено"));
         fj_s(x, "nein", kp ? T3("Nein, etwas ist noch da", "No, something is still there", "Нет, что-то осталось") : T3("Nein, etwas hat nicht geklappt", "No, something did not work", "Нет, что-то не получилось"));
         fj_s(x, "hw", RM.aktion == 0 ? T3("Danach geht es zurück zum Ergebnis.", "Afterwards you return to the result.", "Затем вы вернётесь к результатам.")
-                      : neustart ? T3("Du hast „Neu starten“ gewählt – die PS5 startet danach neu, mit oder ohne Rückmeldung.", "You chose \"Restart\" – the PS5 restarts afterwards, with or without feedback.", "Вы выбрали «Перезапустить» — PS5 перезапустится независимо от отправки отзыва.")
-                                 : T3("Du hast „Beenden“ gewählt – PS5 Cleanup beendet sich danach, mit oder ohne Rückmeldung.", "You chose \"Quit\" – PS5 Cleanup quits afterwards, with or without feedback.", "Вы выбрали «Выйти» — PS5 Cleanup завершит работу независимо от отправки отзыва."));
+                      : neustart ? T3("Du hast „Neu starten“ gewählt – die PS5 startet danach neu, mit oder ohne Rückmeldung.", "You chose \"Restart\" – the PS5 restarts afterwards, with or without feedback.", "Вы выбрали «Перезапустить» - PS5 перезапустится независимо от отправки отзыва.")
+                                 : T3("Du hast „Beenden“ gewählt – PS5 Cleanup beendet sich danach, mit oder ohne Rückmeldung.", "You chose \"Quit\" – PS5 Cleanup quits afterwards, with or without feedback.", "Вы выбрали «Выйти» - PS5 Cleanup завершит работу независимо от отправки отзыва."));
     } else {
         fj_s(x, "titel", T3("Rückmeldung per Handy", "Feedback via phone", "Отзыв через телефон"));
         fj_s(x, "satz", RM.offline && netz == 1 ? T3("Direkt senden hat gerade nicht geklappt. Deine Rückmeldung geht trotzdem – über dein Handy.", "Sending directly did not work just now. Your feedback still works – via your phone.", "Не удалось отправить отзыв напрямую. Вы можете отправить его через телефон.")
@@ -202,7 +202,7 @@ static void fd_rm(cJSON *t)
                 fj_s(x, "qr", q); }
         }
         fj_s(x, "knopf", RM.aktion == 0 ? T3("Zurück", "Back", "Назад") : neustart ? T3("Neu starten", "Restart", "Перезапустить") : T3("Beenden", "Quit", "Выйти"));
-        fj_s(x, "qr_hw", neustart ? T3("Das Protokoll ist zu groß für den Code – es bleibt auf dem USB-Laufwerk. Freiwillig – du kannst auch einfach neu starten.", "The log is too big for the code – it stays on the USB drive. Optional – you can simply restart.", "Журнал слишком велик для QR-кода — он останется на USB-накопителе. Отзыв необязателен — можно просто перезапустить PS5.") : T3("Das Protokoll ist zu groß für den Code – es bleibt auf dem USB-Laufwerk. Freiwillig – du kannst auch einfach weitermachen.", "The log is too big for the code – it stays on the USB drive. Optional – you can simply carry on.", "Журнал слишком велик для QR-кода — он останется на USB-накопителе. Отзыв необязателен — можно просто продолжить."));
+        fj_s(x, "qr_hw", neustart ? T3("Das Protokoll ist zu groß für den Code – es bleibt auf dem USB-Laufwerk. Freiwillig – du kannst auch einfach neu starten.", "The log is too big for the code – it stays on the USB drive. Optional – you can simply restart.", "Журнал слишком велик для QR-кода - он останется на USB-накопителе. Отзыв необязателен - можно просто перезапустить PS5.") : T3("Das Protokoll ist zu groß für den Code – es bleibt auf dem USB-Laufwerk. Freiwillig – du kannst auch einfach weitermachen.", "The log is too big for the code – it stays on the USB drive. Optional – you can simply carry on.", "Журнал слишком велик для QR-кода - он останется на USB-накопителе. Отзыв необязателен - можно просто продолжить."));
     }
     cJSON *kv = cJSON_AddArrayToObject(x, "kv");
     const char *reihe = K->MODELL_TYP[0] ? kern_modell_reihe(K->MODELL_TYP, K->MODELL_DIGITAL) : "PS5";
@@ -219,7 +219,7 @@ static void fd_rm(cJSON *t)
     if (!offline && RM.text[0]) fj_paar(kv, T3("Dein Text", "Your note", "Ваш комментарий"), text_geschwaerzt(fa, RM.text));   /* Codex-Prüfung 359: wie gesendet */
     if (!offline && r.hg[0]) fj_paar(kv, T3("Im Hintergrund", "In background", "В фоновом режиме"), r_r(fa, r.hg, ",", ", "));   /* NEU 1.3 (wie app.c) */
     if (sd) {
-        fj_s(x, "s1", sd == 2 ? T3("Rückmeldung gesendet – danke!", "Feedback sent – thank you!", "Отзыв отправлен — спасибо!") : sd == 3 ? T3("Senden hat nicht geklappt", "Sending did not work", "Не удалось отправить") : T3("Wird gesendet …", "Sending …", "Отправка …"));
+        fj_s(x, "s1", sd == 2 ? T3("Rückmeldung gesendet – danke!", "Feedback sent – thank you!", "Отзыв отправлен - спасибо!") : sd == 3 ? T3("Senden hat nicht geklappt", "Sending did not work", "Не удалось отправить") : T3("Wird gesendet …", "Sending …", "Отправка …"));
         fj_s(x, "s2", sd == 2 ? (RM.aktion == 2 || neustart ? T3("Die PS5 startet in 3 Sekunden neu …", "The PS5 restarts in 3 seconds …", "PS5 перезапустится через 3 секунды …") : RM.aktion == 1 ? T3("PS5 Cleanup beendet sich gleich …", "PS5 Cleanup quits in a moment …", "PS5 Cleanup скоро завершит работу …") : T3("Gleich geht es zurück.", "Returning in a moment.", "Скоро вернёмся назад."))
                        : sd == 3 ? T3("Kein Problem – gleich erscheint der QR-Code fürs Handy.", "No problem – the QR code for your phone appears in a moment.", "Сейчас появится QR-код для телефона.") : T3("Bitte kurz warten.", "Please wait a moment.", "Подождите немного."));
     }
@@ -431,7 +431,7 @@ static void fd_tv(cJSON *o)
 #ifdef KERN_LOESCHEN
                        : T3("Nur hier in der Ansicht  ·  □ = auf das USB-Laufwerk speichern", "Only in this view  ·  □ = save to the USB drive", "Только на этом экране  ·  □ = сохранить на USB");
 #else
-                       : T3("Nur hier in der Ansicht – die Testfassung speichert nichts", "Only in this view – the test version saves nothing", "Только на этом экране — тестовая версия ничего не сохраняет");
+                       : T3("Nur hier in der Ansicht – die Testfassung speichert nichts", "Only in this view – the test version saves nothing", "Только на этом экране - тестовая версия ничего не сохраняет");
 #endif
         pthread_mutex_unlock(&G.m);
         fj_s(t, "prot_wo", prot_meldung[0] ? prot_meldung : wo); fj_b(t, "prot_gelb", prot_meldung[0] != 0);
@@ -445,7 +445,7 @@ static void fd_tv(cJSON *o)
             for (int j = 0; j < qn; j++) { for (int i = 0; i < qn; i++) q[p++] = qrcodegen_getModule(qr_bild, i, j) ? '1' : '0'; q[p++] = j + 1 < qn ? '/' : 0; }
             fj_s(k, "qr", q);
             fj_s(k, "info", VERB(fa, T3("Mit dem Handy scannen und sagen, ob es geklappt hat.\nIm Code: ", "Scan with your phone and tell us whether it worked.\nIn the code: ", "Отсканируйте телефоном и сообщите, всё ли получилось.\nВ коде: "),
-                                 rueckmeldung_werte(fa, &r), T3(" – dazu Jailbreak-Einstieg, Speicher, ShadowMount, Zahlen je Bereich", " – plus jailbreak entry, storage, ShadowMount, numbers per area", " — также способ запуска джейлбрейка, хранилище, ShadowMount и показатели по разделам"),
+                                 rueckmeldung_werte(fa, &r), T3(" – dazu Jailbreak-Einstieg, Speicher, ShadowMount, Zahlen je Bereich", " – plus jailbreak entry, storage, ShadowMount, numbers per area", " - также способ запуска джейлбрейка, хранилище, ShadowMount и показатели по разделам"),
                                  r.fe_n ? T3(" und Fehlercodes", " and error codes", " и коды ошибок") : "", T3(". Das Handy zeigt alles vor dem Senden.", ". Your phone shows everything before sending.", ". Перед отправкой все данные будут показаны на телефоне.")));
             fj_s(k, "schutz", T3("Keine Namen von Spielen oder Apps, kein Konto, keine Dateien. Gesendet wird erst mit \"Senden\" am Handy.", "No game or app names, no account, no files. Nothing is sent until you tap \"Send\" on your phone.", "Без названий игр и приложений, учётных записей и файлов. Данные отправляются только после нажатия «Отправить» на телефоне."));
             const char *adr = RUECKMELDUNG_ADRESSE; if (!strncmp(adr, "https://", 8)) adr += 8;

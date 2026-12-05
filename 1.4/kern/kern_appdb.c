@@ -60,22 +60,22 @@ char kern_appdb_einordnen(arena *a, const char *id, const char *w, int sony, boo
     *text = "";
     if ((id && !strncmp(id, "NPXS", 4)) || null_wert(u)) { *text = T("System", "system"); return 's'; }
     if (null_wert(l)) { *text = T3("nicht installiert – Sonys Platzhalter (Download, Kauf oder Spielebibliothek), verwaltet Sony selbst",
-                                  "not installed – Sony's placeholder (download, purchase or game library), managed by Sony", "не установлено — запись-заполнитель Sony (загрузка, покупка или библиотека игр), управляется Sony"); return 'p'; }
+                                  "not installed – Sony's placeholder (download, purchase or game library), managed by Sony", "не установлено - запись-заполнитель Sony (загрузка, покупка или библиотека игр), управляется Sony"); return 'p'; }
     if (installiert) { *text = T("installiert", "installed"); return 'i'; }
     bool ext = (bekannt(h) && !null_wert(h)) || (bekannt(x) && !null_wert(x));
     if (ext && !ext_da) { *text = T3("auf erweitertem Speicher eingetragen – kein solches Laufwerk angeschlossen, bleibt unangetastet",
-                                    "registered on extended storage – no such drive connected, left untouched", "зарегистрировано на расширенном хранилище — накопитель не подключён, оставлено без изменений"); return 'x'; }
-    if (bekannt(g) && !null_wert(g)) { *text = a_fmt(a, T3("widersprüchlich – die Spielgruppe gehört noch %s anderen Titel(n)", "contradictory – the game group also belongs to %s other title(s)", "противоречие — число других игр в этой группе: %s"), g); return 'w'; }
-    if (!bekannt(u) || !bekannt(l)) { *text = T3("unklar – Angaben in app.db unvollständig", "unclear – entries in app.db incomplete", "неясно — записи в app.db неполные"); return 'u'; }
+                                    "registered on extended storage – no such drive connected, left untouched", "зарегистрировано на расширенном хранилище - накопитель не подключён, оставлено без изменений"); return 'x'; }
+    if (bekannt(g) && !null_wert(g)) { *text = a_fmt(a, T3("widersprüchlich – die Spielgruppe gehört noch %s anderen Titel(n)", "contradictory – the game group also belongs to %s other title(s)", "противоречие - число других игр в этой группе: %s"), g); return 'w'; }
+    if (!bekannt(u) || !bekannt(l)) { *text = T3("unklar – Angaben in app.db unvollständig", "unclear – entries in app.db incomplete", "неясно - записи в app.db неполные"); return 'u'; }
     /* ohne Angabe zum Speicherort (ältere Firmware ohne diese Spalten) lässt sich ein externer Titel nicht ausschließen */
-    if (!bekannt(h) || !bekannt(x)) { *text = T3("unklar – app.db nennt den Speicherort nicht (vielleicht auf erweitertem Speicher)", "unclear – app.db does not name the storage (maybe on extended storage)", "неясно — в app.db не указан накопитель (возможно, расширенное хранилище)"); return 'u'; }
-    if (strcmp(l, "2") != 0 && !ext) { *text = a_fmt(a, T3("unklar – unbekannter Speicherort-Wert %s", "unclear – unknown storage value %s", "неясно — неизвестное значение накопителя %s"), l); return 'u'; }
+    if (!bekannt(h) || !bekannt(x)) { *text = T3("unklar – app.db nennt den Speicherort nicht (vielleicht auf erweitertem Speicher)", "unclear – app.db does not name the storage (maybe on extended storage)", "неясно - в app.db не указан накопитель (возможно, расширенное хранилище)"); return 'u'; }
+    if (strcmp(l, "2") != 0 && !ext) { *text = a_fmt(a, T3("unklar – unbekannter Speicherort-Wert %s", "unclear – unknown storage value %s", "неясно - неизвестное значение накопителя %s"), l); return 'u'; }
     if (sony == 0) { *text = T3("ohne Installation – Sony führt den Titel nicht mehr, nur noch ein Eintrag in Sonys Liste",
-                               "without installation – Sony no longer lists the title, only an entry in Sony's list is left", "без установки — Sony больше не учитывает игру, осталась только запись в списке Sony"); return 'v'; }
+                               "without installation – Sony no longer lists the title, only an entry in Sony's list is left", "без установки - Sony больше не учитывает игру, осталась только запись в списке Sony"); return 'v'; }
     if (sony == 1 && ext) { *text = T("installiert", "installed"); return 'i'; }   /* Codex-Prüfung 169 (6): erweiterter Speicher - wie bis 12.11.2026 */
     if (sony == 1) { *text = T3("Kachel ohne Dateien – Sony führt den Titel (Kachel im Menü), auf keinem Speicher liegt etwas dazu",
-                               "tile without files – Sony lists the title (tile in the menu), nothing for it is on any storage", "плитка без файлов — игра числится у Sony (плитка в меню), но её данных нет ни на одном накопителе"); return 'k'; }
-    *text = T3("unklar – Sony ließ sich nicht fragen, keine Installation gefunden", "unclear – Sony could not be asked, no installation found", "неясно — не удалось запросить данные у Sony, установка не найдена");
+                               "tile without files – Sony lists the title (tile in the menu), nothing for it is on any storage", "плитка без файлов - игра числится у Sony (плитка в меню), но её данных нет ни на одном накопителе"); return 'k'; }
+    *text = T3("unklar – Sony ließ sich nicht fragen, keine Installation gefunden", "unclear – Sony could not be asked, no installation found", "неясно - не удалось запросить данные у Sony, установка не найдена");
     return 'u';
 }
 

@@ -65,12 +65,12 @@ const char *kern_kat_name(int k)
 const char *kern_kat_info(int k)
 {
     switch (k) {
-    case 1: return T3("Spiele samt Update und Zusatzinhalten – intern, auf der M.2 und auf dem erweiterten Speicher (USB-Festplatte). Der Ort steht vorne.", "Games with their update and add-ons – internal, on the M.2 and on the extended storage (USB drive). The location comes first.", "Игры с обновлениями и дополнениями — на внутреннем SSD, M.2 и расширенном хранилище (USB). Место хранения указано в начале.");
+    case 1: return T3("Spiele samt Update und Zusatzinhalten – intern, auf der M.2 und auf dem erweiterten Speicher (USB-Festplatte). Der Ort steht vorne.", "Games with their update and add-ons – internal, on the M.2 and on the extended storage (USB drive). The location comes first.", "Игры с обновлениями и дополнениями - на внутреннем SSD, M.2 и расширенном хранилище (USB). Место хранения указано в начале.");
     case 2: return T3("Spielstände auf der Konsole. Ohne eigene Sicherung endgültig weg.", "Saved data on the console. Without your own backup it is gone for good.", "Сохранённые данные на консоли. Без резервной копии будут удалены безвозвратно.");
     case 3: return T3("Trophäen-Fortschritt und Trophäen-Listen. Nie mit dem PSN abgeglichene Trophäen sind endgültig weg.", "Trophy progress and trophy lists. Trophies never synced with PSN are gone for good.", "Прогресс и списки трофеев. Трофеи, не синхронизированные с PSN, будут удалены безвозвратно.");
     case 4: return T3("Screenshots und Videoclips, je Spiel mit Anzahl.", "Screenshots and video clips, per game with count.", "Снимки экрана и видеоклипы по играм с указанием количества.");
     case 5: return T3("Was keinem Spiel und keiner App mehr gehört oder wo nicht sicher ist, wem es gehört: Updates und Zusatzinhalte ohne Spiel, Reste gelöschter Spiele, Fehlerberichte, temporäre Dateien, unbekannte Ordner.", "Whatever no longer belongs to a game or app, or where it is not certain who it belongs to: updates and add-ons without a game, leftovers of deleted games, error reports, temporary files, unknown folders.", "Данные без игры или приложения либо с неизвестной принадлежностью: обновления и дополнения без игры, остатки удалённых игр, отчёты об ошибках, временные файлы и неизвестные папки.");
-    case 6: return T3("Normale Apps und Homebrew-Tools – Kachel und Daten zusammen, dazu ELF-Dateien aller Speicher.", "Regular apps and homebrew tools – tile and data together, plus ELF files on all storage.", "Обычные приложения и Homebrew-инструменты — плитки вместе с данными, а также ELF-файлы на всех накопителях.");
+    case 6: return T3("Normale Apps und Homebrew-Tools – Kachel und Daten zusammen, dazu ELF-Dateien aller Speicher.", "Regular apps and homebrew tools – tile and data together, plus ELF files on all storage.", "Обычные приложения и Homebrew-инструменты - плитки вместе с данными, а также ELF-файлы на всех накопителях.");
     case 7: return T3("Nur, was dein Jailbreak zum Starten braucht. Nur einzeln wählbar, nie bei der vollständigen Bereinigung.", "Only what your jailbreak needs to start. Single selection only, never part of the full cleanup.", "Только компоненты, необходимые для запуска джейлбрейка. Выбираются исключительно по отдельности и никогда не входят в полную очистку.");
     }
     return "";
@@ -818,7 +818,7 @@ static void verknuepfungen_ermitteln(kern *k, const sliste *const *quellen, int 
 const char *kern_gesperrt_text(void) { return T("  [GESPERRT: Game Compressor arbeitet gerade daran]", "  [LOCKED: Game Compressor is working on it]"); }
 /* NEU 1.1 (Sicherheitsprüfung Punkt 7) */
 const char *kern_mehrfach_text(void) { return T("  [GESPERRT: gehört zu mehreren Spielen – nicht eindeutig]", "  [LOCKED: belongs to several games – not unique]"); }
-const char *kern_mehrfach_grund(void) { return T3("Gesperrt – mehrere Kacheln zeigen auf diese Spieldatei. Welches Spiel gemeint ist, ist nicht eindeutig.", "Locked – several tiles point to this game file. It is not clear which game it belongs to.", "Заблокировано — несколько плиток указывают на этот файл игры. Невозможно однозначно определить игру."); }
+const char *kern_mehrfach_grund(void) { return T3("Gesperrt – mehrere Kacheln zeigen auf diese Spieldatei. Welches Spiel gemeint ist, ist nicht eindeutig.", "Locked – several tiles point to this game file. It is not clear which game it belongs to.", "Заблокировано - несколько плиток указывают на этот файл игры. Невозможно однозначно определить игру."); }
 /* NEU 1.0.6: bekannte Jailbreak-Einstiege. da_Chris86 29.10.2026: NUR die Einstiege, mit denen der Jailbreak gestartet wird
  * (keine Jailbreak-Tools wie etaHEN, Payload Manager, Autoloader-Ordner, ELF-Dateien - die bleiben wie bisher):
  *   YouTube (Y2JB: PPSA01650/1/2), Netflix ('N Hack: PPSA01614/5/6), Lua-Jailbreak (remote_lua_loader: 18 Artemis-Spiele),
@@ -1064,14 +1064,14 @@ static void merke_o(kern *k, const sliste *pfade, int kat, const char *text, mer
         if (betroffen && !o.gesperrt && nur_eigen && stick) {
             o.gesperrt = true;
             o.sperrtext = (T("  [PS5 Cleanup – Kopie auf dem USB-Laufwerk, bleibt]", "  [PS5 Cleanup – copy on the USB drive, stays]"));
-            o.sperrgrund = (T3("Das ist eine Kopie von PS5 Cleanup auf einem USB-Laufwerk. Sie wird nie automatisch entfernt – bei Bedarf am PC löschen.", "This is a copy of PS5 Cleanup on a USB drive. It is never removed automatically – delete it on a PC if needed.", "Это копия PS5 Cleanup на USB-накопителе. Она никогда не удаляется автоматически — при необходимости удалите её на ПК."));
+            o.sperrgrund = (T3("Das ist eine Kopie von PS5 Cleanup auf einem USB-Laufwerk. Sie wird nie automatisch entfernt – bei Bedarf am PC löschen.", "This is a copy of PS5 Cleanup on a USB drive. It is never removed automatically – delete it on a PC if needed.", "Это копия PS5 Cleanup на USB-накопителе. Она никогда не удаляется автоматически - при необходимости удалите её на ПК."));
         }
         if (betroffen && !o.gesperrt) {
             o.gesperrt = true;
             /* NEU 1.0.8 (F1): "wird entfernt" stimmt nur bei der vollständigen Bereinigung - nach einer Auswahl fragt PS5 Cleanup am Ende */
             o.sperrtext = nur_eigen ? ((T("  [PS5 Cleanup selbst – kommt erst ganz am Ende dran]", "  [PS5 Cleanup itself – only at the very end]")))
                                     : T("  [GESPERRT: nicht sicher prüfbar]", "  [LOCKED: cannot be checked safely]");
-            o.sperrgrund = nur_eigen ? selbst_grund() : T3("Gesperrt – ließ sich nicht sicher prüfen (Lesefehler oder Ort von PS5 Cleanup unklar).", "Locked – could not be checked safely (read error or location of PS5 Cleanup unclear).", "Заблокировано — безопасная проверка невозможна (ошибка чтения или неизвестное расположение PS5 Cleanup).");
+            o.sperrgrund = nur_eigen ? selbst_grund() : T3("Gesperrt – ließ sich nicht sicher prüfen (Lesefehler oder Ort von PS5 Cleanup unklar).", "Locked – could not be checked safely (read error or location of PS5 Cleanup unclear).", "Заблокировано - безопасная проверка невозможна (ошибка чтения или неизвестное расположение PS5 Cleanup).");
         }
     }
     for (int i = 0; i < pfade->n; i++) sl_add(A, &p, pfade->e[i]);
@@ -1104,7 +1104,7 @@ static void kachel_merken(kern *k, const char *id, const char *ordner)
     f->KachelId = id; f->KachelOrdner = ordner;
 }
 /* NEU 1.1: zuletzt gemerkten Eintrag sperren, wenn er zu einem Spiel auf einer gerade nicht erkannten M.2 gehören könnte */
-const char *kern_m2_unklar_grund(void) { return T3("Gesperrt – die M.2-SSD wird gerade nicht erkannt. Dieser Eintrag kann zu einem Spiel auf der M.2 gehören. Erst die PS5 neu starten und neu nachschauen.", "Locked – the M.2 SSD is not detected right now. This entry may belong to a game on the M.2. Restart the PS5 first and scan again.", "Заблокировано — SSD M.2 сейчас не обнаружен. Этот элемент может относиться к игре на M.2. Перезапустите PS5 и повторите сканирование."); }
+const char *kern_m2_unklar_grund(void) { return T3("Gesperrt – die M.2-SSD wird gerade nicht erkannt. Dieser Eintrag kann zu einem Spiel auf der M.2 gehören. Erst die PS5 neu starten und neu nachschauen.", "Locked – the M.2 SSD is not detected right now. This entry may belong to a game on the M.2. Restart the PS5 first and scan again.", "Заблокировано - SSD M.2 сейчас не обнаружен. Этот элемент может относиться к игре на M.2. Перезапустите PS5 и повторите сканирование."); }
 static void merke_teil(kern *k, const sliste *pfade, int kat, const char *text, const char *gruppe, const char *teil)
 {
     MERKE(k, pfade, kat, text, 0);
@@ -3653,7 +3653,7 @@ static void playden_aufgehoben(kern *k)
         }
         if (!name && m.gr[2] && m.gr[2][0]) name = pl_bib_name(k, m.gr[2]);   /* NEU 1.1: Name aus Playdens Bibliothek */
         if (!name) name = m.gr[2] && m.gr[2][0] ? VERB(A, T3("Steam-Spiel ", "Steam game ", "Игра Steam "), m.gr[2]) : T("PC-Spiel", "PC game");
-        const char *t = !strcmp(endung, "saves") ? T3(" – Sicherung der Spielstände (Playden)", " – backup of the saves (Playden)", " — резервная копия сохранений (Playden)")
+        const char *t = !strcmp(endung, "saves") ? T3(" – Sicherung der Spielstände (Playden)", " – backup of the saves (Playden)", " - резервная копия сохранений (Playden)")
                                                  : T(" – Spielstände und Einstellungen (Playden, Spiel nicht mehr installiert)", " – saves and settings (Playden, game no longer installed)");
         if (herausloesen_kat(k, p, VERB(A, name, t), 2)) { ((eintrag *)k->bau.e[k->bau.n - 1])->PlSpst = ""; sl_add(A, &PL_SPST, p); }
     }
@@ -3911,7 +3911,7 @@ static void playden_spiele_innen(kern *k)
         if (!name) name = id;
         if (art.e[i][0] == 's') {
             sl_add(A, &PL_PFAD, pf.e[i]); sl_add(A, &PL_ID, id);
-            if (herausloesen(k, pf.e[i], VERB(A, name, T3(" – Spieldateien (Playden)", " – game files (Playden)", " — файлы игры (Playden)")))) ((eintrag *)k->bau.e[k->bau.n - 1])->PlSpiel = id;
+            if (herausloesen(k, pf.e[i], VERB(A, name, T3(" – Spieldateien (Playden)", " – game files (Playden)", " - файлы игры (Playden)")))) ((eintrag *)k->bau.e[k->bau.n - 1])->PlSpiel = id;
             if (!h_hat(&k->PL_SPIELE, id)) {
                 const char *sch = ""; for (int q = 0; q < sid.n; q++) if (!strcmp(sid.e[q], id)) sch = ssl.e[q];
                 const char *dd = ""; for (int q = 0; q < sid.n; q++) if (!strcmp(sid.e[q], id)) dd = sdr.e[q];
@@ -3926,7 +3926,7 @@ static void playden_spiele_innen(kern *k)
         if (herausloesen_kat(k, pf.e[i], VERB(A, name, T(" – Spielstände und Einstellungen (Playden)", " – saves and settings (Playden)")), 2))
             ((eintrag *)k->bau.e[k->bau.n - 1])->PlSpst = id;
         const char *sv = VERB(A, pf.e[i], ".saves");   /* Playdens Sicherung der Spielstände dieses Spiels (runtime_host.cpp SaveBackupRoot) */
-        if (pl_ordner_da(k, sv) && herausloesen_kat(k, sv, VERB(A, name, T3(" – Sicherung der Spielstände (Playden)", " – backup of the saves (Playden)", " — резервная копия сохранений (Playden)")), 2)) {
+        if (pl_ordner_da(k, sv) && herausloesen_kat(k, sv, VERB(A, name, T3(" – Sicherung der Spielstände (Playden)", " – backup of the saves (Playden)", " - резервная копия сохранений (Playden)")), 2)) {
             ((eintrag *)k->bau.e[k->bau.n - 1])->PlSpst = id; sl_add(A, &PL_SPST, sv);
         }
     }
@@ -3942,7 +3942,7 @@ static void playden_spiele_innen(kern *k)
         int na = 3; const char *nb = name_belegt(k, id, &na);
         const char *name = (na <= 2 && nb && nb[0]) ? nb : VERB(A, T3("Steam-Spiel ", "Steam game ", "Игра Steam "), ssl.e[q]);
         eintrag *f = merke_ohne_datei(k, 6, VERB(A, T("Nur noch in Playdens Liste: ", "Only left in Playden's list: "), name, " (", id, ")",
-                                                 T3(" – Spiel und Kachel sind schon weg, Playden zeigt es noch an", " – game and tile are already gone, Playden still shows it", " — игра и плитка уже удалены, но Playden ещё отображает игру")));
+                                                 T3(" – Spiel und Kachel sind schon weg, Playden zeigt es noch an", " – game and tile are already gone, Playden still shows it", " - игра и плитка уже удалены, но Playden ещё отображает игру")));
         f->PlNurListe = id;
         sl_add(A, &k->PL_SPIELE, id); sl_add(A, &k->PL_SCHLUESSEL, ssl.e[q]); sl_add(A, &k->PL_ORDNER, sip.e[q]); sl_add(A, &k->PL_DATEN, sdr.e[q]);
     }
@@ -6941,7 +6941,7 @@ static void rezept_payloads(kern *k)
     for (int i = 0; i < dateien.n; i++) {
         const char *p = dateien.e[i];
         long long gr = atoll(groessen.e[i]);
-        if (summe + gr > REZ_GESAMT_MAX) { REZ_UNVOLL = true; kern_melde(k, T3("Programme lesen: Grenze erreicht – weitere werden nicht gelesen.", "Reading programs: limit reached – no more are read.", "Чтение программ: достигнут предел — остальные программы не читаются.")); break; }
+        if (summe + gr > REZ_GESAMT_MAX) { REZ_UNVOLL = true; kern_melde(k, T3("Programme lesen: Grenze erreicht – weitere werden nicht gelesen.", "Reading programs: limit reached – no more are read.", "Чтение программ: достигнут предел - остальные программы не читаются.")); break; }
         summe += gr;
         rscan st = { k, arena_neu(), mt_neu(true), mt_neu(true), mt_neu(true), {0}, 0, false, false, false, false };   /* eigener Speicher je Programm */
         int r = s_stuecke(k->S, p, BELEG_STUECK, rez_weiter, &st);
@@ -7413,7 +7413,7 @@ static void suche_funde_innen(kern *k)
             /* da_Chris86 27.10.2026 19:38: Die Kachel (interne SSD) bleibt immer löschbar - "nur Kachel", nie die Spieldatei.
              * Gesperrt wird nur, was eine nicht erreichbare oder nicht sicher zugeordnete SPIELDATEI betrifft. */
             else if (ort[0] && kand) {                /* NEU 27.10.2026: vermutlich verschoben - Kachel: nur Kachel; vermutete Datei: gesperrt */
-                MERKE(k, &p, 1, VERB(A, t, " (", x, ")", T3(" - ShadowMount: Spiel vermutlich verschoben nach ", " - ShadowMount: game probably moved to ", " — ShadowMount: игра, вероятно, перемещена в "), kand,
+                MERKE(k, &p, 1, VERB(A, t, " (", x, ")", T3(" - ShadowMount: Spiel vermutlich verschoben nach ", " - ShadowMount: game probably moved to ", " - ShadowMount: игра, вероятно, перемещена в "), kand,
                                      T3(", nur die Kachel wird gelöscht", ", only the tile is deleted", ", удаляется только плитка")), .kachel = true);
                 for (int c = 0; c < kands.n; c++) {      /* alle Kandidaten sperren (Codex-Prüfung 14) */
                     qinfo *alt = mt_hole(&k->QuelleInfo, kands.e[c]);
@@ -7431,12 +7431,12 @@ static void suche_funde_innen(kern *k)
                 if (wurzel && !s_existiert(k->S, wurzel))
                     MERKE(k, &p, 1, VERB(A, t, " (", x, ") - ShadowMount: ", T3("Datenträger mit dem Spiel nicht gefunden (", "drive with the game not found (", "накопитель с игрой не найден ("), q, ")", T3(", nur die Kachel wird gelöscht", ", only the tile is deleted", ", удаляется только плитка")), .kachel = true);
                 else if (gesperrt.n > 0)   /* NEU 1.0.10: nicht überall nachsehbar - nicht "tot"; die Kachel bleibt löschbar (nur Kachel), die Datei unberührt */
-                    MERKE(k, &p, 1, VERB(A, t, " (", x, ")", T3(" - ShadowMount: Spieldatei nicht gefunden, aber nicht jeder Ordner ließ sich ansehen (gesperrt: ", " - ShadowMount: game file not found, but not every folder could be checked (locked: ", " — ShadowMount: файл игры не найден, но не все папки удалось проверить (заблокированы: "),
-                                         sl_join(A, &gesperrt, ", "), T3(") – es liegt vielleicht dort, nur die Kachel wird gelöscht", ") – it may be there, only the tile is deleted", ") — возможно, файл находится там, удаляется только плитка")), .kachel = true);
+                    MERKE(k, &p, 1, VERB(A, t, " (", x, ")", T3(" - ShadowMount: Spieldatei nicht gefunden, aber nicht jeder Ordner ließ sich ansehen (gesperrt: ", " - ShadowMount: game file not found, but not every folder could be checked (locked: ", " - ShadowMount: файл игры не найден, но не все папки удалось проверить (заблокированы: "),
+                                         sl_join(A, &gesperrt, ", "), T3(") – es liegt vielleicht dort, nur die Kachel wird gelöscht", ") – it may be there, only the tile is deleted", ") - возможно, файл находится там, удаляется только плитка")), .kachel = true);
                 else if (strcmp(ort, "M.2") == 0 && k->M2_UNKLAR)   /* M.2 nicht erkannt: Spiel nicht erreichbar - die Kachel bleibt löschbar (nur Kachel) */
-                    MERKE(k, &p, 1, VERB(A, t, " (", x, ")", T3(" - ShadowMount: M.2 nicht erkannt, Spiel gerade nicht erreichbar", " - ShadowMount: M.2 not detected, game not reachable right now", " — ShadowMount: M.2 не обнаружен, игра сейчас недоступна")), .kachel = true);
+                    MERKE(k, &p, 1, VERB(A, t, " (", x, ")", T3(" - ShadowMount: M.2 nicht erkannt, Spiel gerade nicht erreichbar", " - ShadowMount: M.2 not detected, game not reachable right now", " - ShadowMount: M.2 не обнаружен, игра сейчас недоступна")), .kachel = true);
                 else
-                MERKE(k, &p, 1, VERB(A, t, " (", x, ")", T3(" - ShadowMount: Spiel nicht mehr da, tote Kachel", " - ShadowMount: game gone, dead tile", " — ShadowMount: игра отсутствует, нерабочая плитка")), .kachel = true, .smTipp = true);
+                MERKE(k, &p, 1, VERB(A, t, " (", x, ")", T3(" - ShadowMount: Spiel nicht mehr da, tote Kachel", " - ShadowMount: game gone, dead tile", " - ShadowMount: игра отсутствует, нерабочая плитка")), .kachel = true, .smTipp = true);
             }
             else {
                 const char *wo = q[0] == 0 ? T3("Speicherort unbekannt", "location unknown", "расположение неизвестно") : VERB(A, T3("Spiel liegt auf ", "game is at ", "игра находится в "), q);
@@ -7563,7 +7563,7 @@ static void suche_funde_innen(kern *k)
         sliste *gp = mt_hole(&gPfade, id);
         MERKE(k, gp, 4, VERB(A, T("Aufnahmen von ", "Captures of "), galerie_name(k, id, gp), ": ", was), 0);
     }
-    if (vorschauReste.n > 0) MERKE(k, &vorschauReste, 4, VERB(A, T3("Vorschaubilder ohne Aufnahme (", "Thumbnails without capture (", "Миниатюры без записи ("), zahl(A, vorschauReste.n), T3(") – Reste", ") – leftovers", ") — остатки")), 0);
+    if (vorschauReste.n > 0) MERKE(k, &vorschauReste, 4, VERB(A, T3("Vorschaubilder ohne Aufnahme (", "Thumbnails without capture (", "Миниатюры без записи ("), zahl(A, vorschauReste.n), T3(") – Reste", ") – leftovers", ") - остатки")), 0);
     sliste leere = {0};
     {
         sliste ids = s_namen(k->S, "/user/av_contents/content_tmp", false);
@@ -7592,7 +7592,7 @@ static void suche_funde_innen(kern *k)
             else { sliste l = L1(A, pf); MERKE(k, &l, 4, VERB(A, T("Unfertige Aufnahme von ", "Unfinished capture of "), galerie_name(k, ids.e[i], NULL), " (", zahl(A, n), n != 1 ? T(" Dateien", " files") : T(" Datei", " file"), ")"), 0); }
         }
     }
-    if (leere.n > 0) MERKE(k, &leere, 4, VERB(A, T3("Leere Aufnahme-Zwischenordner (", "Empty capture temp folders (", "Пустые временные папки записей ("), zahl(A, leere.n), T3(") – Reste", ") – leftovers", ") — остатки")), 0);
+    if (leere.n > 0) MERKE(k, &leere, 4, VERB(A, T3("Leere Aufnahme-Zwischenordner (", "Empty capture temp folders (", "Пустые временные папки записей ("), zahl(A, leere.n), T3(") – Reste", ") – leftovers", ") - остатки")), 0);
     /* NEU 1.0.10 (PS5-Test 13.11.2026 22:18, /user/temp/share/FAKE77031 und PPSA99000 nach der vollständigen Bereinigung): auch diesen Ordner
      * legt die PS5 je App selbst an (belegt an PSCL00002, kern_loeschen.c 2b). Leer und die App nicht mehr da = Rest; nie der eigene, nie der
      * eines Systemprogramms. Geht die App in diesem Lauf, nimmt das Löschen ihn mit (zwischenordner_weg). */
@@ -7669,7 +7669,7 @@ static void suche_funde_innen(kern *k)
         for (int j = 0; j < xs.n; j++) {
             const char *x = xs.e[j];
             const char *t;
-            if (h_gleich(x, "sce_trop")) t = T3("Trophäen-Gesamtzähler (Level, Bronze/Silber/Gold – baut die PS5 neu auf)", "Trophy totals (level, bronze/silver/gold – rebuilt by the PS5)", "Общие показатели трофеев (уровень, бронза/серебро/золото — PS5 восстановит их)");
+            if (h_gleich(x, "sce_trop")) t = T3("Trophäen-Gesamtzähler (Level, Bronze/Silber/Gold – baut die PS5 neu auf)", "Trophy totals (level, bronze/silver/gold – rebuilt by the PS5)", "Общие показатели трофеев (уровень, бронза/серебро/золото - PS5 восстановит их)");
             else if (h_m(x, "^NPWR")) { const char *xb = npwr_basis(k, x);   /* NEU 1.0.8: Kopie "<Liste>_BK" */
                 t = VERB(A, T("Trophäen-Fortschritt: ", "Trophy progress: "), trophaen_name(k, xb), T3(" (PS4-Spiel)", " (PS4 game)", " (игра PS4)"), trophaen_weg(k, xb), npwr_kopie(k, x, xb)); }
             else t = VERB(A, T3("Trophäen-Daten ", "Trophy data ", "Данные трофеев "), "trophy/data/", x);
@@ -7722,10 +7722,10 @@ static void suche_funde_innen(kern *k)
             const char *kk = schl.e[i];
             sliste *pk = mt_hole(&pakete, kk);
             if (mt_hat(&k->NPWR_NAMEN, kk)) {
-                MERKE(k, pk, 3, VERB(A, T("Trophäen-Liste: ", "Trophy list: "), trophaen_name(k, kk), T3(" - Spiel noch da, nur mit dem Spiel löschen (Namen/Bilder, nicht dein Fortschritt)", " - game still installed, delete only with the game (names/images, not your progress)", " — игра установлена, удалять только вместе с игрой (названия и изображения, не ваш прогресс)")), .quelle = "", .gesperrt = false);
+                MERKE(k, pk, 3, VERB(A, T("Trophäen-Liste: ", "Trophy list: "), trophaen_name(k, kk), T3(" - Spiel noch da, nur mit dem Spiel löschen (Namen/Bilder, nicht dein Fortschritt)", " - game still installed, delete only with the game (names/images, not your progress)", " - игра установлена, удалять только вместе с игрой (названия и изображения, не ваш прогресс)")), .quelle = "", .gesperrt = false);
                 if (k->MERKE_OK) ((eintrag *)k->bau.e[k->bau.n - 1])->Paket = true;
             }
-            else { MERKE(k, pk, 3, VERB(A, T("Trophäen-Liste: ", "Trophy list: "), trophaen_name(k, kk), T3(" - Spiel nicht mehr da, kann weg (Namen/Bilder, nicht dein Fortschritt)", " - game removed, can go (names/images, not your progress)", " — игра удалена, можно удалить (названия и изображения, не ваш прогресс)")), 0); }
+            else { MERKE(k, pk, 3, VERB(A, T("Trophäen-Liste: ", "Trophy list: "), trophaen_name(k, kk), T3(" - Spiel nicht mehr da, kann weg (Namen/Bilder, nicht dein Fortschritt)", " - game removed, can go (names/images, not your progress)", " - игра удалена, можно удалить (названия и изображения, не ваш прогресс)")), 0); }
             if (k->MERKE_OK && mt_hat(&k->NPWR_NR, kk)) ((eintrag *)k->bau.e[k->bau.n - 1])->ListeNr = (int)(intptr_t)mt_hole(&k->NPWR_NR, kk);   /* NEU 1.0.7 (02.11.2026) */
         }
     }
@@ -7809,7 +7809,7 @@ static void suche_funde_innen(kern *k)
                  * ps4mount-Daten einer nicht mehr installierten App stehen unter Apps bei "ps4mount" (wie die Reste anderer Programme), nicht
                  * unter Sonstiges; die einer installierten App gehen weiter mit ihrem Spiel (MitApp) */
                 if (pm.n && da) { int vn = k->bau.n; MERKE(k, &pm, 5, VERB(A, T("ps4mount-Daten", "ps4mount data"), wo, mit_name(k, x)), 0); if (k->bau.n == vn + 1) ((eintrag *)k->bau.e[vn])->MitApp = 2; }
-                else if (pm.n) MERKE(k, &pm, 6, VERB(A, T3("ps4mount – Daten einer nicht mehr installierten App: ", "ps4mount – data of an app that is no longer installed: ", "ps4mount — данные удалённого приложения: "), mit_name(k, x)), 0);
+                else if (pm.n) MERKE(k, &pm, 6, VERB(A, T3("ps4mount – Daten einer nicht mehr installierten App: ", "ps4mount – data of an app that is no longer installed: ", "ps4mount - данные удалённого приложения: "), mit_name(k, x)), 0);
             }
         }
         /* NEU 1.0.10 (PS5-Test da_Chris86 13.11.2026 22:16, "/system_data - da sind noch Reste"): ist ps4mount nicht mehr da (keine Kachel
@@ -7831,7 +7831,7 @@ static void suche_funde_innen(kern *k)
             if (nur) {
                 sl_add(A, &l, "/system_data/ps4mount");
                 /* GEÄNDERT 1.3 (da_Chris86 22.11.2026 09:49/09:51): eindeutig von ps4mount - unter Apps bei "ps4mount", nicht unter Sonstiges */
-                MERKE(k, &l, 6, VERB(A, T3("ps4mount – leere Ordner (", "ps4mount – empty folders (", "ps4mount — пустые папки ("), zahl(A, l.n), ")"), 0);
+                MERKE(k, &l, 6, VERB(A, T3("ps4mount – leere Ordner (", "ps4mount – empty folders (", "ps4mount - пустые папки ("), zahl(A, l.n), ")"), 0);
                 if (k->MERKE_OK) ((eintrag *)k->bau.e[k->bau.n - 1])->NurLeer = true;
             }
         }
@@ -8017,7 +8017,7 @@ static void suche_funde_innen(kern *k)
         if (!t || !t[0]) t = T("unbekannter Name", "unknown name");
         /* 23:43: unter Apps (6) wie jede Kachel eines Programms, nicht unter Sonstiges - dort ist sie Kopf ihres Blocks (ist_block_kopf) */
         eintrag *f = merke_ohne_datei(k, 6, VERB(A, T3("Kachel ohne Dateien: ", "Tile without files: ", "Плитка без файлов: "), t, " (", x, ")",
-                                                 T3(" – nur noch Sonys Eintrag, keine Dateien", " – only Sony's entry is left, no files", " — осталась только запись Sony, файлов нет")));
+                                                 T3(" – nur noch Sonys Eintrag, keine Dateien", " – only Sony's entry is left, no files", " - осталась только запись Sony, файлов нет")));
         f->Kachel = true; f->KachelId = x; f->KachelOrdner = NULL;
     }
     for (int i = 0; i < dlcInfos.n; i++) { const char *x = dlcInfos.e[i]; if (!mt_hat(&benutzt, VERB(A, "/user/appmeta/addcont/", x)) && !h_like(x, "NPXS*") && h_m(x, "^[A-Z]{4}\\d{5}$")) {   /* NPXS: Sony (Anforderungen 27.10.2026) */ sliste l = L1(A, VERB(A, "/user/appmeta/addcont/", x)); if (!verk_belegt(k, x)) MERKE(k, &l, 5, VERB(A, T("Zusatzinhalt-Infos: ", "Add-on info: "), mit_name(k, x)), 0); } }
@@ -8186,8 +8186,8 @@ static void suche_funde_innen(kern *k)
             f->Ort = neu;
             if (alt == ORT_STICK && neu != ORT_STICK) f->NurEinzeln = false;
         }
-        f->Text = f->TextBasis = VERB(A, f->Text, mehrfach ? T3(" - die Spieldatei gehört zu mehreren Kacheln, nur die Kachel wird gelöscht", " - the game file belongs to several tiles, only the tile is deleted", " — файл игры относится к нескольким плиткам, удаляется только плитка")
-                                                       : T3(" - die Spieldatei liegt hinter einer Verknüpfung, nur die Kachel wird gelöscht", " - the game file is behind a symlink, only the tile is deleted", " — файл игры находится за символической ссылкой, удаляется только плитка"));
+        f->Text = f->TextBasis = VERB(A, f->Text, mehrfach ? T3(" - die Spieldatei gehört zu mehreren Kacheln, nur die Kachel wird gelöscht", " - the game file belongs to several tiles, only the tile is deleted", " - файл игры относится к нескольким плиткам, удаляется только плитка")
+                                                       : T3(" - die Spieldatei liegt hinter einer Verknüpfung, nur die Kachel wird gelöscht", " - the game file is behind a symlink, only the tile is deleted", " - файл игры находится за символической ссылкой, удаляется только плитка"));
     }
     pliste jbNeu = {0};
     for (int i = 0; i < k->bau.n; i++) {
@@ -8276,7 +8276,7 @@ static void suche_funde_innen(kern *k)
         VERSUCHE { kern_ps4_erfassen(k); }
         FANGE { if (ausn_art == AUSN_ABBRUCH) WEITERWERFEN(); k->PS4 = (pliste){0}; k->PS4_UNKLAR = true;
                 kern_melde(k, VERB(A, T3("PS4-Spiele ließen sich nicht vollständig erfassen (", "PS4 games could not be listed completely (", "Не удалось полностью получить список игр PS4 ("), ausn_text,
-                              T3(") – alles, was zu einem PS4-Spiel gehören könnte, bleibt geschützt.", ") – everything that might belong to a PS4 game stays protected.", ") — все данные, которые могут относиться к игре PS4, остаются защищёнными."))); } ENDE_VERSUCHE;
+                              T3(") – alles, was zu einem PS4-Spiel gehören könnte, bleibt geschützt.", ") – everything that might belong to a PS4 game stays protected.", ") - все данные, которые могут относиться к игре PS4, остаются защищёнными."))); } ENDE_VERSUCHE;
     }
     kern_privat_markieren(k);   /* NEU 1.0.9 (da_Chris86 08.11.2026): Einträge mit privaten Daten von Programmen - Zeile, Kasten, Protokoll */
     usb_app_teile(k);           /* NEU 1.4: Teile einer App auf dem USB-Stick ohne Sammlung darin (Block-Haken) */

@@ -65,7 +65,7 @@ const char *ablauf_block_schluessel(arena *ar, const eintrag *f) { return block_
 static const char *bereich_zahl(arena *ar, int kat, int bloecke, int zeilen)
 {
     if (bloecke == zeilen) return zahl(ar, zeilen);
-    const char *mit = kat == 1 || kat == 0 ? T("mit Daten und Updates ", "with data and updates ") : kat == 6 ? T("mit App-Daten ", "with app data ") : "";
+    const char *mit = kat == 1 || kat == 0 ? T3("mit Daten und Updates ", "with data and updates ", "с данными и обновлениями ") : kat == 6 ? T3("mit App-Daten ", "with app data ", "с данными приложения ") : "";
     return SP_EN ? VERB(ar, zahl(ar, bloecke), " (", zahl(ar, zeilen), eintraege(zeilen), mit[0] ? " " : "", mit[0] ? a_kopie_n(ar, mit, strlen(mit) - 1) : "", ")")
                  : VERB(ar, zahl(ar, bloecke), " (", mit, zahl(ar, zeilen), eintraege(zeilen), ")");
 }
@@ -104,7 +104,7 @@ static const char *ort_auf(int o)
     return T3("auf der internen SSD", "on the internal SSD", "на внутреннем SSD");
 }
 /* NEU 1.1: Hinweis vor der Statuszeile und im Protokoll (Testversion "nur lesen" setzt einen eigenen) */
-static const char *sim_kurz(ablauf *a) { return a->sim_hinweis ? a->sim_hinweis : T3("SIMULATION – es wird nichts gelöscht.", "SIMULATION – nothing will be deleted.", "СИМУЛЯЦИЯ — ничего не будет удалено."); }
+static const char *sim_kurz(ablauf *a) { return a->sim_hinweis ? a->sim_hinweis : T3("SIMULATION – es wird nichts gelöscht.", "SIMULATION – nothing will be deleted.", "СИМУЛЯЦИЯ - ничего не будет удалено."); }
 
 void ablauf_init(ablauf *a, kern *k, const ablauf_ui *ui) { memset(a, 0, sizeof *a); a->K = k; a->ui = *ui; a->ta = arena_neu(); }
 void ablauf_texte_frei(ablauf *a) { arena_frei(a->ta); a->ta = arena_neu(); }
@@ -197,19 +197,19 @@ bool ablauf_bereich_nur_einzeln(ablauf *a, int kat)
 bool ablauf_eintrag_gesperrt(ablauf *a, const eintrag *f, const char **grund)
 {
     *grund = NULL;
-    if (f->Gesperrt) { *grund = f->SperrGrund ? f->SperrGrund : T3("Gesperrt – der Game Compressor arbeitet gerade daran.", "Locked – the Game Compressor is working on it.", "Заблокировано — Game Compressor ещё работает с этим элементом."); return true; }
+    if (f->Gesperrt) { *grund = f->SperrGrund ? f->SperrGrund : T3("Gesperrt – der Game Compressor arbeitet gerade daran.", "Locked – the Game Compressor is working on it.", "Заблокировано - Game Compressor ещё работает с этим элементом."); return true; }
     if (f->Teil != NULL && strcmp(f->Teil, "Spiel") != 0 && f->Gruppe && gruppe_gewaehlt(a, f->Gruppe)) { *grund = T3("Geht mit dem Spiel weg.", "Goes with the game.", "Удаляется вместе с игрой."); return true; }
     if (f->MitApp == 2 && f->ToolKachel && f->ToolKachel->Wahl) { *grund = T3("Geht mit dem Spiel weg.", "Goes with the game.", "Удаляется вместе с игрой."); return true; }   /* NEU 1.3 */
     /* NEU 1.0.7: Update/Zusatzinhalt nur zusammen mit dem Spiel */
-    if (kern_nur_mit_spiel(KN, f)) { *grund = T3("Geht nur zusammen mit dem Spiel weg – wähle dafür das Spiel.", "Goes only together with the game – select the game for that.", "Удаляется только вместе с игрой — выберите игру."); return true; }
+    if (kern_nur_mit_spiel(KN, f)) { *grund = T3("Geht nur zusammen mit dem Spiel weg – wähle dafür das Spiel.", "Goes only together with the game – select the game for that.", "Удаляется только вместе с игрой - выберите игру."); return true; }
     /* NEU 1.0.7: ShadowMount-Kachel, deren Zeile "Spieldatei" gewählt ist */
     if (f->Quelle && f->Quelle[0]) FUER_ALLE(d) if (d->SmDatei && d->SmKachel == f && d->Wahl) { *grund = T3("Geht mit der Spieldatei weg.", "Goes with the game file.", "Удаляется вместе с файлом игры."); return true; }
     if (f->SmTipp) *grund = T3("ShadowMount: Wird das Spiel gelöscht, verschwindet auch seine Kachel im Menü.", "ShadowMount: if the game is deleted, its tile disappears from the menu too.", "ShadowMount: при удалении игры её плитка также исчезнет из меню.");
     else if (f->Jailbreak) *grund = kern_jb_hinweis(TA, f);   /* NEU 1.1 (Anforderungen 27.10.2026); 1.0.6 mit Namen (da_Chris86 29.10.2026) */
     else if (usb_app_teil(f)) *grund = T("USB-Laufwerk: geht mit dem Haken am Block der App mit - nie über \"ganzen Bereich wählen\" und nie in der vollständigen Bereinigung.", "USB drive: goes with the tick on the app's block - never via \"select the whole area\" and never in the full cleanup.");   /* NEU 1.4 */
     else if (f->NurEinzeln && f->Ort == ORT_STICK) *grund = (T("USB-Laufwerk: nur einzeln wählbar – nie über \"ganzen Bereich wählen\" und nie in der vollständigen Bereinigung.", "USB drive: individually only – never via \"select the whole area\" and never in the full cleanup."));   /* NEU 1.0.6 */
-    else if (f->NurEinzeln) *grund = T3("Nur einzeln wählbar – nicht über \"ganzen Bereich wählen\".", "Individually only – not via \"select the whole area\".", "Только по отдельности — не через \"выбрать весь раздел\".");   /* NEU 1.1 */
-    else if (f->Rot) *grund = T3("Nur einzeln wählbar – danach endgültig weg.", "Individually only – gone for good afterwards.", "Выбирается только отдельно — удаление необратимо.");   /* NEU 1.0.7 */
+    else if (f->NurEinzeln) *grund = T3("Nur einzeln wählbar – nicht über \"ganzen Bereich wählen\".", "Individually only – not via \"select the whole area\".", "Только по отдельности - не через \"выбрать весь раздел\".");   /* NEU 1.1 */
+    else if (f->Rot) *grund = T3("Nur einzeln wählbar – danach endgültig weg.", "Individually only – gone for good afterwards.", "Выбирается только отдельно - удаление необратимо.");   /* NEU 1.0.7 */
     return false;
 }
 
@@ -326,16 +326,16 @@ const char *ablauf_zusammenfassung(ablauf *a, bool komplett)
         if (f->SperrGrund) gesp11++; else gesp++;
     }
     if (gesp > 0) t = VERB(AR, t, T3("   Bleibt (Game Compressor arbeitet daran): ", "   Kept (Game Compressor is working on it): ", "   Сохранено (Game Compressor обрабатывает данные): "), zahl(AR, gesp), "\n");
-    if (gesp11 > 0) t = VERB(AR, t, T3("   Bleibt (gesperrt, der Grund steht am Eintrag): ", "   Kept (locked, the reason is shown at the entry): ", "   Сохранено (заблокировано, причина указана у элемента): "), zahl(AR, gesp11), "\n");   /* NEU 1.1 */
+    if (gesp11 > 0) t = VERB(AR, t, T3("   Bleibt (gesperrt, der Grund steht am Eintrag): ", "   Kept (locked, the reason is shown at the entry): ", "   Не будет удалено (заблокировано, причина указана у элемента): "), zahl(AR, gesp11), "\n");   /* NEU 1.1 */
     if (selbst) t = VERB(AR, t, T("   PS5 Cleanup selbst wird zum Schluss entfernt – Kopien auf einem USB-Laufwerk, auf behaltener M.2 oder behaltenem erweitertem Speicher bleiben.\n",
                                   "   PS5 Cleanup itself is removed at the end – copies on a USB drive, on a kept M.2 or kept extended storage stay.\n"));   /* Codex-Prüfung 53 */
     if (!komplett) { const char *h = kern_speicher_hinweis(KN); if (h[0]) { while (*h == '\n') h++; t = VERB(AR, t, h, "\n"); } }
-    t = VERB(AR, t, T3("\nDas sind ", "\nThat is ", "\nЭто "), kern_groesse_satz(AR, a->GROSS), ".\n");
-    t = VERB(AR, t, "\n", kern_kopplungs_text(KN), T3("\nBenutzung auf eigene Gefahr – Gelöschtes ist endgültig weg.", "\nUse at your own risk – deleted data is gone for good.", "\nИспользуйте на свой страх и риск — удалённые данные восстановить нельзя."));
+    t = VERB(AR, t, T3("\nDas sind ", "\nThat is ", "\n"), kern_groesse_satz(AR, a->GROSS), ".\n");
+    t = VERB(AR, t, "\n", kern_kopplungs_text(KN), T3("\nBenutzung auf eigene Gefahr – Gelöschtes ist endgültig weg.", "\nUse at your own risk – deleted data is gone for good.", "\nИспользуйте на свой страх и риск - удалённые данные восстановить нельзя."));
     /* NEU 1.1 */
     const char *sh = kern_selbstschutz_hinweis(KN, komplett);
     if (sh[0]) t = VERB(AR, t, "\n\n", sh);
-    if (KN->simulation) t = VERB(AR, T3("SIMULATION – es wird NICHTS gelöscht. So sähe es beim echten Löschen aus:\n\n", "SIMULATION – NOTHING will be deleted. This is how real deleting would look:\n\n", "СИМУЛЯЦИЯ — НИЧЕГО не будет удалено. Вот как выглядело бы реальное удаление:\n\n"), t);
+    if (KN->simulation) t = VERB(AR, T3("SIMULATION – es wird NICHTS gelöscht. So sähe es beim echten Löschen aus:\n\n", "SIMULATION – NOTHING will be deleted. This is how real deleting would look:\n\n", "СИМУЛЯЦИЯ - НИЧЕГО не будет удалено. Вот как выглядело бы реальное удаление:\n\n"), t);
     return t;
 }
 
@@ -396,7 +396,7 @@ void ablauf_hintergrund_anhalten(ablauf *a)
 static void groesse_stand(void *c, long long b, int n)
 {
     ablauf *a = c;
-    stand(a, VERB(AR, T3("Zähle nur die Größe – es wird noch NICHTS gelöscht ... bisher ", "Only counting the size – NOTHING is deleted yet ... so far ", "Только подсчёт размера — пока НИЧЕГО не удаляется ... уже "), kern_groesse_text(AR, b),
+    stand(a, VERB(AR, T3("Zähle nur die Größe – es wird noch NICHTS gelöscht ... bisher ", "Only counting the size – NOTHING is deleted yet ... so far ", "Только подсчёт размера - пока НИЧЕГО не удаляется ... уже "), kern_groesse_text(AR, b),
                   " in ", kern_zahl_n0(AR, n), T3(" Dateien", " files", " файлов")), ABLAUF_BALKEN_GLEICH);
 }
 static void groesse_ermitteln(ablauf *a)
@@ -404,8 +404,8 @@ static void groesse_ermitteln(ablauf *a)
     bool fehlt = false;
     FUER_ALLE(f) if (f->Wahl && !fehlt) for (int j = 0; j < f->Pfade.n; j++) if (!kern_pfad_gezaehlt(KN, f->Pfade.e[j])) { fehlt = true; break; }
     if (fehlt) {
-        logz(a, T3("Zähle, wie viel gewählt ist (noch wird NICHTS gelöscht – danach kommt die Abschlussfrage) ...", "Counting the selection (NOTHING is deleted yet – the final question comes next) ...", "Подсчёт выбранных данных (пока НИЧЕГО не удаляется — далее подтверждение) ..."));
-        stand(a, T3("Zähle nur die Größe – es wird noch NICHTS gelöscht ...", "Only counting the size – NOTHING is deleted yet ...", "Подсчёт размера — пока НИЧЕГО не удаляется ..."), ABLAUF_UNBESTIMMT);
+        logz(a, T3("Zähle, wie viel gewählt ist (noch wird NICHTS gelöscht – danach kommt die Abschlussfrage) ...", "Counting the selection (NOTHING is deleted yet – the final question comes next) ...", "Подсчёт выбранных данных (пока НИЧЕГО не удаляется - далее подтверждение) ..."));
+        stand(a, T3("Zähle nur die Größe – es wird noch NICHTS gelöscht ...", "Only counting the size – NOTHING is deleted yet ...", "Подсчёт размера - пока НИЧЕГО не удаляется ..."), ABLAUF_UNBESTIMMT);
     }
     KN->GroesseStand = groesse_stand; KN->groesse_ctx = a;
     a->abbrechbar = fehlt;
@@ -483,7 +483,7 @@ static void loesche_jetzt(ablauf *a)
         kern_sm_zuruecksetzen(KN); liste_neu(a); ablauf_hintergrund_starten(a);
         return;
     }
-    stand(a, KN->simulation ? T3("SIMULATION – es wird nichts gelöscht ...", "SIMULATION – nothing is deleted ...", "СИМУЛЯЦИЯ — ничего не удаляется ...") : T3("Lösche ... (große Spiele können etwas dauern)", "Deleting ... (large games can take a while)", "Удаление ... (большие игры могут удаляться долго)"), 0);
+    stand(a, KN->simulation ? T3("SIMULATION – es wird nichts gelöscht ...", "SIMULATION – nothing is deleted ...", "СИМУЛЯЦИЯ - ничего не удаляется ...") : T3("Lösche ... (große Spiele können etwas dauern)", "Deleting ... (large games can take a while)", "Удаление ... (большие игры могут удаляться долго)"), 0);
     KN->Fortschritt = fortschritt; KN->fortschritt_ctx = &fs;
     memset(&a->rm_frei, 0, sizeof a->rm_frei);
     logz(a, "");
@@ -504,7 +504,7 @@ static void loesche_jetzt(ablauf *a)
         if (ausn_art != AUSN_ABBRUCH) { pthread_mutex_lock(&anhalt_m); a->anhaltbar = false; pthread_mutex_unlock(&anhalt_m); a->loescht = false; KN->RM_ERFASSEN = false; KN->Fortschritt = NULL; WEITERWERFEN(); }
         /* kann heute nicht vorkommen (Abbrechen ist beim Löschen gesperrt) - aber dann ehrlich melden */
         memset(&erg, 0, sizeof erg); erg.Fehler = 1; rm_ab = true;
-        logz(a, T3("Löschen wurde unterbrochen – ein Teil kann schon gelöscht sein. Bitte das Protokoll prüfen.", "Deleting was interrupted – part may already be deleted. Please check the log.", "Удаление прервано — часть данных уже могла быть удалена. Проверьте журнал."));
+        logz(a, T3("Löschen wurde unterbrochen – ein Teil kann schon gelöscht sein. Bitte das Protokoll prüfen.", "Deleting was interrupted – part may already be deleted. Please check the log.", "Удаление прервано - часть данных уже могла быть удалена. Проверьте журнал."));
         if (zugriff_speicher_gebremst) bremse_melden(a);   /* NEU 1.0.7: Grund nennen */
     } ENDE_VERSUCHE;
     pthread_mutex_lock(&anhalt_m); a->anhaltbar = false; bool gewuenscht = KN->anhalten; pthread_mutex_unlock(&anhalt_m);   /* Codex-Prüfung 89 */
@@ -513,15 +513,15 @@ static void loesche_jetzt(ablauf *a)
      * und keine alten Protokolle */
     if (gewuenscht && !erg.Angehalten && !erg.Abgebrochen && !rm_ab) {
         erg.Angehalten = true;
-        logz(a, T3("Angehalten auf deinen Wunsch – da lief schon der letzte Eintrag, übrig ist nichts.", "Stopped at your request – the last entry was already running, nothing is left.", "Остановлено по вашему запросу — последний элемент уже обрабатывался, ничего не осталось."));
+        logz(a, T3("Angehalten auf deinen Wunsch – da lief schon der letzte Eintrag, übrig ist nichts.", "Stopped at your request – the last entry was already running, nothing is left.", "Остановлено по вашему запросу - последний элемент уже обрабатывался, ничего не осталось."));
     }
     KN->RM_ERFASSEN = false;
     KN->Fortschritt = NULL;
     stand(a, "", ABLAUF_BALKEN_GLEICH);
     if (erg.Abgebrochen) {
         a->rm_gewaehlt = rm_n; a->rm_fehler = erg.Fehler; a->rm_teilweise = erg.Teilweise; a->rm_geschuetzt = erg.Geschuetzt; a->rm_unveraendert = erg.Unveraendert; a->rm_abgebrochen = true; a->rm_da = true;   /* NEU 1.0.7 */
-        if (KN->SM_STOP_GESENDET) logz(a, T3("Abgebrochen – nichts gelöscht. ShadowMount hat das Stopp-Signal erhalten – zum Weiterspielen neu laden.", "Cancelled – nothing deleted. ShadowMount received the stop signal – load it again to keep playing.", "Отменено — ничего не удалено. ShadowMount получил сигнал остановки — загрузите его снова, чтобы продолжить игру."));
-        else logz(a, T3("Abgebrochen – nichts verändert.", "Cancelled – nothing changed.", "Отменено — ничего не изменено."));
+        if (KN->SM_STOP_GESENDET) logz(a, T3("Abgebrochen – nichts gelöscht. ShadowMount hat das Stopp-Signal erhalten – zum Weiterspielen neu laden.", "Cancelled – nothing deleted. ShadowMount received the stop signal – load it again to keep playing.", "Отменено - ничего не удалено. ShadowMount получил сигнал остановки - загрузите его снова, чтобы продолжить игру."));
+        else logz(a, T3("Abgebrochen – nichts verändert.", "Cancelled – nothing changed.", "Отменено - ничего не изменено."));
         kern_sm_zuruecksetzen(KN); return;
     }
     stand(a, "", 100);
@@ -541,11 +541,11 @@ static void loesche_jetzt(ablauf *a)
     }
     if (a->selbst_modus && kern_selbst_da(KN, sm2, susb)) {
         if (erg.Angehalten) {   /* NEU 1.0.8 (3.4) */
-            selbst_text = erg.Rest > 0 ? T3("PS5 Cleanup bleibt, weil du angehalten hast – so kannst du später weitermachen.", "PS5 Cleanup stays because you stopped – so you can continue later.", "PS5 Cleanup сохранён, поскольку вы остановили операцию — её можно продолжить позже.")
+            selbst_text = erg.Rest > 0 ? T3("PS5 Cleanup bleibt, weil du angehalten hast – so kannst du später weitermachen.", "PS5 Cleanup stays because you stopped – so you can continue later.", "PS5 Cleanup сохранён, поскольку вы остановили операцию - её можно продолжить позже.")
                                        : T3("PS5 Cleanup bleibt, weil du angehalten hast.", "PS5 Cleanup stays because you stopped.", "PS5 Cleanup сохранён, поскольку вы остановили операцию.");
             logz(a, selbst_text);
         } else if (erg.Fehler > 0) {
-            selbst_text = T3("PS5 Cleanup bleibt, weil Fehler aufgetreten sind – so kannst du es nochmal versuchen.", "PS5 Cleanup stays because errors occurred – so you can try again.", "PS5 Cleanup сохранён из-за ошибок — можно повторить попытку.");
+            selbst_text = T3("PS5 Cleanup bleibt, weil Fehler aufgetreten sind – so kannst du es nochmal versuchen.", "PS5 Cleanup stays because errors occurred – so you can try again.", "PS5 Cleanup сохранён из-за ошибок - можно повторить попытку.");
             logz(a, selbst_text);
         } else if (a->selbst_modus != 1 && (erg.Unveraendert > 0 || erg.Teilweise > 0)) {
             /* NEU 1.0.10 (PS5-Test 13.11.2026 11:56, Hitman: alles blieb unverändert, trotzdem kam "Löschung abgeschlossen - PS5 Cleanup jetzt
@@ -571,7 +571,7 @@ static void loesche_jetzt(ablauf *a)
                 erg.Fehler += f;
                 selbst_text = f == 0 ? (KN->simulation ? T3("PS5 Cleanup würde sich jetzt selbst entfernen.", "PS5 Cleanup would now remove itself.", "PS5 Cleanup сейчас удалил бы себя.")
                                                        : T3("PS5 Cleanup hat sich selbst entfernt.", "PS5 Cleanup has removed itself.", "PS5 Cleanup удалил себя."))
-                                     : T3("PS5 Cleanup konnte sich nicht ganz selbst entfernen – siehe Protokoll.", "PS5 Cleanup could not remove itself completely – see log.", "Не удалось полностью удалить PS5 Cleanup — см. журнал.");
+                                     : T3("PS5 Cleanup konnte sich nicht ganz selbst entfernen – siehe Protokoll.", "PS5 Cleanup could not remove itself completely – see log.", "Не удалось полностью удалить PS5 Cleanup - см. журнал.");
                 /* Codex-Prüfung 32: Sony hat die eigene Kachel nicht ausgetragen - dann nicht "ganz entfernt" melden */
                 /* NEU 1.0.6 (da_Chris86 29.10.2026 23:08): Kachel + Startordner entfernt der Hintergrundteil nach dem Beenden -
                  * "vollständig entfernt" meldet erst er, nachdem er es geprüft hat (Benachrichtigung + Kernel-Protokoll) */
@@ -598,24 +598,24 @@ static void loesche_jetzt(ablauf *a)
     const char *kopf, *kopf_meldung, *frei;
     const char *smtext = erg.SmText ? erg.SmText : "";
     if (KN->simulation) {
-        kopf = erg.Fehler == 0 ? T3("SIMULATION fertig – es wurde NICHTS gelöscht. So wäre es beim echten Löschen gelaufen.", "SIMULATION done – NOTHING was deleted. This is how real deleting would have gone.", "СИМУЛЯЦИЯ завершена — НИЧЕГО не удалено. Так прошло бы реальное удаление.")
-                               : VERB(AR, T("SIMULATION fertig – es wurde NICHTS gelöscht. Beim echten Löschen gäbe es ", "SIMULATION done – NOTHING was deleted. Real deleting would have "), zahl(AR, erg.Fehler), T3(" Fehler – siehe Protokoll.", " error(s) – see log.", " ошибок — см. журнал."));
+        kopf = erg.Fehler == 0 ? T3("SIMULATION fertig – es wurde NICHTS gelöscht. So wäre es beim echten Löschen gelaufen.", "SIMULATION done – NOTHING was deleted. This is how real deleting would have gone.", "СИМУЛЯЦИЯ завершена - НИЧЕГО не удалено. Так прошло бы реальное удаление.")
+                               : VERB(AR, T("SIMULATION fertig – es wurde NICHTS gelöscht. Beim echten Löschen gäbe es ", "SIMULATION done – NOTHING was deleted. Real deleting would have "), zahl(AR, erg.Fehler), T3(" Fehler – siehe Protokoll.", " error(s) – see log.", " ошибок - см. журнал."));
         kopf_meldung = kopf;
         const char *ft = kern_freigeraeumt_text(AR, erg.Frei);       /* "Freigeräumt: ..." */
         const char *nach = strchr(ft, ':');
         frei = VERB(AR, T3("Würde freigeräumt", "Would be freed", "Было бы освобождено"), nach ? nach : "");
     } else {
-        kopf = erg.Fehler == 0 ? T3("Fertig – alles Ausgewählte ist gelöscht.", "Done – everything selected has been deleted.", "Готово — все выбранные данные удалены.")
-                               : VERB(AR, T3("Fertig, aber mit ", "Done, but with ", "Завершено, но есть "), zahl(AR, erg.Fehler), T3(" Fehler(n) – siehe oben.", " error(s) – see above.", " ошибок — см. выше."));
-        kopf_meldung = erg.Fehler == 0 ? kopf : VERB(AR, T3("Fertig, aber mit ", "Done, but with ", "Завершено, но есть "), zahl(AR, erg.Fehler), T3(" Fehler(n) – siehe Protokoll.", " error(s) – see log.", " ошибок — см. журнал."));
+        kopf = erg.Fehler == 0 ? T3("Fertig – alles Ausgewählte ist gelöscht.", "Done – everything selected has been deleted.", "Готово - все выбранные данные удалены.")
+                               : VERB(AR, T3("Fertig, aber mit ", "Done, but with ", "Завершено, но есть "), zahl(AR, erg.Fehler), T3(" Fehler(n) – siehe oben.", " error(s) – see above.", " ошибок - см. выше."));
+        kopf_meldung = erg.Fehler == 0 ? kopf : VERB(AR, T3("Fertig, aber mit ", "Done, but with ", "Завершено, но есть "), zahl(AR, erg.Fehler), T3(" Fehler(n) – siehe Protokoll.", " error(s) – see log.", " ошибок - см. журнал."));
         frei = kern_freigeraeumt_text(AR, erg.Frei);
     }
     /* NEU 1.0.6 (da_Chris86 28.10.2026): Ein Eintrag, dessen Kachel Sony nicht entfernt hat, gilt nicht als ganz entfernt */
     if (erg.Teilweise > 0 && erg.Fehler == 0) {
-        const char *tw = VERB(AR, zahl(AR, erg.Teilweise), erg.Teilweise == 1 ? T3(" Eintrag wurde nur teilweise entfernt", " entry was only partly removed", " — элемент удалён лишь частично")
-                                                                            : T3(" Einträge wurden nur teilweise entfernt", " entries were only partly removed", " — количество частично удалённых элементов"),
-                              (T3(" – was übrig ist, steht im Protokoll.", " – the log shows what is left.", " — оставшиеся данные указаны в журнале.")));   /* PS5-Test 03.11.2026: nicht immer eine Kachel */
-        if (KN->simulation) kopf = kopf_meldung = VERB(AR, T3("SIMULATION fertig – es wurde NICHTS gelöscht. ", "SIMULATION done – NOTHING was deleted. ", "СИМУЛЯЦИЯ завершена — НИЧЕГО не удалено. "), T3("Beim echten Löschen: ", "Real deleting: ", "При реальном удалении: "), tw);
+        const char *tw = VERB(AR, zahl(AR, erg.Teilweise), erg.Teilweise == 1 ? T3(" Eintrag wurde nur teilweise entfernt", " entry was only partly removed", " - элемент удалён лишь частично")
+                                                                            : T3(" Einträge wurden nur teilweise entfernt", " entries were only partly removed", " - количество частично удалённых элементов"),
+                              (T3(" – was übrig ist, steht im Protokoll.", " – the log shows what is left.", " - оставшиеся данные указаны в журнале.")));   /* PS5-Test 03.11.2026: nicht immer eine Kachel */
+        if (KN->simulation) kopf = kopf_meldung = VERB(AR, T3("SIMULATION fertig – es wurde NICHTS gelöscht. ", "SIMULATION done – NOTHING was deleted. ", "СИМУЛЯЦИЯ завершена - НИЧЕГО не удалено. "), T3("Beim echten Löschen: ", "Real deleting: ", "При реальном удалении: "), tw);
         else kopf = kopf_meldung = VERB(AR, T3("Fertig – aber ", "Done – but ", "Завершено, но "), tw);
     }
     /* NEU 1.0.8 (PS5-Test 07.11.2026 17:40, da_Chris86: "ps5 upload wurde nicht sauber entfernt"): blieb ein Eintrag unverändert (Sony lehnt
@@ -635,23 +635,23 @@ static void loesche_jetzt(ablauf *a)
                                        T3(" (siehe unten).", " (see below).", " (см. ниже)."));
         else
             kopf = kopf_meldung = VERB(AR, T3("Fertig – aber ", "Done – but ", "Завершено, но "), z,
-                                       eins ? T3(" Eintrag ließ sich nicht ganz entfernen", " entry could not be fully removed", " — элемент не удалось полностью удалить") : T3(" Einträge ließen sich nicht ganz entfernen", " entries could not be fully removed", " — количество элементов, не удалённых полностью"),
+                                       eins ? T3(" Eintrag ließ sich nicht ganz entfernen", " entry could not be fully removed", " - элемент не удалось полностью удалить") : T3(" Einträge ließen sich nicht ganz entfernen", " entries could not be fully removed", " - количество элементов, не удалённых полностью"),
                                        T3(" (siehe unten).", " (see below).", " (см. ниже)."));
     }
     if (erg.Angehalten && erg.Rest == 0) {   /* Codex-Prüfung 75: angehalten erst beim letzten Eintrag - gelöscht ist alles, nur der Schluss fehlt */
         const char *fz = erg.Fehler ? VERB(AR, T3(", dazu ", ", plus ", ", дополнительно: "), zahl(AR, erg.Fehler), T3(" Fehler", " error(s)", " (число ошибок)")) : "";
-        if (KN->simulation) kopf = kopf_meldung = T3("SIMULATION angehalten – es wurde NICHTS gelöscht. Es war schon der letzte Eintrag.", "SIMULATION stopped – NOTHING was deleted. It was already the last entry.", "СИМУЛЯЦИЯ остановлена — НИЧЕГО не удалено. Это был последний элемент.");
+        if (KN->simulation) kopf = kopf_meldung = T3("SIMULATION angehalten – es wurde NICHTS gelöscht. Es war schon der letzte Eintrag.", "SIMULATION stopped – NOTHING was deleted. It was already the last entry.", "СИМУЛЯЦИЯ остановлена - НИЧЕГО не удалено. Это был последний элемент.");
         else {
-            kopf = VERB(AR, T3("Angehalten – es war schon der letzte Eintrag", "Stopped – it was already the last entry", "Остановлено — это был последний элемент"), fz, T3(" (siehe oben).", " (see above).", " (см. выше)."));
-            kopf_meldung = VERB(AR, T3("Angehalten – es war schon der letzte Eintrag", "Stopped – it was already the last entry", "Остановлено — это был последний элемент"), fz, T3(" (siehe Protokoll).", " (see log).", " (см. журнал)."));
+            kopf = VERB(AR, T3("Angehalten – es war schon der letzte Eintrag", "Stopped – it was already the last entry", "Остановлено - это был последний элемент"), fz, T3(" (siehe oben).", " (see above).", " (см. выше)."));
+            kopf_meldung = VERB(AR, T3("Angehalten – es war schon der letzte Eintrag", "Stopped – it was already the last entry", "Остановлено - это был последний элемент"), fz, T3(" (siehe Protokoll).", " (see log).", " (см. журнал)."));
         }
     } else if (erg.Angehalten) {   /* NEU 1.0.8 (3.4): ehrlich sagen, dass nicht alles gelöscht ist */
         const char *rest = VERB(AR, zahl(AR, erg.Rest), erg.Rest == 1 ? T(" Eintrag wurde", " entry was") : T(" Einträge wurden", " entries were"));
-        if (KN->simulation) kopf = kopf_meldung = VERB(AR, T3("SIMULATION angehalten – es wurde NICHTS gelöscht. ", "SIMULATION stopped – NOTHING was deleted. ", "СИМУЛЯЦИЯ остановлена — НИЧЕГО не удалено. "), rest, T(" nicht mehr geprüft.", " not checked any more."));
+        if (KN->simulation) kopf = kopf_meldung = VERB(AR, T3("SIMULATION angehalten – es wurde NICHTS gelöscht. ", "SIMULATION stopped – NOTHING was deleted. ", "СИМУЛЯЦИЯ остановлена - НИЧЕГО не удалено. "), rest, T(" nicht mehr geprüft.", " not checked any more."));
         else {
-            kopf = VERB(AR, T3("Angehalten – ", "Stopped – ", "Остановлено — "), rest, T(" nicht gelöscht", " not deleted"),
+            kopf = VERB(AR, T3("Angehalten – ", "Stopped – ", "Остановлено - "), rest, T(" nicht gelöscht", " not deleted"),
                         erg.Fehler ? VERB(AR, T3(", dazu ", ", plus ", ", дополнительно: "), zahl(AR, erg.Fehler), T3(" Fehler", " error(s)", " (число ошибок)")) : "", T3(" (siehe oben).", " (see above).", " (см. выше)."));
-            kopf_meldung = VERB(AR, T3("Angehalten – ", "Stopped – ", "Остановлено — "), rest, T(" nicht gelöscht", " not deleted"),
+            kopf_meldung = VERB(AR, T3("Angehalten – ", "Stopped – ", "Остановлено - "), rest, T(" nicht gelöscht", " not deleted"),
                                 erg.Fehler ? VERB(AR, T3(", dazu ", ", plus ", ", дополнительно: "), zahl(AR, erg.Fehler), T3(" Fehler", " error(s)", " (число ошибок)")) : "", T3(" (siehe Protokoll).", " (see log).", " (см. журнал)."));
         }
     }
@@ -661,8 +661,8 @@ static void loesche_jetzt(ablauf *a)
      * Datenbanken stehen immer dabei, auch wenn dabei kein Platz frei wurde */
     if (!KN->simulation && (KN->AUS_SPIELSTAND > 0 || KN->AUS_KACHELDB > 0)) {
         const char *t = T3("Außerdem geändert:", "Also changed:", "Также изменено:");
-        if (KN->AUS_SPIELSTAND > 0) t = VERB(AR, t, " ", zahl(AR, KN->AUS_SPIELSTAND), T3(" Spielstand-Gruppe(n) aus Sonys Spielstand-Liste ausgetragen", " saved data group(s) removed from Sony's saved data list", " — число групп сохранений, исключённых из списка Sony"));
-        if (KN->AUS_KACHELDB > 0) t = VERB(AR, t, KN->AUS_SPIELSTAND > 0 ? "," : "", " ", zahl(AR, KN->AUS_KACHELDB), T3(" Kachel(n) aus Sonys Datenbank ausgetragen", " tile(s) removed from Sony's database", " — число плиток, исключённых из базы данных Sony"));
+        if (KN->AUS_SPIELSTAND > 0) t = VERB(AR, t, " ", zahl(AR, KN->AUS_SPIELSTAND), T3(" Spielstand-Gruppe(n) aus Sonys Spielstand-Liste ausgetragen", " saved data group(s) removed from Sony's saved data list", " - число групп сохранений, исключённых из списка Sony"));
+        if (KN->AUS_KACHELDB > 0) t = VERB(AR, t, KN->AUS_SPIELSTAND > 0 ? "," : "", " ", zahl(AR, KN->AUS_KACHELDB), T3(" Kachel(n) aus Sonys Datenbank ausgetragen", " tile(s) removed from Sony's database", " - число плиток, исключённых из базы данных Sony"));
         logz(a, VERB(AR, t, T3(" (siehe Protokoll).", " (see log).", " (см. журнал).")));
     }
     logz(a, kern_kopplungs_text(KN));
@@ -673,7 +673,7 @@ static void loesche_jetzt(ablauf *a)
         const char *rt = kern_rest_text(KN, AR);
         if (rt[0]) { sliste z = r_split(AR, rt, "\n"); for (int i = 0; i < z.n; i++) logz(a, z.e[i]); }
         if (KN->PS4_GESCHUETZT > 0) logz(a, VERB(AR, zahl(AR, KN->PS4_GESCHUETZT), T3(" Einträge hat der PS4-Schutz zurückgehalten – sie gehören zu installierten PS4-Spielen, die nicht gewählt waren.",
-                                                                              " entries were held back by the PS4 protection – they belong to installed PS4 games that were not selected.", " — число элементов, сохранённых защитой PS4: они относятся к установленным играм PS4, которые не были выбраны.")));
+                                                                              " entries were held back by the PS4 protection – they belong to installed PS4 games that were not selected.", " - число элементов, сохранённых защитой PS4: они относятся к установленным играм PS4, которые не были выбраны.")));
     }
     a->rm_gewaehlt = rm_n; a->rm_fehler = erg.Fehler; a->rm_teilweise = erg.Teilweise; a->rm_geschuetzt = erg.Geschuetzt; a->rm_unveraendert = erg.Unveraendert; a->rm_abgebrochen = rm_ab || erg.Angehalten; a->rm_da = true;   /* NEU 1.0.7: QR-Rückmeldung */
     a->rm_frei = erg.Frei;   /* NEU 1.0.8 (4.5): "X frei geräumt" */
@@ -681,7 +681,7 @@ static void loesche_jetzt(ablauf *a)
     /* neu nachschauen, damit die Liste stimmt. Klappt das nicht, keine alte Liste stehen lassen. */
     if (KN->simulation && a->neue_verbindung) {
         zugriff *z = a->neue_verbindung(a->verbindung_ctx);
-        if (z) { kern_verbinden(KN, z); logz(a, T3("SIMULATION: Die Liste zeigt wieder den echten Stand – es wurde nichts gelöscht.", "SIMULATION: the list shows the real state again – nothing was deleted.", "СИМУЛЯЦИЯ: список снова отражает фактическое состояние — ничего не удалено.")); }
+        if (z) { kern_verbinden(KN, z); logz(a, T3("SIMULATION: Die Liste zeigt wieder den echten Stand – es wurde nichts gelöscht.", "SIMULATION: the list shows the real state again – nothing was deleted.", "СИМУЛЯЦИЯ: список снова отражает фактическое состояние - ничего не удалено.")); }
     }
     /* NEU 1.0.10 (PS5-Test 13.11.2026 16:55, da_Chris86: "immer wenn ich auf Beenden drücke, kommt: Schaue nach, was übrig ist"): wurde am
      * Ende "Beenden" gewählt, endet die Oberfläche gleich danach - das neue Nachschauen (über eine Minute) entfällt, die Liste gilt als leer */
@@ -689,7 +689,7 @@ static void loesche_jetzt(ablauf *a)
     if (!ohne_suche && a->vor_neusuche) a->vor_neusuche(a->vor_neusuche_ctx);   /* NEU 1.0.8 (Codex-Prüfung 74): Mitschnitt der Test-Fassung */
     VERSUCHE { KN->abbruch = false; if (ohne_suche) { KN->Funde = (pliste){0}; KN->FUNDE_GUELTIG = false; KN->FUNDE_NR++; } else kern_suche_funde(KN); }
     FANGE {
-        logz(a, VERB(AR, T3("Konnte nicht neu nachschauen: ", "Could not scan again: ", "Не удалось повторно выполнить сканирование: "), ausn_text, T3(" – bitte neu verbinden.", " – please connect again.", " — подключитесь повторно.")));
+        logz(a, VERB(AR, T3("Konnte nicht neu nachschauen: ", "Could not scan again: ", "Не удалось повторно выполнить сканирование: "), ausn_text, T3(" – bitte neu verbinden.", " – please connect again.", " - подключитесь повторно.")));
         KN->Funde = (pliste){0}; KN->FUNDE_GUELTIG = false; KN->FUNDE_NR++;
     } ENDE_VERSUCHE;
     liste_neu(a);
@@ -716,25 +716,25 @@ void ablauf_komplett(ablauf *a)
                                T3(" (die auf dem USB-Laufwerk bleiben)\n", " (those on the USB drive stay)\n", " (журналы на USB останутся)\n")); }
         bool bedingt = false; int pak = kern_komplett_pakete(KN, &bedingt);
         if (pak > 0) t = VERB(AR, t, T3("   - Trophäen-Listen installierter Spiele: ", "   - Trophy lists of installed games: ", "   - Списки трофеев установленных игр: "), zahl(AR, pak),
-                              bedingt ? T3(" – gehen nur mit, wenn auf keinem Speicher ein Spiel bleibt\n", " – only go if no game stays on any storage\n", " — удаляются только если ни на одном накопителе не останется игр\n") : "\n");
+                              bedingt ? T3(" – gehen nur mit, wenn auf keinem Speicher ein Spiel bleibt\n", " – only go if no game stays on any storage\n", " - удаляются только если ни на одном накопителе не останется игр\n") : "\n");
         for (int o = ORT_M2; o <= ORT_USB; o++) {
             extListe[o] = komplett_liste(a, o, &extAnz[o]);
             if (extAnz[o] > 0) t = VERB(AR, t, "\n", o == ORT_M2 ? T3("Auf der M.2-SSD", "On the M.2 SSD", "На SSD M.2") : T3("Auf dem erweiterten Speicher (USB-Festplatte für Spiele)", "On the extended storage (USB drive for games)", "На расширенном хранилище (USB-диск для игр)"),
-                                         T3(" – gleich kommt die Frage: behalten oder auch leeren.\n", " – you will be asked next: keep or also wipe.\n", " — далее выберите: сохранить или также очистить.\n"), extListe[o]);
+                                         T3(" – gleich kommt die Frage: behalten oder auch leeren.\n", " – you will be asked next: keep or also wipe.\n", " - далее выберите: сохранить или также очистить.\n"), extListe[o]);
         }
         if (extAnz[ORT_M2] > 0 || extAnz[ORT_USB] > 0)
             t = VERB(AR, t, T3("\n(Hat ein Spiel Daten auf mehreren Speichern, steht es bei jedem – z. B. ShadowMount-Spiel: Kachel intern, Spieldatei auf der M.2.)\n",
-                              "\n(A game with data on several storages is listed at each of them – e.g. ShadowMount game: tile internal, game file on the M.2.)\n", "\n(Игра с данными на нескольких накопителях указана на каждом из них. Например, у игры ShadowMount плитка находится во внутренней памяти, а файл игры — на M.2.)\n"));
+                              "\n(A game with data on several storages is listed at each of them – e.g. ShadowMount game: tile internal, game file on the M.2.)\n", "\n(Игра с данными на нескольких накопителях указана на каждом из них. Например, у игры ShadowMount плитка находится во внутренней памяти, а файл игры - на M.2.)\n"));
         t = VERB(AR, t, T3("\nDas heißt:\n - Spielstände, die du nicht vorher gesichert hast, sind endgültig weg.\n - Nie mit dem PSN abgeglichene Trophäen sind weg.\n - Jailbreak-Tools samt Einstellungen sind weg – danach den Jailbreak NEU EINRICHTEN.\n",
-                          "\nThis means:\n - Saved data you did not back up first is gone for good.\n - Trophies never synced with PSN are gone.\n - Jailbreak tools and their settings are gone – set up your jailbreak AGAIN afterwards.\n", "\nЭто означает:\n - Сохранения без резервной копии будут удалены безвозвратно.\n - Трофеи, не синхронизированные с PSN, будут потеряны.\n - Инструменты джейлбрейка и их настройки будут удалены — затем настройте джейлбрейк ЗАНОВО.\n"));
+                          "\nThis means:\n - Saved data you did not back up first is gone for good.\n - Trophies never synced with PSN are gone.\n - Jailbreak tools and their settings are gone – set up your jailbreak AGAIN afterwards.\n", "\nЭто означает:\n - Сохранения без резервной копии будут удалены безвозвратно.\n - Трофеи, не синхронизированные с PSN, будут потеряны.\n - Инструменты джейлбрейка и их настройки будут удалены - затем настройте джейлбрейк ЗАНОВО.\n"));
         t = VERB(AR, t, T3("\nBleibt auf jeden Fall:\n", "\nStays in any case:\n", "\nВ любом случае останутся:\n"));
         int jb = kern_anzahl_jailbreak(KN, true, true);
         if (jb > 0) t = VERB(AR, t, T3(" - Jailbreak-Einstiege: ", " - Jailbreak entries: ", " - Точки входа джейлбрейка: "), zahl(AR, jb),
-                             T3(" – die vollständige Bereinigung fasst den Bereich „Jailbreak“ nie an (einzeln löschen geht dort)\n", " – the full cleanup never touches the \"Jailbreak\" section (you can delete them individually there)\n", " — полная очистка не затрагивает раздел «Jailbreak» (там их можно удалить по отдельности)\n"));
+                             T3(" – die vollständige Bereinigung fasst den Bereich „Jailbreak“ nie an (einzeln löschen geht dort)\n", " – the full cleanup never touches the \"Jailbreak\" section (you can delete them individually there)\n", " - полная очистка не затрагивает раздел «Jailbreak» (там их можно удалить по отдельности)\n"));
         if (KN->STICK_DA) {
             int st = 0; FUER_ALLE(f) if (f->Ort == ORT_STICK && !f->SmDatei) st++;
             t = VERB(AR, t, T3(" - USB-Laufwerk mit Dateien (PKG, ELF, Protokoll): ", " - USB drive with files (PKG, ELF, log): ", " - USB-накопитель с файлами (PKG, ELF, журналы): "), zahl(AR, st), eintraege(st),
-                     T3(" – wird nie angefasst (einzeln löschen geht)\n", " – never touched (you can delete them individually)\n", " — не затрагивается (можно удалить по отдельности)\n"));
+                     T3(" – wird nie angefasst (einzeln löschen geht)\n", " – never touched (you can delete them individually)\n", " - не затрагивается (можно удалить по отдельности)\n"));
         }
         int gesp = 0; FUER_ALLE(f) if (f->Gesperrt && !f->SmDatei && !kern_selbst_gesperrt(f)) gesp++;   /* Codex-Prüfung 48: PS5 Cleanup selbst - hängt an der Antwort zu M.2/erweitertem Speicher, steht nicht unter "auf jeden Fall" */
         if (gesp > 0) t = VERB(AR, t, T3(" - Gesperrt: ", " - Locked: ", " - Заблокировано: "), zahl(AR, gesp), eintraege(gesp), T3(" (der Grund steht am Eintrag)\n", " (the reason is shown at the entry)\n", " (причина указана у элемента)\n"));
@@ -744,7 +744,7 @@ void ablauf_komplett(ablauf *a)
     /* NEU 1.1 */
     const char *sh = kern_selbstschutz_hinweis(KN, true);
     if (sh[0]) t = VERB(AR, t, "\n\n", sh);
-    if (KN->simulation) t = VERB(AR, T3("SIMULATION – es wird NICHTS gelöscht.\n\n", "SIMULATION – NOTHING will be deleted.\n\n", "СИМУЛЯЦИЯ — НИЧЕГО не будет удалено.\n\n"), t);
+    if (KN->simulation) t = VERB(AR, T3("SIMULATION – es wird NICHTS gelöscht.\n\n", "SIMULATION – NOTHING will be deleted.\n\n", "СИМУЛЯЦИЯ - НИЧЕГО не будет удалено.\n\n"), t);
     if (!frage_wahl(a, t, T3("Vollständige Bereinigung", "Full cleanup", "Полная очистка"), T3("Abbrechen", "Cancel", "Отмена"), T3("Weiter", "Continue", "Продолжить"))) { ablauf_hintergrund_starten(a); return; }
     /* da_Chris86 28.10.2026: M.2 und erweiterter Speicher gehören zur vollständigen Bereinigung - je auf Nachfrage (wie 1.0.5 bei der M.2).
      * Zählt die Spieldateien von ShadowMount-Spielen mit, die auf diesem Speicher liegen. USB-Sticks nie (nur einzeln).
@@ -777,7 +777,7 @@ void ablauf_komplett(ablauf *a)
     if (jbAnz > 0)
         jbLoeschen = frage_wahl(a, VERB(AR, T("Gefunden: ", "Found: "), zahl(AR, jbAnz), T(" mögliche Jailbreak-Einstiege (YouTube, Netflix, Lua-Spiele, PS2-Spielstände, Browser) samt ihren Daten.", " possible jailbreak entries (YouTube, Netflix, Lua games, PS2 saves, browser) with their data."),
             T3("\n\nBEHALTEN: Sie bleiben – dieser Jailbreak-Weg funktioniert weiter.\n\nAUCH LÖSCHEN: Sie werden mit gelöscht. Danach funktioniert dieser Jailbreak-Weg erst wieder, wenn er neu eingerichtet ist.",
-              "\n\nKEEP: they stay – this jailbreak method keeps working.\n\nALSO DELETE: they are deleted too. This jailbreak method only works again once it has been set up again.", "\n\nСОХРАНИТЬ: они останутся — этот способ джейлбрейка продолжит работать.\n\nТАКЖЕ УДАЛИТЬ: они тоже будут удалены. Этот способ джейлбрейка снова заработает только после повторной настройки.")),
+              "\n\nKEEP: they stay – this jailbreak method keeps working.\n\nALSO DELETE: they are deleted too. This jailbreak method only works again once it has been set up again.", "\n\nСОХРАНИТЬ: они останутся - этот способ джейлбрейка продолжит работать.\n\nТАКЖЕ УДАЛИТЬ: они тоже будут удалены. Этот способ джейлбрейка снова заработает только после повторной настройки.")),
             T3("Jailbreak-Einstiege", "Jailbreak entries", "Точки входа джейлбрейка"), T3("Behalten (empfohlen)", "Keep (recommended)", "Оставить (рекомендуется)"), T3("Auch löschen", "Also delete", "Также удалить"));
     kern_waehle_komplett(KN, m2Leeren, usbLeeren);
     if (jbLoeschen) kern_jailbreak_dazu(KN, m2Leeren, usbLeeren);
@@ -800,20 +800,20 @@ void ablauf_komplett(ablauf *a)
         if (extAnz[o] == 0) continue;
         {   /* PS5-Test 03.11.2026: klarer Name, gezählt nach Spielen/Apps */
             if (leeren[o]) warn = VERB(AR, warn, T3("!!! ACHTUNG: ", "!!! WARNING: ", "!!! ВНИМАНИЕ: "), o == ORT_M2 ? T3("DIE M.2-SSD", "THE M.2 SSD", "SSD M.2") : T3("DER ERWEITERTE SPEICHER (USB-FESTPLATTE FÜR SPIELE)", "THE EXTENDED STORAGE (USB DRIVE FOR GAMES)", "РАСШИРЕННОЕ ХРАНИЛИЩЕ (USB-ДИСК ДЛЯ ИГР)"),
-                                       T3(" WIRD MIT GELEERT – ", " WILL BE WIPED TOO – ", " ТОЖЕ БУДЕТ ОЧИЩЕНО — "), anzahl_bloecke(AR, gewBl[o].n, gewAnz[o]), T3(", alle Spiele und Dateien darauf sind danach weg !!!\n\n", ", all games and files on it will be gone !!!\n\n", ", все игры и файлы на накопителе будут удалены !!!\n\n"));
+                                       T3(" WIRD MIT GELEERT – ", " WILL BE WIPED TOO – ", " ТОЖЕ БУДЕТ ОЧИЩЕНО - "), anzahl_bloecke(AR, gewBl[o].n, gewAnz[o]), T3(", alle Spiele und Dateien darauf sind danach weg !!!\n\n", ", all games and files on it will be gone !!!\n\n", ", все игры и файлы на накопителе будут удалены !!!\n\n"));
             else warn = VERB(AR, warn, o == ORT_M2 ? T3("Die M.2-SSD", "The M.2 SSD", "SSD M.2") : T3("Der erweiterte Speicher (USB-Festplatte für Spiele)", "The extended storage (USB drive for games)", "Расширенное хранилище (USB-диск для игр)"), T3(" bleibt unangetastet.\n\n", " stays untouched.\n\n", " останется без изменений.\n\n"));
             continue;
         }
         if (leeren[o]) warn = VERB(AR, warn, T3("!!! ACHTUNG: ", "!!! WARNING: ", "!!! ВНИМАНИЕ: "), o == ORT_M2 ? T3("DIE M.2-SSD", "THE M.2 SSD", "SSD M.2") : T3("DER USB-SPEICHER", "THE USB STORAGE", "USB-ХРАНИЛИЩЕ"),
-                                   T3(" WIRD MIT GELEERT – ", " WILL BE WIPED TOO – ", " ТОЖЕ БУДЕТ ОЧИЩЕНО — "), zahl(AR, gewAnz[o]), eintraege(gewAnz[o]), T3(", alle Spiele und Dateien darauf sind danach weg !!!\n\n", ", all games and files on it will be gone !!!\n\n", ", все игры и файлы на накопителе будут удалены !!!\n\n"));
+                                   T3(" WIRD MIT GELEERT – ", " WILL BE WIPED TOO – ", " ТОЖЕ БУДЕТ ОЧИЩЕНО - "), zahl(AR, gewAnz[o]), eintraege(gewAnz[o]), T3(", alle Spiele und Dateien darauf sind danach weg !!!\n\n", ", all games and files on it will be gone !!!\n\n", ", все игры и файлы на накопителе будут удалены !!!\n\n"));
         else warn = VERB(AR, warn, o == ORT_M2 ? T3("Die M.2-SSD", "The M.2 SSD", "SSD M.2") : T3("Der USB-Speicher", "The USB storage", "USB-хранилище"), T3(" bleibt unangetastet.\n\n", " stays untouched.\n\n", " останется без изменений.\n\n"));
     }
     if (jbAnz > 0 && !jbLoeschen) warn = VERB(AR, warn, T3("Die Jailbreak-Einstiege bleiben.\n\n", "The jailbreak entries stay.\n\n", "Точки входа джейлбрейка останутся.\n\n"));
     a->leeren_m2 = m2Leeren; a->leeren_usb = usbLeeren;   /* Codex-Prüfung 50: die Zusammenfassung muss wissen, was mit geleert wird */
-    const char *antw = frage_text(a, VERB(AR, warn, ablauf_zusammenfassung(a, true), T3("\n\nZum Bestätigen LÖSCHEN eintippen (alles andere = abbrechen):", "\n\nType DELETE to confirm (anything else = cancel):", "\n\nВведите DELETE для подтверждения (любой другой ввод — отмена):")), T3("Endgültig löschen?", "Delete permanently?", "Удалить безвозвратно?"));
+    const char *antw = frage_text(a, VERB(AR, warn, ablauf_zusammenfassung(a, true), T3("\n\nZum Bestätigen LÖSCHEN eintippen (alles andere = abbrechen):", "\n\nType DELETE to confirm (anything else = cancel):", "\n\nВведите DELETE для подтверждения (любой другой ввод - отмена):")), T3("Endgültig löschen?", "Delete permanently?", "Удалить безвозвратно?"));
     bool bestaetigt = antw != NULL && (SP_EN ? !strcmp(antw, "DELETE") : (!strcmp(antw, "LOESCHEN") || !strcmp(antw, "LÖSCHEN")));
     if (!bestaetigt) {
-        logz(a, T3("Abgebrochen – nichts verändert.", "Cancelled – nothing changed.", "Отменено — ничего не изменено."));
+        logz(a, T3("Abgebrochen – nichts verändert.", "Cancelled – nothing changed.", "Отменено - ничего не изменено."));
         a->leeren_m2 = a->leeren_usb = false;
         alles_abwaehlen(a); liste_neu(a); ablauf_hintergrund_starten(a);
         return;
@@ -857,7 +857,7 @@ void ablauf_auswahl(ablauf *a)
                                                  : T(" Einträge außerhalb der internen SSD gewählt (M.2, erweiterter Speicher, USB-Laufwerk):\n", " entries outside the internal SSD (M.2, extended storage, USB drive):\n"))), l,
                 schluss),
                 T3("Außerhalb der internen SSD", "Outside the internal SSD", "За пределами внутреннего SSD"), T3("Abbrechen", "Cancel", "Отмена"), T3("Weiter (diese Einträge löschen)", "Continue (delete these entries)", "Продолжить (удалить эти элементы)")))
-        { logz(a, T3("Abgebrochen – nichts verändert.", "Cancelled – nothing changed.", "Отменено — ничего не изменено.")); kern_sm_zuruecksetzen(KN); ablauf_hintergrund_starten(a); return; }
+        { logz(a, T3("Abgebrochen – nichts verändert.", "Cancelled – nothing changed.", "Отменено - ничего не изменено.")); kern_sm_zuruecksetzen(KN); ablauf_hintergrund_starten(a); return; }
     }
     /* NEU 1.0.6 (da_Chris86 29.10.2026 07:28): gewählte Jailbreak-Einstiege - deutliche Warnung mit Namen */
     {
@@ -869,13 +869,13 @@ void ablauf_auswahl(ablauf *a)
             if (!frage_wahl(a, VERB(AR, T("ACHTUNG – du hast ", "WARNING – you selected "), zahl(AR, jn), jn == 1 ? T(" Eintrag gewählt, der zu deinem Jailbreak gehört:\n", " entry that belongs to your jailbreak:\n") : T(" Einträge gewählt, die zu deinem Jailbreak gehören:\n", " entries that belong to your jailbreak:\n"), l,
                     T("\n\nWerden sie gelöscht, funktioniert dieser Jailbreak erst wieder, wenn er neu eingerichtet ist.\n\nGelöscht wird erst nach der Abschlussfrage.", "\n\nIf they are deleted, this jailbreak only works again once it has been set up again.\n\nNothing is deleted before the final question.")),
                     "Jailbreak", T3("Abbrechen", "Cancel", "Отмена"), T3("Weiter (trotzdem löschen)", "Continue (delete anyway)", "Продолжить (всё равно удалить)")))
-            { logz(a, T3("Abgebrochen – nichts verändert.", "Cancelled – nothing changed.", "Отменено — ничего не изменено.")); kern_sm_zuruecksetzen(KN); ablauf_hintergrund_starten(a); return; }
+            { logz(a, T3("Abgebrochen – nichts verändert.", "Cancelled – nothing changed.", "Отменено - ничего не изменено.")); kern_sm_zuruecksetzen(KN); ablauf_hintergrund_starten(a); return; }
         }
     }
     groesse_ermitteln(a);
     if (KN) KN->KOMPLETT_LAUF = false;
     if (!frage_wahl(a, ablauf_zusammenfassung(a, false), T3("Endgültig löschen?", "Delete permanently?", "Удалить безвозвратно?"), T3("Abbrechen", "Cancel", "Отмена"), T3("Jetzt endgültig löschen", "Delete permanently now", "Удалить безвозвратно сейчас")))
-    { logz(a, T3("Abgebrochen – nichts verändert.", "Cancelled – nothing changed.", "Отменено — ничего не изменено.")); kern_sm_zuruecksetzen(KN); ablauf_hintergrund_starten(a); return; }
+    { logz(a, T3("Abgebrochen – nichts verändert.", "Cancelled – nothing changed.", "Отменено - ничего не изменено.")); kern_sm_zuruecksetzen(KN); ablauf_hintergrund_starten(a); return; }
     a->selbst_modus = 2;                     /* Auswahl: am Ende fragen, ob PS5 Cleanup auch weg soll */
     loesche_jetzt(a);
     a->selbst_modus = 0;
@@ -904,7 +904,7 @@ void ablauf_suchen(ablauf *a, const char *modell, const char *firmware)
         logz(a, T3("Das betroffene Spiel ist GESPERRT. Lass den Game Compressor erst fertig werden.", "The affected game is LOCKED. Let the Game Compressor finish first.", "Эта игра ЗАБЛОКИРОВАНА. Дождитесь завершения работы Game Compressor."));
     }
     liste_neu(a);
-    if (KN->Funde.n == 0) logz(a, T3("Nichts zu tun – die PS5 ist bereits sauber.", "Nothing to do – the PS5 is already clean.", "Очистка не требуется — PS5 уже очищена."));
+    if (KN->Funde.n == 0) logz(a, T3("Nichts zu tun – die PS5 ist bereits sauber.", "Nothing to do – the PS5 is already clean.", "Очистка не требуется - PS5 уже очищена."));
     else logz(a, VERB(AR, zahl(AR, KN->Funde.n), eintraege(KN->Funde.n), T3(" gefunden. Nichts wurde verändert.", " found. Nothing was changed.", " найдено. Ничего не изменено.")));
     { const char *h = h_trim(AR, kern_speicher_hinweis(KN)); if (h[0]) logz(a, h); }
     /* NEU 1.0.7 (da_Chris86 31.10.2026 19:56): installierte PS4-Spiele ins Protokoll (Name, Kennung, Ort, Größe, Update, Lizenz) */
@@ -937,10 +937,10 @@ void ablauf_starte(ablauf *a, void (*fn)(void *), void *arg)
     FANGE {
         if (ausn_art == AUSN_ABBRUCH && zugriff_speicher_gebremst) {
             bremse_melden(a);
-            stand(a, T3("Sicherheitsstopp – Speicher knapp.", "Safety stop – low memory.", "Защитная остановка — недостаточно памяти."), 0);
+            stand(a, T3("Sicherheitsstopp – Speicher knapp.", "Safety stop – low memory.", "Защитная остановка - недостаточно памяти."), 0);
             kern_sm_zuruecksetzen(KN);
         } else if (ausn_art == AUSN_ABBRUCH) {
-            logz(a, T3("Abgebrochen – nichts gelöscht.", "Cancelled – nothing deleted.", "Отменено — ничего не удалено."));
+            logz(a, T3("Abgebrochen – nichts gelöscht.", "Cancelled – nothing deleted.", "Отменено - ничего не удалено."));
             stand(a, T3("Abgebrochen.", "Cancelled.", "Отменено."), 0);
             kern_sm_zuruecksetzen(KN);
             if (ablauf_verbunden(a)) ablauf_hintergrund_starten(a);
@@ -965,7 +965,7 @@ void ablauf_deinstallieren(ablauf *a)
     if (!frage_wahl(a, T("PS5 Cleanup deinstallieren?\n\nWIRD ENTFERNT: nur PS5 Cleanup selbst – das Programm, die App mit ihrer Kachel, die eigenen Daten und die Protokolle auf der Konsole.\n\nBLEIBT: deine Spiele, Spielstände und Daten – und Protokolle auf einem USB-Laufwerk.",
                          "Uninstall PS5 Cleanup?\n\nREMOVED: only PS5 Cleanup itself – the program, the app with its tile, its own data and the logs on the console.\n\nSTAYS: your games, saves and data – and logs on a USB drive."),
                     "PS5 Cleanup", T3("Behalten", "Keep", "Оставить"), T3("Deinstallieren", "Uninstall", "Деинсталлировать"))) {
-        logz(a, T3("Deinstallieren abgebrochen – nichts verändert.", "Uninstall cancelled – nothing changed.", "Деинсталляция отменена — ничего не изменено."));
+        logz(a, T3("Deinstallieren abgebrochen – nichts verändert.", "Uninstall cancelled – nothing changed.", "Деинсталляция отменена - ничего не изменено."));
         return;
     }
     logz(a, T3("Entferne PS5 Cleanup selbst ...", "Removing PS5 Cleanup itself ...", "Удаление самого PS5 Cleanup ..."));
@@ -982,7 +982,7 @@ void ablauf_deinstallieren(ablauf *a)
                                              : KN->SELBST_UEBERGEBEN ? T("PS5 Cleanup hat seine Dateien entfernt. Kachel und App werden gleich nach dem Beenden entfernt – danach kommt eine Benachrichtigung.",   /* 1.4: Deinstallieren beendet ohne Tastendruck */
                                                                          "PS5 Cleanup has removed its files. Tile and app are removed right after it closes – a notification follows.")
                                                                      : T3("PS5 Cleanup hat sich selbst entfernt.", "PS5 Cleanup has removed itself.", "PS5 Cleanup удалил себя."))
-                           : T3("PS5 Cleanup konnte sich nicht ganz selbst entfernen – siehe Protokoll.", "PS5 Cleanup could not remove itself completely – see log.", "Не удалось полностью удалить PS5 Cleanup — см. журнал.");
+                           : T3("PS5 Cleanup konnte sich nicht ganz selbst entfernen – siehe Protokoll.", "PS5 Cleanup could not remove itself completely – see log.", "Не удалось полностью удалить PS5 Cleanup - см. журнал.");
     logz(a, t);
     if (a->ui.fertig) a->ui.fertig(a->ui.ctx, t, f == 0, "", "");
 }

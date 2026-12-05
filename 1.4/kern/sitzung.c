@@ -122,7 +122,7 @@ static bool kein_ordner(sitzung *s, const char *pfad)
 const char *s_verweigert_text(sitzung *s, const char *pfad, antwort a)
 {
     return VERB(s->a, T3("PS5 verweigert den Zugriff auf ", "PS5 denies access to ", "PS5 запрещает доступ к "), pfad, " (", a.text, ")",
-                T3(" – zur Sicherheit wird abgebrochen.", " – stopping to be safe.", " — остановка в целях безопасности."));
+                T3(" – zur Sicherheit wird abgebrochen.", " – stopping to be safe.", " - остановка в целях безопасности."));
 }
 
 /* NEU 1.2 (Leistung beim Nachschauen): Ordnerlisten einer Suche merken - offene Adressierung, Speicher der Sitzung (= der Suche) */
@@ -175,7 +175,7 @@ dliste *s_liste(sitzung *s, const char *pfad, bool streng)
     kdliste *l = daten_liste(s, pfad);
     if (!l) {
         if (streng) wirf(AUSN_IO, VERB(s->a, T3("Ordner ", "Folder ", "Папка "), pfad,
-                     T3(" konnte nicht vollständig gelesen werden – bitte nochmal verbinden.", " could not be read completely – please connect again.", " не прочитана полностью — подключитесь повторно.")));
+                     T3(" konnte nicht vollständig gelesen werden – bitte nochmal verbinden.", " could not be read completely – please connect again.", " не прочитана полностью - подключитесь повторно.")));
         return NULL;
     }
     if (!s->merken) return zerlege(s, l);

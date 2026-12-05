@@ -295,7 +295,7 @@ static const char *schutz_stopp_text(void) { g_schutzstopps++; return stopp_text
 static bool selbst_gesperrt(kern *k, const char *p, bool melden)
 {
     if (!kern_selbstschutz_gesperrt(k, p)) return false;
-    if (melden) melde(k, VERB(A, schutz_stopp_text(), p, (T3(" gehört zu PS5 Cleanup selbst – jetzt nichts gelöscht (PS5 Cleanup selbst kommt erst ganz am Ende dran).", " belongs to PS5 Cleanup itself – nothing deleted now (PS5 Cleanup itself only comes at the very end).", " относится к самому PS5 Cleanup — сейчас ничего не удалено (сам PS5 Cleanup удаляется только в самом конце)."))));   /* NEU 1.0.8 (F1) */
+    if (melden) melde(k, VERB(A, schutz_stopp_text(), p, (T3(" gehört zu PS5 Cleanup selbst – jetzt nichts gelöscht (PS5 Cleanup selbst kommt erst ganz am Ende dran).", " belongs to PS5 Cleanup itself – nothing deleted now (PS5 Cleanup itself only comes at the very end).", " относится к самому PS5 Cleanup - сейчас ничего не удалено (сам PS5 Cleanup удаляется только в самом конце)."))));   /* NEU 1.0.8 (F1) */
     return true;
 }
 
@@ -306,7 +306,7 @@ static bool beschaedigt(kern *k, const char *p, bool melden)
 {
     bool b = strcmp(h_net_text(A, p), p) != 0;
     for (const char *c = p; *c && !b; c++) if (c[0] == '/' && c[1] == ' ') b = true;
-    if (b && melden) melde(k, VERB(A, schutz_stopp_text(), h_net_text(A, p), T3(" hat beschädigte Zeichen im Namen – nichts gelöscht.", " has damaged characters in its name – nothing deleted.", " содержит повреждённые символы в имени — ничего не удалено.")));
+    if (b && melden) melde(k, VERB(A, schutz_stopp_text(), h_net_text(A, p), T3(" hat beschädigte Zeichen im Namen – nichts gelöscht.", " has damaged characters in its name – nothing deleted.", " содержит повреждённые символы в имени - ничего не удалено.")));
     return b;
 }
 
@@ -445,8 +445,8 @@ static bool pruefung_vorab(kern *k, const char *p, bool melden)
 {
     if (selbst_gesperrt(k, p, melden)) return false;
     if (beschaedigt(k, p, melden)) return false;
-    if (!kern_erlaubt(k, p)) { if (melden) melde(k, VERB(A, schutz_stopp_text(), p, T3(" ist gesperrt – nichts gelöscht.", " is protected – nothing deleted.", " защищён — ничего не удалено."))); return false; }
-    if (!kern_ohne_verknuepfung(k, p)) { if (melden) melde(k, VERB(A, schutz_stopp_text(), p, T3(" liegt hinter einer Verknüpfung – nichts gelöscht.", " is behind a symlink – nothing deleted.", " находится за символической ссылкой — ничего не удалено."))); return false; }
+    if (!kern_erlaubt(k, p)) { if (melden) melde(k, VERB(A, schutz_stopp_text(), p, T3(" ist gesperrt – nichts gelöscht.", " is protected – nothing deleted.", " защищён - ничего не удалено."))); return false; }
+    if (!kern_ohne_verknuepfung(k, p)) { if (melden) melde(k, VERB(A, schutz_stopp_text(), p, T3(" liegt hinter einer Verknüpfung – nichts gelöscht.", " is behind a symlink – nothing deleted.", " находится за символической ссылкой - ничего не удалено."))); return false; }
     return true;
 }
 enum { PR_NEIN = 0, PR_JA = 1, PR_WEG = 2, PR_LINK = 3 };   /* PR_WEG: gibt es nicht (mehr), PR_LINK: ist selbst eine Verknüpfung - nur sie löschen */
@@ -458,12 +458,12 @@ static int pruefung_ort(kern *k, const char *p, bool melden)
     datei *selbst = NULL;
     if (el) { const char *b = h_blatt(A, p); for (int i = 0; i < el->n; i++) if (strcmp(el->e[i].name, b) == 0) { selbst = &el->e[i]; break; } }
     if (selbst != NULL && selbst->ist_link) return PR_LINK;
-    if (selbst == NULL) { if (melden) melde(k, VERB(A, schutz_stopp_text(), p, T3(" steht nicht in der Ordnerliste – nichts gelöscht.", " is not in the folder listing – nothing deleted.", " отсутствует в списке папок — ничего не удалено."))); return PR_NEIN; }
+    if (selbst == NULL) { if (melden) melde(k, VERB(A, schutz_stopp_text(), p, T3(" steht nicht in der Ordnerliste – nichts gelöscht.", " is not in the folder listing – nothing deleted.", " отсутствует в списке папок - ничего не удалено."))); return PR_NEIN; }
     /* 27.10.2026 (Codex-Prüfung 24): auch für einzeln gewählte Dateien und unabhängig vom Selbstschutz (gleich wie Windows 1.0.6) */
     const char *fund = NULL;
     if (nachkomme_geschuetzt(k, p)) fund = p;
     if (fund || (selbst->ist_ordner && baum_hat_geschuetztes(k, p, &fund, 0))) {
-        if (melden) melde(k, VERB(A, schutz_stopp_text(), p, T3(" enthält Geschütztes (", " contains something protected (", " содержит защищённые данные ("), fund, T3(") – nichts gelöscht.", ") – nothing deleted.", ") — ничего не удалено.")));
+        if (melden) melde(k, VERB(A, schutz_stopp_text(), p, T3(" enthält Geschütztes (", " contains something protected (", " содержит защищённые данные ("), fund, T3(") – nichts gelöscht.", ") – nothing deleted.", ") - ничего не удалено.")));
         return PR_NEIN;
     }
     return PR_JA;
@@ -508,7 +508,7 @@ static bool loeschen_ausfuehren(kern *k, const char *p)
             if (ra.text && strstr(ra.text, PS5C_ZIEL_KEIN_ORDNER) && rd.code >= 400 && rd.text && rd.text[0]) ra = rd;
             if (k->RM_ERFASSEN && ra.code >= 400) rm_zeile_mit(k, ra.text, "datei");   /* NEU 1.0.7: QR-Rückmeldung */
             /* NEU 1.0.10 (PS5-Löschtest 12.11.2026, Playden-Spielstände): die Antwort des Löschens mit ins Protokoll - sonst bleibt der Grund unbekannt */
-            melde(k, VERB(A, stopp_text(), p, T3(" ließ sich nicht sicher als Ganzes löschen – der Rest bleibt stehen (", " could not be deleted safely as a whole – the rest is kept (", " не удалось безопасно удалить целиком — остаток сохранён ("),
+            melde(k, VERB(A, stopp_text(), p, T3(" ließ sich nicht sicher als Ganzes löschen – der Rest bleibt stehen (", " could not be deleted safely as a whole – the rest is kept (", " не удалось безопасно удалить целиком - остаток сохранён ("),
                           ra.text && ra.text[0] ? ra.text : "?", ")."));
             return false;
         }
@@ -600,7 +600,7 @@ static bool leeren_ordner_loeschen(kern *k, const char *p)
     if (!pruefung_vorab(k, p, true)) return false;   /* NEU 1.1 (Schritt 4): dieselben Prüfungen wie loeschen() */
     if (!s_existiert(k->S, p)) { k->WAR_SCHON_WEG++; return true; }
     dliste *l = s_liste(k->S, p, true);
-    if (l == NULL || l->n != 0) { melde(k, VERB(A, "  ", p, T3(" ist nicht mehr leer – bleibt stehen.", " is no longer empty – kept.", " больше не пуст — сохранён."))); return false; }
+    if (l == NULL || l->n != 0) { melde(k, VERB(A, "  ", p, T3(" ist nicht mehr leer – bleibt stehen.", " is no longer empty – kept.", " больше не пуст - сохранён."))); return false; }
     s_befehl(k->S, BEF_RMD, p);
     return !s_existiert(k->S, p);
 }
@@ -714,8 +714,8 @@ static const char *eingebunden_ohne_sm(kern *k)
     if (!zugriff_prog_laeuft || zugriff_prog_laeuft("shadowmount") != 0) return NULL;
     k->SM_SICHER_AUS = true;   /* NEU 1.4 (#260, 27.11.2026): dann bleibt nur, was gerade eingebunden ist (sm_eintrag_frei) */
     return s_existiert(k->S, "/user/data/krakenmount")
-        ? T3("ShadowMount läuft nicht – die Spiele hat vermutlich Kraken Mount eingebunden.", "ShadowMount is not running – the games were probably mounted by Kraken Mount.", "ShadowMount не запущен — игры, вероятно, подключены через Kraken Mount.")
-        : T3("ShadowMount läuft nicht – die Spiele hat ein anderes Programm eingebunden.", "ShadowMount is not running – the games were mounted by another program.", "ShadowMount не запущен — игры подключены другой программой.");
+        ? T3("ShadowMount läuft nicht – die Spiele hat vermutlich Kraken Mount eingebunden.", "ShadowMount is not running – the games were probably mounted by Kraken Mount.", "ShadowMount не запущен - игры, вероятно, подключены через Kraken Mount.")
+        : T3("ShadowMount läuft nicht – die Spiele hat ein anderes Programm eingebunden.", "ShadowMount is not running – the games were mounted by another program.", "ShadowMount не запущен - игры подключены другой программой.");
 }
 static smzustand unbekannt(kern *k, const char *grund)
 {
@@ -780,7 +780,7 @@ smzustand kern_shadowmount_anhalten(kern *k)
     /* NEU 1.1 (Entscheidung da_Chris86 25.10.2026, A9): In der Simulation wird ShadowMount NIE
      * angefasst. Die Simulation nimmt einen erfolgreichen Stopp an und sagt das deutlich. */
     if (k->simulation) {
-        melde(k, T3("  SIMULATION: Hier würde ShadowMount angehalten – es wird nichts angehalten.", "  SIMULATION: ShadowMount would be stopped here – nothing is stopped.", "  СИМУЛЯЦИЯ: здесь ShadowMount был бы остановлен — ничего не остановлено."));
+        melde(k, T3("  SIMULATION: Hier würde ShadowMount angehalten – es wird nichts angehalten.", "  SIMULATION: ShadowMount would be stopped here – nothing is stopped.", "  СИМУЛЯЦИЯ: здесь ShadowMount был бы остановлен - ничего не остановлено."));
         return SM_ANGEHALTEN_Z;
     }
     volatile smzustand z = SM_UNBEKANNT;
@@ -1082,11 +1082,11 @@ static int sony_entfernen_innen(kern *k, const char *ordner, const char *id, con
     if (r.code == 226) { if (r.art & ANTW_DB_AUSGETRAGEN) k->AUS_KACHELDB++; *grund = antwort_grund(A, r); return 4; }   /* AUS_KACHELDB: NEU 1.3 (Codex-Prüfung 459) */
     if (r.code == 451) { *grund = antwort_grund(A, r); return 3; }
     k->SonyAbgelehnt = r.code == 553;   /* NEU 1.0.10 (Codex-Prüfung 171, 1): nur eine ausdrückliche Ablehnung des ersten Auftrags */
-    if (r.code != 200) { *grund = VERB(A, T3("Entfernung unvollständig – ", "Removal incomplete – ", "Удаление не завершено — "), antwort_grund(A, r)); return 0; }   /* 01.11.2026: den Grund nennt die Plattform selbst */
+    if (r.code != 200) { *grund = VERB(A, T3("Entfernung unvollständig – ", "Removal incomplete – ", "Удаление не завершено - "), antwort_grund(A, r)); return 0; }   /* 01.11.2026: den Grund nennt die Plattform selbst */
     double bis = jetzt() + (k->SONY_WARTEN_S > 0 ? k->SONY_WARTEN_S : 300);   /* NEU 1.1: bis 5 Minuten (bis 1.0.10: 60 s) */
     while (s_existiert(k->S, ordner)) {
         /* Codex-Prüfung 32: dann NICHT selbst weiterlöschen (Sony arbeitet evtl. noch - Wettlauf) */
-        if (jetzt() > bis) { *grund = T3("Sony löscht nach 5 Minuten noch im Hintergrund – der Rest bleibt vorerst stehen, später nochmal nachschauen", "Sony is still deleting in the background after 5 minutes – the rest stays for now, scan again later", "Sony продолжает удаление в фоне спустя 5 минут — остаток пока сохранён, повторите сканирование позже"); return 2; }
+        if (jetzt() > bis) { *grund = T3("Sony löscht nach 5 Minuten noch im Hintergrund – der Rest bleibt vorerst stehen, später nochmal nachschauen", "Sony is still deleting in the background after 5 minutes – the rest stays for now, scan again later", "Sony продолжает удаление в фоне спустя 5 минут - остаток пока сохранён, повторите сканирование позже"); return 2; }
         warte(k, 500);
     }
     return 1;
@@ -1168,7 +1168,7 @@ static bool wege_geprueft(kern *k, const char *const *pfade, int n, const char *
         VERSUCHE { r = s_befehl(k->S, BEF_ORT_FRAGE, pfade[j]); } FANGE { if (ausn_art == AUSN_ABBRUCH) WEITERWERFEN(); r.code = 550; r.text = ausn_text; } ENDE_VERSUCHE;
         if (r.code == 200 || (r.code == 502 && k->simulation)) continue;
         *grund = VERB(A, T("der Weg zu ", "the path to "), pfade[j], T3(" ließ sich nicht sicher öffnen (", " could not be opened safely (", " не удалось безопасно открыть ("), antwort_grund(A, r),
-                      T3(") – darum nichts ausgetragen", ") – so nothing was removed from the list", ") — поэтому из списка ничего не удалено"));
+                      T3(") – darum nichts ausgetragen", ") – so nothing was removed from the list", ") - поэтому из списка ничего не удалено"));
         return false;
     }
     return true;
@@ -1190,7 +1190,7 @@ static int kachel_db_weg(kern *k, const eintrag *f, const char **grund)
         if (r.code == 200) { k->AUS_KACHELDB++; return 1; }
     }
     *grund = VERB(A, *grund && (*grund)[0] ? *grund : T("Sony hat abgelehnt", "Sony refused"),
-                  T3(" – aus Sonys Datenbank ließ sie sich auch nicht austragen: ", " – it could not be removed from Sony's database either: ", " — удалить запись из базы данных Sony также не удалось: "), h_r(A, antwort_grund(A, r), " - nichts geändert$", ""));
+                  T3(" – aus Sonys Datenbank ließ sie sich auch nicht austragen: ", " – it could not be removed from Sony's database either: ", " - удалить запись из базы данных Sony также не удалось: "), h_r(A, antwort_grund(A, r), " - nichts geändert$", ""));
     return 0;
 }
 /* nach dem Austragen aus Sonys Datenbank: liegt das Programm der Kachel noch da (ein Eintrag unter ihr, nicht mit gelöscht), kann es sie beim
@@ -1201,7 +1201,7 @@ static void kachel_db_hinweis(kern *k, const eintrag *f)
         const eintrag *g = k->Funde.e[i];
         if (g == f || (g->ToolKachel != f && g->Begleit != f) || g->Wahl || g->Erkannt) continue;   /* Erkannt: Daten, kein Programm */
         melde(k, VERB(A, T3("    HINWEIS: Das Programm dieser Kachel liegt noch da (", "    NOTE: the program of this tile is still there (", "    ПРИМЕЧАНИЕ: программа этой плитки всё ещё существует ("), g->Text,
-                      T3(") – startet es wieder, kann es die Kachel neu anlegen. Dann auch das Programm löschen.", ") – if it starts again it may create the tile again. Then delete the program too.", ") — при повторном запуске она может снова создать плитку. В таком случае удалите и программу.")));
+                      T3(") – startet es wieder, kann es die Kachel neu anlegen. Dann auch das Programm löschen.", ") – if it starts again it may create the tile again. Then delete the program too.", ") - при повторном запуске она может снова создать плитку. В таком случае удалите и программу.")));
         return;
     }
 }
@@ -1239,7 +1239,7 @@ static bool kachel_bleibt(kern *k, const eintrag *f, const char *grund, unsigned
     /* da_Chris86 14.11.2026 15:51: hat die Plattform vor dem Scheitern schon etwas veraendert (Einbindung geloest, Sonys Liste repariert),
      * ist der Eintrag nicht "unveraendert" - ehrlich TEILWEISE melden, der Grund nennt, was veraendert wurde */
     if (art & ANTW_VERAENDERT) {   /* NEU 1.1 (Schritt 5): aus der Antwort, nicht mehr aus dem Text */
-        melde(k, VERB(A, T("  TEILWEISE entfernt   ", "  PARTLY removed   "), f->Text, "   (", grund, T3(" – die Kachel bleibt)", " – the tile stays)", " — плитка остаётся)")));
+        melde(k, VERB(A, T("  TEILWEISE entfernt   ", "  PARTLY removed   "), f->Text, "   (", grund, T3(" – die Kachel bleibt)", " – the tile stays)", " - плитка остаётся)")));
         sl_add(A, &k->GEISTER, geist_name(k, f));   /* NEU 1.1: die Kachel bleibt im Menü - am Ende mit aufführen */
         return true;
     }
@@ -1263,7 +1263,7 @@ static bool kachel_bleibt(kern *k, const eintrag *f, const char *grund, unsigned
     melde(k, VERB(A, T("  unverändert   ", "  unchanged   "), f->Text, "   (", g,
                   angenommen ? T(" – PS5 Cleanup hat selbst nichts gelöscht; Sony kann die App aber noch im Hintergrund entfernen – nach einem Neustart nochmal nachschauen)",
                                  " – PS5 Cleanup deleted nothing itself; Sony may still remove the app in the background – check again after a restart)")
-                             : T3(" – die App bleibt vollständig erhalten, es wurde nichts gelöscht)", " – the app stays complete, nothing was deleted)", " — приложение полностью сохранено, ничего не удалено)")));
+                             : T3(" – die App bleibt vollständig erhalten, es wurde nichts gelöscht)", " – the app stays complete, nothing was deleted)", " - приложение полностью сохранено, ничего не удалено)")));
     sl_add(A, &k->UNVERAENDERT, f->Text);
     return false;
 }
@@ -1364,9 +1364,9 @@ static const char *sm_schlusstext(kern *k, const pliste *gewaehlt)
         for (int j = 0; j < f->Pfade.n; j++) if (h_gleich(f->Pfade.e[j], SM_ORDNER) || h_gleich(f->Pfade.e[j], "/user/data")) smDatenWeg = true;
         if (f->Quelle[0]) kachelnWeg = true;
     }
-    if (smDatenWeg) return T3("ShadowMount wurde mitgelöscht – richte es neu ein, dann erscheinen die Spiele auf der M.2 wieder als Kacheln.", "ShadowMount was deleted too – set it up again and the games on the M.2 will show up as tiles again.", "ShadowMount также удалён — настройте его заново, и игры на M.2 снова появятся в меню.");
-    if (k->PROG_BEENDET) return T3("Programme im Hintergrund wurden beendet – was du brauchst (z. B. PS4Mount), neu laden. Empfohlen: die PS5 neu starten.", "Background programs were closed – load again what you need (e.g. PS4Mount). Recommended: restart the PS5.", "Фоновые программы закрыты — запустите нужные заново (например, PS4Mount). Рекомендуется перезапустить PS5.");   /* da_Chris86 14.11.2026 11:00 */
-    if (k->SM_ANGEHALTEN) return T3("ShadowMount wurde angehalten – zum Weiterspielen einfach neu laden.", "ShadowMount was stopped – just load it again to keep playing.", "ShadowMount остановлен — запустите его снова, чтобы продолжить игру.");
+    if (smDatenWeg) return T3("ShadowMount wurde mitgelöscht – richte es neu ein, dann erscheinen die Spiele auf der M.2 wieder als Kacheln.", "ShadowMount was deleted too – set it up again and the games on the M.2 will show up as tiles again.", "ShadowMount также удалён - настройте его заново, и игры на M.2 снова появятся в меню.");
+    if (k->PROG_BEENDET) return T3("Programme im Hintergrund wurden beendet – was du brauchst (z. B. PS4Mount), neu laden. Empfohlen: die PS5 neu starten.", "Background programs were closed – load again what you need (e.g. PS4Mount). Recommended: restart the PS5.", "Фоновые программы закрыты - запустите нужные заново (например, PS4Mount). Рекомендуется перезапустить PS5.");   /* da_Chris86 14.11.2026 11:00 */
+    if (k->SM_ANGEHALTEN) return T3("ShadowMount wurde angehalten – zum Weiterspielen einfach neu laden.", "ShadowMount was stopped – just load it again to keep playing.", "ShadowMount остановлен - запустите его снова, чтобы продолжить игру.");
     if (kachelnWeg) return T3("Die Spiele auf der Platte erscheinen wieder als Kacheln, sobald ShadowMount läuft.", "The games on the SSD/M.2 will show up as tiles again once ShadowMount is running.", "Игры на SSD/M.2 снова появятся в меню после запуска ShadowMount.");
     return "";
 }
@@ -1429,7 +1429,7 @@ static int medien_ueber_sony_innen(kern *k, const eintrag *f, const char **grund
     for (int j = 0; j < f->Pfade.n; j++)
         if (h_m(f->Pfade.e[j], "^/user/av_contents/(photo|video)/") && s_existiert(k->S, f->Pfade.e[j])) medien_sammeln(k, f->Pfade.e[j], 0, &m, &fremd);
     if (fremd.n > 0) {
-        *grund = VERB(A, T3("unbekannte Datei im Aufnahme-Ordner (Sony kann sie nicht zuordnen) – darum bleibt alles: ", "unknown file in the capture folder (Sony cannot assign it) – so everything stays: ", "неизвестный файл в папке снимков (Sony не может его сопоставить) — поэтому всё сохранено: "), fremd.e[0]);
+        *grund = VERB(A, T3("unbekannte Datei im Aufnahme-Ordner (Sony kann sie nicht zuordnen) – darum bleibt alles: ", "unknown file in the capture folder (Sony cannot assign it) – so everything stays: ", "неизвестный файл в папке снимков (Sony не может его сопоставить) - поэтому всё сохранено: "), fremd.e[0]);
         return 0;
     }
     for (int i = 0; i < m.n; i++) {                       /* erst alle prüfen, dann löschen */
@@ -1589,18 +1589,18 @@ static int playden_schliessen(kern *k)
         return 1;
     }
     if (r.code == 200) {
-        if (k->simulation) { melde(k, T3("  SIMULATION: Playden läuft – hier würde PS5 Cleanup es beenden (Playdens eigener Befehl).", "  SIMULATION: Playden is running – PS5 Cleanup would close it here (Playden's own command).", "  СИМУЛЯЦИЯ: Playden запущен — здесь PS5 Cleanup закрыл бы его (собственной командой Playden).")); return 1; }
-        melde(k, T3("  Playden läuft – beende es mit Playdens eigenem Befehl und warte, bis es zu ist ...", "  Playden is running – closing it with Playden's own command and waiting until it is closed ...", "  Playden запущен — закрываем его собственной командой Playden и ждём завершения ..."));
+        if (k->simulation) { melde(k, T3("  SIMULATION: Playden läuft – hier würde PS5 Cleanup es beenden (Playdens eigener Befehl).", "  SIMULATION: Playden is running – PS5 Cleanup would close it here (Playden's own command).", "  СИМУЛЯЦИЯ: Playden запущен - здесь PS5 Cleanup закрыл бы его (собственной командой Playden).")); return 1; }
+        melde(k, T3("  Playden läuft – beende es mit Playdens eigenem Befehl und warte, bis es zu ist ...", "  Playden is running – closing it with Playden's own command and waiting until it is closed ...", "  Playden запущен - закрываем его собственной командой Playden и ждём завершения ..."));
         volatile antwort e = { 551, "" };
         VERSUCHE { e = s_befehl(k->S, BEF_PLAYDEN_ENDE, NULL); } FANGE { if (ausn_art == AUSN_ABBRUCH) WEITERWERFEN(); e.code = 551; e.text = ausn_text; } ENDE_VERSUCHE;
         if (e.code == 200) { melde(k, T3("  Playden ist beendet.", "  Playden has closed.", "  Playden завершил работу.")); return 1; }
         k->PL_GRUND = VERB(A, T3("Playden ließ sich nicht beenden (", "Playden could not be closed (", "Не удалось закрыть Playden ("), antwort_grund(A, e),
-                          T3(") – bitte Playden selbst schließen und nochmal löschen", ") – please close Playden yourself and delete again", ") — закройте Playden вручную и повторите удаление"));
+                          T3(") – bitte Playden selbst schließen und nochmal löschen", ") – please close Playden yourself and delete again", ") - закройте Playden вручную и повторите удаление"));
         melde(k, VERB(A, "  ", k->PL_GRUND));
         return 0;
     }
     if (k->simulation) { melde(k, T3("  SIMULATION: ob Playden läuft, lässt sich hier nicht prüfen.", "  SIMULATION: whether Playden is running cannot be checked here.", "  СИМУЛЯЦИЯ: здесь невозможно проверить, запущен ли Playden.")); return 1; }
-    k->PL_GRUND = T3("ob Playden läuft, ließ sich nicht prüfen – bitte Playden schließen und nochmal löschen", "whether Playden is running could not be checked – please close Playden and delete again", "не удалось проверить, запущен ли Playden — закройте Playden и повторите удаление");
+    k->PL_GRUND = T3("ob Playden läuft, ließ sich nicht prüfen – bitte Playden schließen und nochmal löschen", "whether Playden is running could not be checked – please close Playden and delete again", "не удалось проверить, запущен ли Playden - закройте Playden и повторите удаление");
     melde(k, VERB(A, "  ", k->PL_GRUND));
     return 0;
 }
@@ -1678,9 +1678,9 @@ static void playden_vorpruefen(kern *k, const pliste *gewaehlt)
         volatile antwort r = { 550, "" };
         VERSUCHE { r = s_befehl(k->S, BEF_PLAYDEN_PRUEFEN, pl_arg(k, i)); } FANGE { if (ausn_art == AUSN_ABBRUCH) WEITERWERFEN(); r.code = 550; r.text = ausn_text; } ENDE_VERSUCHE;
         const char *name = kern_name(A, kz);
-        if (r.code == 200 || r.code == 226) { melde(k, VERB(A, T("  geprüft   ", "  checked   "), name, T3(" – lässt sich austragen", " – can be removed from the lists", " — можно удалить из списков"))); continue; }
+        if (r.code == 200 || r.code == 226) { melde(k, VERB(A, T("  geprüft   ", "  checked   "), name, T3(" – lässt sich austragen", " – can be removed from the lists", " - можно удалить из списков"))); continue; }
         const char *grund = VERB(A, T3("Playdens Liste ließe sich danach nicht ändern: ", "Playden's list could not be changed afterwards: ", "Не удалось бы изменить список Playden после удаления: "), h_r(A, antwort_grund(A, r), " - nichts geändert$", ""),
-                                 T3(" – darum bleibt das ganze Spiel, wie es ist (keine halbe Deinstallation)", " – so the whole game stays as it is (no half uninstall)", " — поэтому игра полностью сохранена (без частичного удаления)"));
+                                 T3(" – darum bleibt das ganze Spiel, wie es ist (keine halbe Deinstallation)", " – so the whole game stays as it is (no half uninstall)", " - поэтому игра полностью сохранена (без частичного удаления)"));
         mt_setze(A, &k->PL_GESPERRT, id, (void *)grund);
         melde(k, VERB(A, T("  nicht möglich   ", "  not possible   "), name, "   (", grund, ")"));
     }
@@ -1709,7 +1709,7 @@ static void playden_austragen(kern *k, const pliste *gewaehlt, ergebnis *erg)
         if (sony != 0 && !kachel && !dateien) {
             const char *wg = sony == 1 ? T("Sony führt die Kachel noch", "Sony still lists the tile") : T("ob Sony die Kachel noch führt, ließ sich nicht prüfen", "whether Sony still lists the tile could not be checked");
             if (kz->PlNurListe) {
-                melde(k, VERB(A, T("  unverändert   ", "  unchanged   "), name, "   (", wg, T3(" – Playden behält das Spiel in seiner Liste, damit nichts halb entfernt ist)", " – Playden keeps the game in its list so nothing is half removed)", " — Playden сохраняет игру в списке, чтобы избежать частичного удаления)")));
+                melde(k, VERB(A, T("  unverändert   ", "  unchanged   "), name, "   (", wg, T3(" – Playden behält das Spiel in seiner Liste, damit nichts halb entfernt ist)", " – Playden keeps the game in its list so nothing is half removed)", " - Playden сохраняет игру в списке, чтобы избежать частичного удаления)")));
                 sl_add(A, &k->UNVERAENDERT, kz->Text); erg->Unveraendert++;
             } else if (sony != 1) {   /* (lehnt Sony ab, steht "unverändert" schon beim Eintrag oben) */
                 melde(k, VERB(A, T("  TEILWEISE entfernt   ", "  PARTLY removed   "), name, "   (", wg, T(" – darum nicht aus Playdens Liste ausgetragen. Später PS5 Cleanup nochmal nachschauen lassen: steht nur noch der Eintrag da, wird er angeboten)",
@@ -1719,7 +1719,7 @@ static void playden_austragen(kern *k, const pliste *gewaehlt, ergebnis *erg)
             continue;
         }
         if (kachel || dateien) {   /* ist noch da: Playden führt es zu Recht weiter (die Zeilen dazu stehen schon oben) */
-            if (kz->PlNurListe) { melde(k, VERB(A, T("  unverändert   ", "  unchanged   "), name, T3("   (Kachel oder Spieldateien sind inzwischen wieder da – Playden führt das Spiel zu Recht)", "   (tile or game files are back in the meantime – Playden lists the game rightly)", "   (плитка или файлы игры снова появились — игра обоснованно присутствует в списке Playden)"))); erg->Unveraendert++; }
+            if (kz->PlNurListe) { melde(k, VERB(A, T("  unverändert   ", "  unchanged   "), name, T3("   (Kachel oder Spieldateien sind inzwischen wieder da – Playden führt das Spiel zu Recht)", "   (tile or game files are back in the meantime – Playden lists the game rightly)", "   (плитка или файлы игры снова появились - игра обоснованно присутствует в списке Playden)"))); erg->Unveraendert++; }
             continue;
         }
         if (k->simulation) { melde(k, VERB(A, T("  würde ausgetragen   ", "  would be removed   "), name, T3("   (aus Playdens Spieleliste)", "   (from Playden's game list)", "   (из списка игр Playden)"))); continue; }
@@ -1731,7 +1731,7 @@ static void playden_austragen(kern *k, const pliste *gewaehlt, ergebnis *erg)
             /* NEU 1.1 (PS5-Test 16.11.2026 16:17): waren die Spielstände mit gewählt, hebt Playden nichts auf - dann nicht das Gegenteil melden */
             bool spst = false;
             for (int q = 0; q < k->Funde.n && !spst; q++) { const eintrag *g = k->Funde.e[q]; if (g->Wahl && g->PlSpst && !strcmp(g->PlSpst, id)) spst = true; }
-            melde(k, VERB(A, T("  ausgetragen   ", "  removed   "), name, spst ? T3("   (aus Playdens Spieleliste – Playden zeigt es nicht mehr an)", "   (from Playden's game list – Playden no longer shows it)", "   (из списка игр Playden — больше не отображается в Playden)")
+            melde(k, VERB(A, T("  ausgetragen   ", "  removed   "), name, spst ? T3("   (aus Playdens Spieleliste – Playden zeigt es nicht mehr an)", "   (from Playden's game list – Playden no longer shows it)", "   (из списка игр Playden - больше не отображается в Playden)")
                                                                              : T("   (aus Playdens Spieleliste – Playden zeigt es nicht mehr an; die Spielstände hebt Playden beim nächsten Start auf)",
                                                                                  "   (from Playden's game list – Playden no longer shows it; Playden keeps the saves on its next start)")));
             continue;
@@ -1880,7 +1880,7 @@ static int ps4mount_anhalten(kern *k)
 {
     k->P4M_GRUND = "";
     melde(k, T3("Halte ps4mount an (sonst hängt es PS4-Spiele wieder ein) ...", "Stopping ps4mount (otherwise it mounts PS4 games again) ...", "Остановка ps4mount (иначе он снова подключит игры PS4) ..."));
-    if (k->simulation) { melde(k, T3("  SIMULATION: Hier würde ps4mount angehalten – es wird nichts angehalten.", "  SIMULATION: ps4mount would be stopped here – nothing is stopped.", "  SIMULATION: здесь ps4mount был бы остановлен — ничего не остановлено.")); return 1; }
+    if (k->simulation) { melde(k, T3("  SIMULATION: Hier würde ps4mount angehalten – es wird nichts angehalten.", "  SIMULATION: ps4mount would be stopped here – nothing is stopped.", "  SIMULATION: здесь ps4mount был бы остановлен - ничего не остановлено.")); return 1; }
     volatile int erg = 0;
     volatile antwort fr = { 502, "" };
     VERSUCHE { fr = s_befehl(k->S, BEF_PS4MOUNT_FRAGE, NULL); } FANGE { if (ausn_art == AUSN_ABBRUCH) WEITERWERFEN(); fr.code = 502; } ENDE_VERSUCHE;

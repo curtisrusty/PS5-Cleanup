@@ -1407,7 +1407,7 @@ static bool protokoll_auf_stick(char *m, size_t ml)   /* Prüfung p8, Befund 7: 
 static bool protokoll_auf_stick_innen(char *m, size_t ml)
 {
 #ifndef KERN_LOESCHEN
-    snprintf(m, ml, "%s", T3("Test-/Simulationsfassung: es wird nichts gespeichert – das Protokoll steht nur hier auf dem Bildschirm.", "Test/simulation version: nothing is saved – the log is only shown here on screen.", "Тестовая версия: ничего не сохраняется — журнал отображается только на экране."));
+    snprintf(m, ml, "%s", T3("Test-/Simulationsfassung: es wird nichts gespeichert – das Protokoll steht nur hier auf dem Bildschirm.", "Test/simulation version: nothing is saved – the log is only shown here on screen.", "Тестовая версия: ничего не сохраняется - журнал отображается только на экране."));
     return false;
 #else
     pthread_mutex_lock(&G.m);
@@ -1415,9 +1415,9 @@ static bool protokoll_auf_stick_innen(char *m, size_t ml)
     pthread_mutex_unlock(&G.m);
     if (schon) { snprintf(m, ml, "%s%s", T3("Schon auf dem USB-Laufwerk gespeichert: ", "Already saved on the USB drive: ", "Уже сохранено на USB-накопителе: "), prot_stick_pfad); return true; }
     const char *o = plattform_stick_ordner();
-    if (!o) { snprintf(m, ml, "%s", T3("Kein USB-Laufwerk gefunden – steck eins an, dann wird das Protokoll dort gespeichert. Ansehen geht mit □.", "No USB drive found – plug one in and the log is saved there. □ shows it.", "USB-накопитель не найден. Подключите его для сохранения журнала. □ — просмотр.")); return false; }
+    if (!o) { snprintf(m, ml, "%s", T3("Kein USB-Laufwerk gefunden – steck eins an, dann wird das Protokoll dort gespeichert. Ansehen geht mit □.", "No USB drive found – plug one in and the log is saved there. □ shows it.", "USB-накопитель не найден. Подключите его для сохранения журнала. □ - просмотр.")); return false; }
     long long fr = plattform_frei_bytes(o);       /* da_Chris86 02.11.2026 17:23: Stick voll -> interne Platte */
-    if (fr >= 0 && fr < PLATTFORM_PROT_MIN_FREI) { snprintf(m, ml, "%s", T3("Das USB-Laufwerk ist voll – dort wird kein Protokoll gespeichert.", "The USB drive is full – no log is saved there.", "USB-накопитель заполнен — журнал не сохранён.")); return false; }
+    if (fr >= 0 && fr < PLATTFORM_PROT_MIN_FREI) { snprintf(m, ml, "%s", T3("Das USB-Laufwerk ist voll – dort wird kein Protokoll gespeichert.", "The USB drive is full – no log is saved there.", "USB-накопитель заполнен - журнал не сохранён.")); return false; }
     time_t j = time(NULL); struct tm tm; localtime_r(&j, &tm);
     char p[200];
     snprintf(p, sizeof p, "%s/ps5cleanup_log_%04d-%02d-%02d_%02d%02d%02d.txt", o, tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday, tm.tm_hour, tm.tm_min, tm.tm_sec);
@@ -2187,8 +2187,8 @@ static void testmodus_umschalten(void)
     testmodus = !testmodus;
     kurz(testmodus ? T3("Testmodus an: es wird nur angeschaut.", "Test mode on: only looking.", "Тестовый режим включён: только просмотр.")
                    : T3("Testmodus aus: Löschen ist jetzt möglich – vorher fragt die App noch einmal nach.", "Test mode off: deleting is now possible – the app asks once more first.", "Тестовый режим выключен: удаление возможно после дополнительного подтверждения."));
-    ui_log(NULL, testmodus ? T3("Testmodus an – es wird nur angeschaut.", "Test mode on – only looking.", "Тестовый режим включён — только просмотр.")
-                           : T3("Testmodus aus – Löschen ist jetzt möglich (die App fragt vorher nach).", "Test mode off – deleting is now possible (the app asks first).", "Тестовый режим выключен — удаление возможно после подтверждения."));
+    ui_log(NULL, testmodus ? T3("Testmodus an – es wird nur angeschaut.", "Test mode on – only looking.", "Тестовый режим включён - только просмотр.")
+                           : T3("Testmodus aus – Löschen ist jetzt möglich (die App fragt vorher nach).", "Test mode off – deleting is now possible (the app asks first).", "Тестовый режим выключен - удаление возможно после подтверждения."));
 #ifdef MITSCHNITT
     ms_zeile('I', testmodus ? "TESTMODUS an" : "TESTMODUS aus", NULL, NULL);
 #endif
@@ -2623,9 +2623,9 @@ static const char *testmodus_satz(void)
 static const char *fern_zeile_opt(void) { return T3("Browser-Bedienung", "Browser control", "Управление через браузер"); }
 static const char *fern_satz(void)
 {
-    if (!fern_an()) return T3("Nicht verfügbar – der Grund steht im Protokoll.", "Not available – the reason is in the log.", "Недоступно — причина указана в журнале.");
+    if (!fern_an()) return T3("Nicht verfügbar – der Grund steht im Protokoll.", "Not available – the reason is in the log.", "Недоступно - причина указана в журнале.");
     char a[64]; fern_adresse(a, sizeof a);
-    return a_fmt(fa, T3("%s · ✕ zeigt die Adresse als QR-Code", "%s · ✕ shows the address as a QR code", "%s · ✕ — показать адрес в виде QR-кода"), a);
+    return a_fmt(fa, T3("%s · ✕ zeigt die Adresse als QR-Code", "%s · ✕ shows the address as a QR code", "%s · ✕ - показать адрес в виде QR-кода"), a);
 }
 /* Startseite: (Nochmal nachschauen), (Sprache), Testmodus, Protokoll & Rückmeldung, Browser-Bedienung (1.0.9) */
 enum { SO_NOCHMAL, SO_SPRACHE, SO_TEST, SO_PROT, SO_FERN };
@@ -2825,7 +2825,7 @@ static void schirm_start(void)
             cx += w + 12;
         }
     } else {
-        text(RAND_X, grundlinie(uy, 76, 24), 0, 24, N_GRAU, K->Funde.n == 0 ? T3("Nichts zu tun – die PS5 ist bereits sauber.", "Nothing to do – the PS5 is already clean.", "Ничего делать не нужно — PS5 уже очищена.")
+        text(RAND_X, grundlinie(uy, 76, 24), 0, 24, N_GRAU, K->Funde.n == 0 ? T3("Nichts zu tun – die PS5 ist bereits sauber.", "Nothing to do – the PS5 is already clean.", "Ничего делать не нужно - PS5 уже очищена.")
                                                                            : T3("Als Nächstes wählst du aus, was weg soll.", "Next you choose what should go.", "Далее выберите, что удалить."));
         const char *t1 = T3("Nochmal nachschauen", "Scan again", "Сканировать снова"), *t2 = T3("Weiter zur Auswahl", "Continue to selection", "Перейти к выбору");
         int w2 = knopf_gross_breite(true, t2), w1 = knopf_gross_breite(false, t1);
@@ -2958,7 +2958,7 @@ static void block_setzen_p(const pliste *p, bool reste, bool browser)   /* NEU 1
     if (p->n == 1 && !reste) { eintrag_umschalten(p->e[0]); return; }
     if (!ablauf_block_setzen(&A, p))
         kurz(browser ? T3("Diese Teile nur einzeln anhaken: den Block aufklappen und einzeln wählen.", "Tick these parts one by one: open the block and select them individually.", "Отмечайте эти элементы по одному: откройте группу и выберите каждый отдельно.")
-                     : T3("Diese Teile nur einzeln anhaken: mit ↓ in den Block, dann ✕.", "Tick these parts one by one: ↓ into the block, then ✕.", "Отмечайте элементы по одному: ↓ — открыть группу, затем ✕."));
+                     : T3("Diese Teile nur einzeln anhaken: mit ↓ in den Block, dann ✕.", "Tick these parts one by one: ↓ into the block, then ✕.", "Отмечайте элементы по одному: ↓ - открыть группу, затем ✕."));
 }
 static void al_block_setzen(int b) { block_setzen_p(&AL.bl[b].teile, AL.bl[b].kopf == &RESTE_ZEILE, false); }
 static void al_schritt(int d)
@@ -3426,7 +3426,7 @@ static void al_kasten_daten(int w, int k, kasten_d *d)
          * nichts mit (alle Teile nur einzeln), stand hier trotzdem jeder Teil unter "Das wird gelöscht" - jetzt steht da, dass es nichts ist */
         if (einz > 0 && frei == 0) {
             ab[i++] = (k_absatz){ T3("Das wird gelöscht", "This will be deleted", "Будет удалено"), T3("Hier lässt sich nichts anhaken – jeden Teil einzeln wählen: mit → in den Block, dann ✕ auf dem Teil.",
-                                                                              "Nothing to tick on this row – choose each part individually: → into the block, then ✕ on the part.", "В этой строке ничего нельзя отметить: → — открыть группу, затем ✕ на нужном элементе."), N_TEXT, NULL };
+                                                                              "Nothing to tick on this row – choose each part individually: → into the block, then ✕ on the part.", "В этой строке ничего нельзя отметить: → - открыть группу, затем ✕ на нужном элементе."), N_TEXT, NULL };
         } else ab[i++] = (k_absatz){ T3("Das wird gelöscht", "This will be deleted", "Будет удалено"), VERB(fa, teile, "."), N_TEXT, NULL };
         ab[i++] = (k_absatz){ T3("Danach", "Afterwards", "После очистки"), da, N_TEXT, NULL };
         const char *hw = NULL;
@@ -3470,7 +3470,7 @@ static void al_kasten_daten(int w, int k, kasten_d *d)
         ab[i++] = (k_absatz){ T3("Danach", "Afterwards", "После очистки"), da, N_TEXT, NULL };
         if (gesp && grund && grund[0]) ab[i++] = (k_absatz){ NULL, grund, N_GELB, SYM_SCHLOSS };
     }
-    if (gesp) { kasten_status_art = 4; kasten_status = T3("Gesperrte Einträge bleiben immer – der Grund steht in der Zeile.", "Locked entries always stay – the reason is in the row.", "Заблокированные элементы всегда сохраняются — причина указана в строке."); }
+    if (gesp) { kasten_status_art = 4; kasten_status = T3("Gesperrte Einträge bleiben immer – der Grund steht in der Zeile.", "Locked entries always stay – the reason is in the row.", "Заблокированные элементы всегда сохраняются - причина указана в строке."); }
     else { al_status(a, schild_text(f, k)); al_status_jb(a, f); }
     /* NEU 1.3 (PS5-Test 21.11.2026: "nanodns – Einstellungen" zeigte nur "NE", der Block nanoDNS hat ein Bild): ein Teil ohne eigenes Bild
      * zeigt das Bild seines Blocks - gilt für jeden Block */
@@ -3500,12 +3500,12 @@ static void leisten_knopf(int x, int y, int w, int h, bool an, bool rot, knopfar
 static int leisten_knopf_breite(const char *t) { return 36 + 14 + textbreite(1, 26, t) + 2 * 26; }
 static void al_optionen(void)   /* Auswahl: Reihenfolge, Ordner anzeigen, Testmodus, Protokoll & Rückmeldung, Browser-Bedienung (1.0.9) */
 {
-    const char *z[5] = { sortierung == SORT_AZ ? T3("Reihenfolge: A–Z", "Order: A–Z", "Порядок: А–Я") : T3("Reihenfolge: größte zuerst", "Order: largest first", "Порядок: сначала крупные"),
+    const char *z[5] = { sortierung == SORT_AZ ? T3("Reihenfolge: A–Z", "Order: A–Z", "Порядок: А-Я") : T3("Reihenfolge: größte zuerst", "Order: largest first", "Порядок: сначала крупные"),
                          ordner_zeigen ? T3("Ordner anzeigen: an", "Show folders: on", "Показ папок: вкл.") : T3("Ordner anzeigen: aus", "Show folders: off", "Показ папок: выкл."),
                          testmodus_zeile(), T3("Protokoll & Rückmeldung", "Log & feedback", "Журнал и отзывы"), fern_zeile_opt() };
-    const char *u[5] = { sortierung == SORT_AZ ? T3("✕ stellt um auf: größte zuerst", "✕ switches to: largest first", "✕ — сначала крупные") : T3("✕ stellt um auf: A–Z", "✕ switches to: A–Z", "✕ — по алфавиту"),
-                         ordner_zeigen ? T3("✕ blendet die Ordner im Kasten rechts wieder aus", "✕ hides the folders in the box on the right again", "✕ — скрыть папки в правой панели")
-                                       : T3("✕ zeigt im Kasten rechts, in welchen Ordnern es liegt", "✕ shows in the box on the right which folders it is in", "✕ — показать папки в правой панели"),
+    const char *u[5] = { sortierung == SORT_AZ ? T3("✕ stellt um auf: größte zuerst", "✕ switches to: largest first", "✕ - сначала крупные") : T3("✕ stellt um auf: A–Z", "✕ switches to: A–Z", "✕ - по алфавиту"),
+                         ordner_zeigen ? T3("✕ blendet die Ordner im Kasten rechts wieder aus", "✕ hides the folders in the box on the right again", "✕ - скрыть папки в правой панели")
+                                       : T3("✕ zeigt im Kasten rechts, in welchen Ordnern es liegt", "✕ shows in the box on the right which folders it is in", "✕ - показать папки в правой панели"),
                          testmodus_satz(), T("Was bisher passiert ist, dazu die freiwillige Rückmeldung", "What happened so far, plus the optional feedback"), fern_satz() };
     const float *sy[5] = { SYM_SORTIEREN, SYM_SSD, SYM_SCHILD_HAKEN, SYM_DOKUMENT, SYM_KONSOLE };
     optionen_zeichnen(z, u, sy, 5);
@@ -3563,7 +3563,7 @@ static const char *al_warnung(int b)   /* Warnung unter der Zeile (NULL = keine)
     if (jb) return T3("Danach startet dein Jailbreak über diesen Weg nicht mehr. Du brauchst einen anderen Einstieg.", "Afterwards your jailbreak no longer starts this way. You need another entry point.", "После очистки джейлбрейк больше не запустится этим способом. Потребуется другой способ запуска.");
     if (bl->teile.n > 1) return rw == 1 ? T3("1 Teil davon ist danach endgültig weg.", "1 part of it is gone for good afterwards.", "Один элемент будет удалён безвозвратно.")
                                         : a_fmt(fa, T3("%d Teile davon sind danach endgültig weg.", "%d parts of it are gone for good afterwards.", "Будет удалено безвозвратно (элементов: %d)."), rw);
-    return T3("Danach endgültig weg – das lässt sich nicht zurückholen.", "Gone for good afterwards – this cannot be brought back.", "Будет удалено безвозвратно — восстановление невозможно.");
+    return T3("Danach endgültig weg – das lässt sich nicht zurückholen.", "Gone for good afterwards – this cannot be brought back.", "Будет удалено безвозвратно - восстановление невозможно.");
 }
 static bool al_warnung_jb(int b) { const kblock *bl = &AL.bl[b]; for (int i = 0; i < bl->teile.n; i++) { const eintrag *e = bl->teile.e[i]; if (e->Wahl && e->Jailbreak && kern_ampel(e) == AMPEL_ROT) return true; } return false; }
 static void haken42(int x, int y, int z, bool gesperrt, bool jb)   /* 0 leer, 1 teilweise, 2 gewählt */
@@ -3793,7 +3793,7 @@ static void schirm_liste(void)
     }
     {   /* oben rechts in der Karte: welche Zeilen zu sehen sind */
         const char *bz = AL.n == 0 || erster < 0 ? "" : erster == 0 && letzter == AL.n - 1 ? (SP_RU ? a_fmt(fa, "%d %s", AL.n, ru_plural(AL.n, "строка", "строки", "строк")) : (AL.n == 1 ? T("1 Zeile", "1 row") : a_fmt(fa, T("%d Zeilen", "%d rows"), AL.n)))
-                                                       : a_fmt(fa, T3("Zeile %d–%d von %d", "rows %d–%d of %d", "Строки %d–%d из %d"), erster + 1, letzter + 1, AL.n);
+                                                       : a_fmt(fa, T3("Zeile %d–%d von %d", "rows %d–%d of %d", "Строки %d-%d из %d"), erster + 1, letzter + 1, AL.n);
         text_rechts(lx + lw - 38, y0 + 40, 0, 24, S_GRAU, bz);
     }
     /* rechts: Kasten zum markierten Eintrag (Entwurf: ganze Höhe; was danach passiert, steht unten im Kasten) */
@@ -3879,7 +3879,7 @@ static void halten_ende(void)    /* ✕ losgelassen, bevor der Kreis voll war */
 {
     if (!x_seit) return;
     x_seit = 0;
-    kurz(T3("Losgelassen – es wurde nichts gelöscht.", "Released – nothing was deleted.", "Кнопка отпущена — ничего не удалено."));
+    kurz(T3("Losgelassen – es wurde nichts gelöscht.", "Released – nothing was deleted.", "Кнопка отпущена - ничего не удалено."));
     neu_zeichnen();
 }
 static void halten_pruefen(void) /* aus der Hauptschleife: Kreis voll -> Ja */
@@ -4286,7 +4286,7 @@ static void schirm_bestaetigen(void)
     }
     if (tippen_aktiv()) { bestaetigen_tippen(rx, rw, kyb, kh); return; }
     float anteil = x_seit ? (float)(SDL_GetTicks() - x_seit) / (float)HALTEN_MS : 0.f;
-    halte_karte_entwurf(rx, kyb, rw, kh, anteil, false, T3("2 Sekunden gedrückt halten", "Hold for 2 seconds", "Удерживайте 2 секунды"), T3("zum Löschen – loslassen bricht ab", "to delete – releasing cancels", "для удаления — отпускание отменяет действие"));
+    halte_karte_entwurf(rx, kyb, rw, kh, anteil, false, T3("2 Sekunden gedrückt halten", "Hold for 2 seconds", "Удерживайте 2 секунды"), T3("zum Löschen – loslassen bricht ab", "to delete – releasing cancels", "для удаления - отпускание отменяет действие"));
     fussknopf kn[2] = { { KN_X, T3("Halten: Löschen", "Hold: Delete", "Удерживать: удалить"), false }, { KN_O, T3("Zurück zur Auswahl", "Back to selection", "Назад к выбору"), false } };
     hinweis_ueber = kyb - 16;
     fuss_neu(kn, 2);
@@ -4499,7 +4499,7 @@ static void komplett_auto(void)
 static void sim_hinweis_setzen(void)
 {
 #ifdef NUR_LESEN
-    A.sim_hinweis = T3("TEST: NUR LESEN – es wird nichts verändert.", "TEST: READ ONLY – nothing is changed.", "ТЕСТ: ТОЛЬКО ЧТЕНИЕ — ничего не изменяется.");
+    A.sim_hinweis = T3("TEST: NUR LESEN – es wird nichts verändert.", "TEST: READ ONLY – nothing is changed.", "ТЕСТ: ТОЛЬКО ЧТЕНИЕ - ничего не изменяется.");
 #endif
 }
 
@@ -4538,7 +4538,7 @@ static void schirm_arbeit(void)
     int ly = by + 16 + 32, kh = 440, pad = 32, tb = bw - 2 * pad - 28;
     karte_rund(RAND_X, ly, bw, kh, 22, 1, N_RAND, N_KARTE);
     symbol(SYM_DOKUMENT, RAND_X + pad, ly + 26, 24, N_GRAU2);
-    text(RAND_X + pad + 36, ly + 48, 1, 24, N_GRAU, T3("Protokoll – die letzten Zeilen", "Log – the latest lines", "Журнал — последние строки"));
+    text(RAND_X + pad + 36, ly + 48, 1, 24, N_GRAU, T3("Protokoll – die letzten Zeilen", "Log – the latest lines", "Журнал - последние строки"));
     int max = (kh - 92 - 16) / 36, n = 0;
     const char **zl = a_hole(fa, sizeof(char *) * (size_t)max); int *zx = a_hole(fa, sizeof(int) * (size_t)max);
     for (int i = lg.n - 1; i >= 0 && n < max; i--) {   /* von hinten: so viele Zeilen, wie in die Karte passen */
@@ -4552,8 +4552,8 @@ static void schirm_arbeit(void)
     /* darunter: was garantiert ist */
     int iy = ly + kh + 24 + 26;
     symbol(SYM_SCHLOSS, RAND_X, iy - 20, 24, N_GRAU2);
-    text(RAND_X + 36, iy, 0, 24, N_GRAU, nach_loeschen ? T("Das Löschen ist fertig – jetzt wird nur noch nachgeschaut.", "Deleting is done – now it only checks what is left.") : suchen ? T3("Nur lesen – es wird nichts verändert.", "Read only – nothing is changed.", "Только чтение — ничего не изменяется.")
-                                               : T3("Es wird noch nichts gelöscht – vorher kommt immer die Abschlussfrage.", "Nothing is deleted yet – the final question always comes first.", "Пока ничего не удаляется — сначала требуется окончательное подтверждение."));
+    text(RAND_X + 36, iy, 0, 24, N_GRAU, nach_loeschen ? T("Das Löschen ist fertig – jetzt wird nur noch nachgeschaut.", "Deleting is done – now it only checks what is left.") : suchen ? T3("Nur lesen – es wird nichts verändert.", "Read only – nothing is changed.", "Только чтение - ничего не изменяется.")
+                                               : T3("Es wird noch nichts gelöscht – vorher kommt immer die Abschlussfrage.", "Nothing is deleted yet – the final question always comes first.", "Пока ничего не удаляется - сначала требуется окончательное подтверждение."));
     fussknopf kn[2]; int nk = 0;
     if (A.abbrechbar && !ab) kn[nk++] = (fussknopf){ KN_O, T3("Abbrechen (es wird nichts gelöscht)", "Cancel (nothing is deleted)", "Отмена (ничего не удаляется)"), false };
     kn[nk++] = (fussknopf){ KN_OPT, T3("Protokoll", "Log", "Журнал"), true };
@@ -4587,7 +4587,7 @@ typedef struct {
 } rueckmeldung;
 static int rm_zahl(int v) { return v < 0 ? 0 : v > 100000 ? 100000 : v; }
 static bool tv_da(void);   /* steht weiter unten (Lebenszeichen der TV-App) */
-static const char *rm_bt_text(char c) { return c == 'a' ? "App" : c == 'w' ? T("Browser", "browser") : T("ELF-Oberfläche", "ELF interface"); }   /* NEU 1.4 */
+static const char *rm_bt_text(char c) { return c == 'a' ? "App" : c == 'w' ? T3("Browser", "browser", "браузер") : T3("ELF-Oberfläche", "ELF interface", "ELF-интерфейс"); }   /* NEU 1.4 */
 static const char *rm_baustempel(void);
 static bool tv_da(void);
 static const char *prot_fassung(void)   /* NEU 1.4: für Kopf von Protokoll und Rückmeldung - wie "PS5 Cleanup" auf der Rückmelde-Seite */
@@ -4716,8 +4716,8 @@ static const char *rm_satz_selbst(const rueckmeldung *r)
 {
     int d = rm_geloescht(r);
     /* 1.3 (da_Chris86 21.11.2026: 47 angehakt, hier stand "48 selbst ausgewählt" - der 48. gehörte zu einem gewählten Spiel) */
-    if (d >= r->g) return a_fmt(fa, T("Du hast selbst ausgewählt – %d Einträge sind gelöscht.", "You chose yourself – %d entries are deleted."), r->g);
-    return a_fmt(fa, T("Du hast selbst ausgewählt – %d von %d Einträgen sind gelöscht.", "You chose yourself – %d of %d entries are deleted."), d, r->g);
+    if (d >= r->g) return a_fmt(fa, T3("Du hast selbst ausgewählt – %d Einträge sind gelöscht.", "You chose yourself – %d entries are deleted.", "Ручной выбор - удалено элементов: %d."), r->g);
+    return a_fmt(fa, T3("Du hast selbst ausgewählt – %d von %d Einträgen sind gelöscht.", "You chose yourself – %d of %d entries are deleted.", "Ручной выбор - удалено %d из %d элементов."), d, r->g);
 }
 /* NEU 1.0.10: max_e / max_uz begrenzen die Fehler-Kürzel und Bereiche der nicht lesbaren Ordner (für den QR-Code; -1 = alle); extra = auch
  * Programme der Fehler (hb) und erfolgreiche Wege (ek) */
@@ -4877,9 +4877,9 @@ static void lz_nachfuehren(void)
 static const char *protokoll_wo(void)   /* "auf dem USB-Laufwerk" usw. (aus A.protokoll_datei); "" = nur in der Ansicht */
 {
     const char *p = A.protokoll_datei ? A.protokoll_datei : "";
-    if (txt_beginnt(p, T("auf dem USB-Laufwerk", "on the USB drive"))) return T("auf dem USB-Laufwerk", "on the USB drive");
-    if (txt_beginnt(p, T("auf der M.2", "on the M.2"))) return T("auf der M.2", "on the M.2");
-    if (txt_beginnt(p, T("auf der PS5", "on the PS5"))) return T("auf der PS5", "on the PS5");
+    if (txt_beginnt(p, T("auf dem USB-Laufwerk", "on the USB drive"))) return T3("auf dem USB-Laufwerk", "on the USB drive", "на USB-накопителе");
+    if (txt_beginnt(p, T("auf der M.2", "on the M.2"))) return T3("auf der M.2", "on the M.2", "на M.2");
+    if (txt_beginnt(p, T("auf der PS5", "on the PS5"))) return T3("auf der PS5", "on the PS5", "на PS5");
     return "";
 }
 static const char *kuerzen_still(int f, int gr, const char *t, int breite)   /* wie kuerzen, aber gewollt (ohne "ZU LANG") */
@@ -4997,7 +4997,7 @@ static void schirm_loeschen(void)
             int zu = lz[i].zustand; uint32_t f = zu == 1 ? S_GRUEN : zu == 2 ? N_ROT : S_GRAU2;
             kreis(sx, cy, 19, f); symbol(zu == 1 ? SYM_HAKEN : zu == 2 ? SYM_WARNUNG : SYM_INFO, sx - 13, cy - 13, 26, 0x06261C);
         }
-        const char *zt = wartet ? T("wartet", "waiting") : laeuft ? T("läuft …", "running …") : lz[i].zustand == 1 ? (sim ? T("geprüft", "checked") : T("gelöscht", "deleted"))
+        const char *zt = wartet ? T3("wartet", "waiting", "ожидание") : laeuft ? T3("läuft …", "running …", "выполняется …") : lz[i].zustand == 1 ? (sim ? T3("geprüft", "checked", "проверено") : T3("gelöscht", "deleted", "удалено"))
                        : lz[i].zustand == 2 ? T("Fehler", "error") : T("unverändert", "unchanged");
         uint32_t zf = wartet ? S_GRAU : laeuft ? S_TUERKIS : lz[i].zustand == 1 ? S_GRUEN : lz[i].zustand == 2 ? N_ROT : S_GRAU;
         text_rechts(x + w - 20, cy + 9, 1, 24, zf, zt);
@@ -5010,7 +5010,7 @@ static void schirm_loeschen(void)
     }
     wusstest11(rx + 32, zy + 4, rw - 64, 1);
     {   /* unten: nicht ausschalten bzw. Anhalten */
-        const char *t = anhalten_gewuenscht && A.anhaltbar ? (nr > 0 ? T3("Hält nach diesem Eintrag an – der laufende wird noch fertig gelöscht.", "Stopping after this entry – the current one is still being finished.", "Остановка после этого элемента — текущая операция будет завершена.")
+        const char *t = anhalten_gewuenscht && A.anhaltbar ? (nr > 0 ? T3("Hält nach diesem Eintrag an – der laufende wird noch fertig gelöscht.", "Stopping after this entry – the current one is still being finished.", "Остановка после этого элемента - текущая операция будет завершена.")
                                                                      : T3("Hält an, bevor etwas gelöscht wird.", "Stopping before anything is deleted.", "Остановка до начала удаления."))
                       : sim ? T3("Simulation: Es wird nichts gelöscht.", "Simulation: nothing is deleted.", "Симуляция: ничего не удаляется.") : T3("Bitte die PS5 jetzt nicht ausschalten.", "Please do not switch off the PS5 now.", "Не выключайте PS5 сейчас.");
         int hy = unten - 32 - 62;
@@ -5257,13 +5257,13 @@ static void schirm_rueckmeldung(void)
         const char *ti = T3("Kurz bevor du gehst", "Before you go", "Перед выходом");
         text(x, gl11(cy - 22, 44, 30), 1, 30, S_TEXT, ti); x += textbreite(1, 30, ti) + 24;
         if (RM.aktion) {
-            const char *c = VERB(fa, komplett ? T("nach „Alles bereinigen“", "after \"Clean up everything\"") : T("nach „Selbst auswählen“", "after \"Choose yourself\""), " · ",
+            const char *c = VERB(fa, komplett ? T3("nach „Alles bereinigen“", "after \"Clean up everything\"", "после «Очистить всё»") : T3("nach „Selbst auswählen“", "after \"Choose yourself\"", "после «Выбрать вручную»"), " · ",
                                  neustart ? T3("Neu starten", "Restart", "Перезапустить") : T3("Beenden", "Quit", "Выйти"));
             int cw = textbreite(1, 24, c) + 32;
             flaeche f = { false, V1(S_TUERKIS, .08f), S_TUERKIS, .7f, .7f, 1, 0, 0 }; flaeche_zeichnen(x, cy - 23, cw, 46, 23, &f);
             text(x + 16, gl11(cy - 23, 46, 24), 1, 24, S_TUERKIS, c);
         }
-        const char *nt = netz == 0 ? T("Internet wird geprüft …", "Checking internet …") : offline && netz == 1 ? T("Senden ging nicht", "Sending failed") : netz == 1 ? T("Internet verbunden", "Internet connected") : T("Kein Internet", "No internet");
+        const char *nt = netz == 0 ? T3("Internet wird geprüft …", "Checking internet …", "Проверка интернета …") : offline && netz == 1 ? T3("Senden ging nicht", "Sending failed", "Не удалось отправить") : netz == 1 ? T3("Internet verbunden", "Internet connected", "Интернет подключён") : T3("Kein Internet", "No internet", "Нет интернета");
         int nw = textbreite(2, 24, nt) + 32 + 22, nx = BREITE - R11_X - nw;
         uint32_t nf = netz == 1 && !offline ? S_GRUEN : S_GRAU;
         flaeche f = { false, V1(netz == 1 && !offline ? S_GRUEN : 0xFFFFFF, .06f), netz == 1 && !offline ? S_GRUEN_R : 0x3B4A63, 1, 1, 1, 0, 0 }; flaeche_zeichnen(nx, cy - 23, nw, 46, 23, &f);
@@ -5271,22 +5271,22 @@ static void schirm_rueckmeldung(void)
     }
     int y0 = R11_O + 50 + 20, unten = FUSS11_Y + 44, lw = 1094, lx = R11_X, rx = lx + lw + 24, rw = BREITE - R11_X - rx;
     karte11(lx, y0, lw, unten - y0, 20);
-    const char *aktt = RM.aktion == 0 ? T("zurück", "back") : neustart ? T("neu starten", "restart") : T("beenden", "quit");
+    const char *aktt = RM.aktion == 0 ? T3("zurück", "back", "назад") : neustart ? T3("neu starten", "restart", "перезапустить") : T3("beenden", "quit", "выйти");
     if (!offline) {
         /* 6 / 6b: Hat alles geklappt? */
         bool geloescht = r.s == 2;
         text_passend(lx + 40, y0 + 40 + 50, 3, 56, 36, S_TEXT_W, !geloescht ? T3("Wie läuft PS5 Cleanup bei dir?", "How is PS5 Cleanup doing for you?", "Как вам PS5 Cleanup?") : komplett ? T3("Ist die PS5 jetzt sauber?", "Is the PS5 clean now?", "PS5 теперь очищена?") : T3("Hat alles geklappt?", "Did everything work?", "Всё получилось?"), lw - 80);
-        const char *sz = !geloescht ? T3("Bis jetzt wurde nichts gelöscht.", "Nothing has been deleted so far.", "До сих пор ничего не удалено.") : komplett ? VERB(fa, T("Du hast die interne SSD", "You cleaned the internal SSD"), A.leeren_m2 ? T(" und die M.2-SSD", " and the M.2 SSD") : "", T(" komplett bereinigt.", " completely."))
+        const char *sz = !geloescht ? T3("Bis jetzt wurde nichts gelöscht.", "Nothing has been deleted so far.", "До сих пор ничего не удалено.") : komplett ? VERB(fa, T3("Du hast die interne SSD", "You cleaned the internal SSD", "Вы очистили внутренний SSD"), A.leeren_m2 ? T3(" und die M.2-SSD", " and the M.2 SSD", " и SSD M.2") : "", T3(" komplett bereinigt.", " completely.", " полностью."))
                                   : rm_satz_selbst(&r);
-        sz = VERB(fa, sz, T(" Deine Rückmeldung zeigt, wie PS5 Cleanup auf anderen Konsolen läuft – auch wenn alles gut ging.", " Your feedback shows how PS5 Cleanup runs on other consoles – even if everything went well."));
+        sz = VERB(fa, sz, T3(" Deine Rückmeldung zeigt, wie PS5 Cleanup auf anderen Konsolen läuft – auch wenn alles gut ging.", " Your feedback shows how PS5 Cleanup runs on other consoles – even if everything went well.", " Ваш отзыв поможет понять, как PS5 Cleanup работает на других консолях, даже если всё прошло успешно."));
         zeilen z = umbrechen(0, 28, sz, lw - 80); if (z.n > 3) z.n = 3;
         for (int i = 0; i < z.n; i++) text(lx + 40, y0 + 40 + 50 + 40 + 30 + i * 42, 0, 28, S_TEXT2, z.z[i]);
         int cy = y0 + 264, cw = (lw - 80 - 18) / 2, chh = 200;
         if (!geloescht) komplett = false;
-        wahl_karte(lx + 40, cy, cw, chh, RM.wertung == 0, RM.fokus == 0, false, komplett ? T("Ja, alles sauber", "Yes, all clean") : T("Ja, alles gut", "Yes, all good"),
-                   komplett ? T("Auf den gewählten Laufwerken ist alles weg", "Everything on the chosen drives is gone") : T("Alles Ausgewählte ist weg", "Everything selected is gone"));
-        wahl_karte(lx + 40 + cw + 18, cy, cw, chh, RM.wertung == 1, RM.fokus == 1, true, komplett ? T("Nein, etwas ist noch da", "No, something is still there") : T("Nein, etwas hat nicht geklappt", "No, something did not work"),
-                   T("Das Protokoll wird mitgeschickt", "The log is sent along"));
+        wahl_karte(lx + 40, cy, cw, chh, RM.wertung == 0, RM.fokus == 0, false, komplett ? T3("Ja, alles sauber", "Yes, all clean", "Да, всё очищено") : T3("Ja, alles gut", "Yes, all good", "Да, всё хорошо"),
+                   komplett ? T3("Auf den gewählten Laufwerken ist alles weg", "Everything on the chosen drives is gone", "Все данные на выбранных накопителях удалены") : T3("Alles Ausgewählte ist weg", "Everything selected is gone", "Всё выбранное удалено"));
+        wahl_karte(lx + 40 + cw + 18, cy, cw, chh, RM.wertung == 1, RM.fokus == 1, true, komplett ? T3("Nein, etwas ist noch da", "No, something is still there", "Нет, что-то осталось") : T3("Nein, etwas hat nicht geklappt", "No, something did not work", "Нет, что-то не получилось"),
+                   T3("Das Protokoll wird mitgeschickt", "The log is sent along", "Журнал будет приложен"));
         /* NEU 1.3 (21.11.2026): bei "Nein" ein Tipp, was nicht geklappt hat (freiwillig) - darunter das Textfeld */
         int ty = cy + chh + 24, th = 98;
         if (RM.wertung == 1) {
@@ -5305,52 +5305,52 @@ static void schirm_rueckmeldung(void)
         if (RM.fokus == 2) fokus11(lx + 40, ty, lw - 80, th, 16, 2);
         else { flaeche f = { false, V1(0xFFFFFF, .035f), 0xFFFFFF, .18f, .18f, 1, 0, 0 }; flaeche_zeichnen(lx + 40, ty, lw - 80, th, 16, &f); }
         symbol(SYM_DOKUMENT, lx + 40 + 24, ty + th / 2 - 15, 30, S_TEXT2);
-        if (RM.text[0]) { text_passend(lx + 40 + 74, ty + 42, 1, 28, 22, S_TEXT_W, RM.text, lw - 80 - 98); text(lx + 40 + 74, ty + 76, 0, 24, S_GRAU, T("✕ ändert den Text", "✕ changes the text")); }
-        else { text(lx + 40 + 74, ty + 42, 1, 28, S_TEXT_W, T3("Kurz etwas dazuschreiben", "Add a short note", "Добавить короткий комментарий")); text(lx + 40 + 74, ty + 76, 0, 24, S_GRAU, tastatur_offen ? T("Tastatur ist offen …", "Keyboard is open …") : T("freiwillig · bis 200 Zeichen · ✕ öffnet die Tastatur der PS5", "optional · up to 200 characters · ✕ opens the PS5 keyboard")); }
+        if (RM.text[0]) { text_passend(lx + 40 + 74, ty + 42, 1, 28, 22, S_TEXT_W, RM.text, lw - 80 - 98); text(lx + 40 + 74, ty + 76, 0, 24, S_GRAU, T3("✕ ändert den Text", "✕ changes the text", "✕ - изменить текст")); }
+        else { text(lx + 40 + 74, ty + 42, 1, 28, S_TEXT_W, T3("Kurz etwas dazuschreiben", "Add a short note", "Добавить короткий комментарий")); text(lx + 40 + 74, ty + 76, 0, 24, S_GRAU, tastatur_offen ? T3("Tastatur ist offen …", "Keyboard is open …", "Клавиатура открыта …") : T3("freiwillig · bis 200 Zeichen · ✕ öffnet die Tastatur der PS5", "optional · up to 200 characters · ✕ opens the PS5 keyboard", "необязательно · до 200 символов · ✕ - клавиатура PS5")); }
         /* Hinweis und Knöpfe */
-        const char *hw = RM.aktion == 0 ? T("Danach geht es zurück zum Ergebnis.", "Afterwards you return to the result.")
-                       : neustart ? T("Du hast „Neu starten“ gewählt – die PS5 startet danach neu, mit oder ohne Rückmeldung.", "You chose \"Restart\" – the PS5 restarts afterwards, with or without feedback.")
-                                  : T("Du hast „Beenden“ gewählt – PS5 Cleanup beendet sich danach, mit oder ohne Rückmeldung.", "You chose \"Quit\" – PS5 Cleanup quits afterwards, with or without feedback.");
+        const char *hw = RM.aktion == 0 ? T3("Danach geht es zurück zum Ergebnis.", "Afterwards you return to the result.", "Затем вы вернётесь к результатам.")
+                       : neustart ? T3("Du hast „Neu starten“ gewählt – die PS5 startet danach neu, mit oder ohne Rückmeldung.", "You chose \"Restart\" – the PS5 restarts afterwards, with or without feedback.", "Вы выбрали «Перезапустить» - PS5 перезапустится независимо от отправки отзыва.")
+                                  : T3("Du hast „Beenden“ gewählt – PS5 Cleanup beendet sich danach, mit oder ohne Rückmeldung.", "You chose \"Quit\" – PS5 Cleanup quits afterwards, with or without feedback.", "Вы выбрали «Выйти» - PS5 Cleanup завершит работу независимо от отправки отзыва.");
         int by = unten - 40 - 76;
         symbol(SYM_INFO, lx + 40, by - 70, 28, S_GRAU2);
         { zeilen hz = umbrechen(0, 26, hw, lw - 80 - 46); for (int i = 0; i < hz.n && i < 2; i++) text(lx + 40 + 46, by - 70 + 22 + i * 32, 0, 26, S_TEXT2, hz.z[i]); }
         int b1 = (lw - 80 - 18) * 47 / 100, b2 = lw - 80 - 18 - b1;
         /* NEU 1.1 (PS5-Test 15.11.2026): Blau folgt dem Fokus (steht er oben, ist "Senden" blau) */
-        knopf_breit(lx + 40, by, b1, 76, RM.fokus == 3, RM.fokus == 3, KN_X,   /* 1.4: blau nur, wenn ✕ ihn auslöst */ VERB(fa, T("Senden und ", "Send and "), aktt));
-        knopf_breit(lx + 40 + b1 + 18, by, b2, 76, RM.fokus == 4, RM.fokus == 4, KN_O, VERB(fa, T("Ohne Rückmeldung ", "Without feedback: "), aktt));
+        knopf_breit(lx + 40, by, b1, 76, RM.fokus == 3, RM.fokus == 3, KN_X,   /* 1.4: blau nur, wenn ✕ ihn auslöst */ VERB(fa, T3("Senden und ", "Send and ", "Отправить и "), aktt));
+        knopf_breit(lx + 40 + b1 + 18, by, b2, 76, RM.fokus == 4, RM.fokus == 4, KN_O, VERB(fa, T3("Ohne Rückmeldung ", "Without feedback: ", "Без отзыва: "), aktt));
     } else {
         /* 6a: ohne Internet - QR-Code fürs Handy */
         text_passend(lx + 40, y0 + 40 + 50, 3, 56, 36, S_TEXT_W, T3("Rückmeldung per Handy", "Feedback via phone", "Отзыв через телефон"), lw - 80);
-        const char *sz = RM.offline && netz == 1 ? T("Direkt senden hat gerade nicht geklappt. Deine Rückmeldung geht trotzdem – über dein Handy.", "Sending directly did not work just now. Your feedback still works – via your phone.")
-                                                 : T("Die PS5 ist gerade nicht mit dem Internet verbunden. Deine Rückmeldung geht trotzdem – über dein Handy.", "The PS5 is not connected to the internet right now. Your feedback still works – via your phone.");
+        const char *sz = RM.offline && netz == 1 ? T3("Direkt senden hat gerade nicht geklappt. Deine Rückmeldung geht trotzdem – über dein Handy.", "Sending directly did not work just now. Your feedback still works – via your phone.", "Не удалось отправить отзыв напрямую. Вы можете отправить его через телефон.")
+                                                 : T3("Die PS5 ist gerade nicht mit dem Internet verbunden. Deine Rückmeldung geht trotzdem – über dein Handy.", "The PS5 is not connected to the internet right now. Your feedback still works – via your phone.", "PS5 не подключена к интернету. Отзыв можно отправить через телефон.");
         zeilen z = umbrechen(0, 28, sz, lw - 80); for (int i = 0; i < z.n && i < 3; i++) text(lx + 40, y0 + 40 + 50 + 40 + 30 + i * 42, 0, 28, S_TEXT2, z.z[i]);
         int qn = rueckmeldung_qr(&r), qy = y0 + 300, qs = 340;
         if (qn > 0) { int m = qs / (qn + 8); if (m < 3) m = 3; int s = m * (qn + 8); rund(lx + 120, qy + (qs - s) / 2 - 10, s + 20, s + 20, 18, 0xFFFFFF); qr_malen(lx + 130, qy + (qs - s) / 2, qn, m); }
         int sx = lx + 120 + qs + 60, sw = lx + lw - 40 - sx, yy = qy + 10;
         text(sx, yy + 30, 3, 32, S_TEXT_W, T3("So geht es", "How it works", "Как это работает")); yy += 64;
-        const char *st[3] = { T("1. Code mit dem Handy scannen", "1. Scan the code with your phone"), T("2. „Hat geklappt“ oder „Hat nicht geklappt“ tippen", "2. Tap \"Worked\" or \"Did not work\""), T("3. Senden – erst dann geht etwas raus", "3. Send – only then is anything sent") };
+        const char *st[3] = { T3("1. Code mit dem Handy scannen", "1. Scan the code with your phone", "1. Отсканируйте код телефоном"), T3("2. „Hat geklappt“ oder „Hat nicht geklappt“ tippen", "2. Tap \"Worked\" or \"Did not work\"", "2. Нажмите «Получилось» или «Не получилось»"), T3("3. Senden – erst dann geht etwas raus", "3. Send – only then is anything sent", "3. Нажмите «Отправить» - только тогда данные будут отправлены") };
         for (int i = 0; i < 3; i++) { zeilen q = umbrechen(0, 28, st[i], sw); for (int j = 0; j < q.n && j < 2; j++) text(sx, yy + 30 + j * 38, 0, 28, S_TEXT, q.z[j]); yy += q.n * 38 + 16; }
-        { zeilen q = umbrechen(0, 24, neustart ? T("Das Protokoll ist zu groß für den Code – es bleibt auf dem USB-Laufwerk. Freiwillig – du kannst auch einfach neu starten.", "The log is too big for the code – it stays on the USB drive. Optional – you can simply restart.") : T("Das Protokoll ist zu groß für den Code – es bleibt auf dem USB-Laufwerk. Freiwillig – du kannst auch einfach weitermachen.", "The log is too big for the code – it stays on the USB drive. Optional – you can simply carry on."), sw);
+        { zeilen q = umbrechen(0, 24, neustart ? T3("Das Protokoll ist zu groß für den Code – es bleibt auf dem USB-Laufwerk. Freiwillig – du kannst auch einfach neu starten.", "The log is too big for the code – it stays on the USB drive. Optional – you can simply restart.", "Журнал слишком большой для QR-кода и остаётся на USB. Отзыв необязателен - можно просто перезапустить PS5.") : T3("Das Protokoll ist zu groß für den Code – es bleibt auf dem USB-Laufwerk. Freiwillig – du kannst auch einfach weitermachen.", "The log is too big for the code – it stays on the USB drive. Optional – you can simply carry on.", "Журнал остаётся на USB. Отзыв необязателен - можно продолжить."), sw);
           for (int j = 0; j < q.n && j < 4; j++) text(sx, yy + 26 + j * 30, 0, 24, S_GRAU, q.z[j]); }
         int by = unten - 40 - 76;
-        knopf_breit(lx + 40, by, lw - 80, 76, true, true, KN_X, RM.aktion == 0 ? T("Zurück", "Back") : neustart ? T("Neu starten", "Restart") : T("Beenden", "Quit"));
+        knopf_breit(lx + 40, by, lw - 80, 76, true, true, KN_X, RM.aktion == 0 ? T3("Zurück", "Back", "Назад") : neustart ? T3("Neu starten", "Restart", "Перезапустить") : T3("Beenden", "Quit", "Выйти"));
     }
     /* rechts: Das wird gesendet / Das steckt im QR-Code */
     {
         const char *k[14], *v[14]; int n = 0;   /* Codex-Prüfung 339 (P1): bis zu 11 Zeilen (Alles bereinigen, online, mit Text); NEU 1.3: 12 mit Hintergrund */
         const char *reihe = K->MODELL_TYP[0] ? kern_modell_reihe(K->MODELL_TYP, K->MODELL_DIGITAL) : "PS5";
         k[n] = T3("Konsole", "Console", "Консоль"); v[n++] = VERB(fa, reihe, r.modell[0] ? VERB(fa, " · ", r.modell) : "");
-        k[n] = "Firmware"; v[n++] = VERB(fa, r.fw[0] ? r.fw : T("unbekannt", "unknown"), r.sl[0] ? T(" · Sprache ", " · language ") : "", r.sl);   /* NEU 1.4: Systemsprache */
-        k[n] = "PS5 Cleanup"; v[n++] = VERB(fa, "Version ", VERSION_NUMMER, " · ", rm_bt_text(r.bt[0]));   /* NEU 1.4: Bedienung */
-        k[n] = T("Art", "Type"); v[n++] = komplett ? T3("Alles bereinigen", "Clean up everything", "Очистить всё") : T("Selbst ausgewählt", "Selected yourself");
-        if (komplett) { k[n] = T("Laufwerke", "Drives"); v[n++] = VERB(fa, T3("Interne SSD", "Internal SSD", "Внутренний SSD"), A.leeren_m2 ? ", M.2-SSD" : "", A.leeren_usb ? T(", erweiterter Speicher", ", extended storage") : ""); }
-        k[n] = T3("Ergebnis", "Result", "Результат"); v[n++] = a_fmt(fa, T("%d gelöscht · %d Fehler", "%d deleted · %d errors"), rm_geloescht(&r), r.f);
+        k[n] = T3("Firmware", "Firmware", "Прошивка"); v[n++] = VERB(fa, r.fw[0] ? r.fw : T3("unbekannt", "unknown", "неизвестно"), r.sl[0] ? T3(" · Sprache ", " · language ", " · язык: ") : "", SP_RU && !strcmp(r.sl, "ru") ? "русский" : r.sl);   /* NEU 1.4: Systemsprache */
+        k[n] = "PS5 Cleanup"; v[n++] = VERB(fa, T3("Version ", "Version ", "Версия "), VERSION_NUMMER, " · ", rm_bt_text(r.bt[0]));   /* NEU 1.4: Bedienung */
+        k[n] = T3("Art", "Type", "Тип"); v[n++] = komplett ? T3("Alles bereinigen", "Clean up everything", "Очистить всё") : T3("Selbst ausgewählt", "Selected yourself", "Ручной выбор");
+        if (komplett) { k[n] = T3("Laufwerke", "Drives", "Накопители"); v[n++] = VERB(fa, T3("Interne SSD", "Internal SSD", "Внутренний SSD"), A.leeren_m2 ? ", M.2-SSD" : "", A.leeren_usb ? T3(", erweiterter Speicher", ", extended storage", ", расширенное хранилище") : ""); }
+        k[n] = T3("Ergebnis", "Result", "Результат"); v[n++] = a_fmt(fa, T3("%d gelöscht · %d Fehler", "%d deleted · %d errors", "Удалено: %d · Ошибок: %d"), rm_geloescht(&r), r.f);
         k[n] = T3("Freigeräumt", "Freed", "Освобождено"); v[n++] = groesse_von(fa, A.rm_frei.Bytes, A.rm_frei.Gekappt);
-        k[n] = T3("Nachschauen", "Scan", "Сканировать"); v[n++] = dauer_text(r.t);   /* 1.3 (da_Chris86 21.11.2026): es ist die Dauer des Nachschauens, nicht des Löschens */
-        if (!offline) { k[n] = T3("Protokoll", "Log", "Журнал"); v[n++] = VERB(fa, T("mit Spiel-/App-Namen · ", "with game/app names · "), kern_groesse_text(fa, (long long)RM.prot_bytes)); }   /* ehrlich: das bereinigte Protokoll nennt Spiele und Apps */
-        if (!offline) { k[n] = T3("Deine Antwort", "Your answer", "Ваш ответ"); v[n++] = RM.wertung ? (RM.grund ? VERB(fa, T("Nein · ", "No · "), rm_grund_name(RM.grund)) : komplett ? T("Nein, etwas ist noch da", "No, something is still there") : T("Nein, etwas hat nicht geklappt", "No, something did not work")) : (komplett ? T3("Ja, alles sauber", "Yes, all clean", "Да, всё очищено") : T3("Ja, alles gut", "Yes, all good", "Да, всё хорошо")); }
+        k[n] = T3("Nachschauen", "Scan", "Сканирование"); v[n++] = dauer_text(r.t);   /* 1.3 (da_Chris86 21.11.2026): es ist die Dauer des Nachschauens, nicht des Löschens */
+        if (!offline) { k[n] = T3("Protokoll", "Log", "Журнал"); v[n++] = VERB(fa, T3("mit Spiel-/App-Namen · ", "with game/app names · ", "с названиями игр и приложений · "), kern_groesse_text(fa, (long long)RM.prot_bytes)); }   /* ehrlich: das bereinigte Protokoll nennt Spiele und Apps */
+        if (!offline) { k[n] = T3("Deine Antwort", "Your answer", "Ваш ответ"); v[n++] = RM.wertung ? (RM.grund ? VERB(fa, T3("Nein · ", "No · ", "Нет · "), rm_grund_name(RM.grund)) : komplett ? T3("Nein, etwas ist noch da", "No, something is still there", "Нет, что-то осталось") : T3("Nein, etwas hat nicht geklappt", "No, something did not work", "Нет, что-то не получилось")) : (komplett ? T3("Ja, alles sauber", "Yes, all clean", "Да, всё очищено") : T3("Ja, alles gut", "Yes, all good", "Да, всё хорошо")); }
         if (!offline && RM.text[0]) { k[n] = T3("Dein Text", "Your note", "Ваш комментарий"); v[n++] = text_geschwaerzt(fa, RM.text); }
-        if (!offline && r.hg[0]) { k[n] = T("Im Hintergrund", "In background"); v[n++] = r_r(fa, r.hg, ",", ", "); }   /* NEU 1.3: Namen der laufenden Programme */
+        if (!offline && r.hg[0]) { k[n] = T3("Im Hintergrund", "In background", "В фоновом режиме"); v[n++] = r_r(fa, r.hg, ",", ", "); }   /* NEU 1.3: Namen der laufenden Programme */
         int zh = n > 11 ? 52 : 56;   /* NEU 1.3: mit 12 Zeilen etwas enger, damit alles auf den Schirm passt */
         /* NEU 1.3 (PS5-Test da_Chris86 21.11.2026: die Namen der Hintergrundprogramme waren hinten mit "…" abgeschnitten): die letzte Zeile
          * "Im Hintergrund" bricht auf bis zu drei Zeilen um, die Karte wächst mit */
@@ -5358,7 +5358,7 @@ static void schirm_rueckmeldung(void)
         if (hg_zeile) { hgp = einpassen(2, 26, 22, 20, v[n - 1], rw - 64 - 246, 3); hg_mehr = hgp.z.n > 1 ? (hgp.z.n - 1) * (hgp.gr + 6) : 0; }
         int h = 28 + 34 + n * zh + 12 + hg_mehr;
         karte11(rx, y0, rw, h, 20);
-        text_gesperrt(rx + 32, y0 + 28 + 24, 1, 24, S_GRAU2, offline ? T("DAS STECKT IM QR-CODE", "WHAT THE QR CODE HOLDS") : T("DAS WIRD GESENDET", "THIS WILL BE SENT"), .14f);
+        text_gesperrt(rx + 32, y0 + 28 + 24, 1, 24, S_GRAU2, offline ? T3("DAS STECKT IM QR-CODE", "WHAT THE QR CODE HOLDS", "СОДЕРЖИМОЕ QR-КОДА") : T3("DAS WIRD GESENDET", "THIS WILL BE SENT", "БУДЕТ ОТПРАВЛЕНО"), .14f);
         for (int i = 0; i < n; i++) {
             int yy = y0 + 28 + 34 + i * zh;
             text(rx + 32, yy + 38, 0, 26, S_GRAU, k[i]);
@@ -5369,8 +5369,8 @@ static void schirm_rueckmeldung(void)
         int gy = y0 + h + 24, gh = 140;
         gruen11(rx, gy, rw, gh, 20);
         symbol(SYM_SCHILD_HAKEN, rx + 32, gy + gh / 2 - 15, 30, S_GRUEN);
-        text(rx + 32 + 44, gy + 44, 3, 28, S_TEXT_W, T("Nie dabei", "Never included"));
-        zeilen z = umbrechen(0, 24, T("Konten, Passwörter, IP- und MAC-Adressen, Seriennummer", "Accounts, passwords, IP and MAC addresses, serial number"), rw - 64 - 44);
+        text(rx + 32 + 44, gy + 44, 3, 28, S_TEXT_W, T3("Nie dabei", "Never included", "Не передаются"));
+        zeilen z = umbrechen(0, 24, T3("Konten, Passwörter, IP- und MAC-Adressen, Seriennummer", "Accounts, passwords, IP and MAC addresses, serial number", "Аккаунты, пароли, IP- и MAC-адреса, серийный номер"), rw - 64 - 44);
         for (int i = 0; i < z.n && i < 2; i++) text(rx + 32 + 44, gy + 80 + i * 30, 0, 24, S_TEXT, z.z[i]);
     }
     /* kurze Rückmeldung nach dem Senden (Entwurf "Gesendet") */
@@ -5382,9 +5382,9 @@ static void schirm_rueckmeldung(void)
         if (sd == 2) { kreis(cx, cy, 38, S_GRUEN); symbol(SYM_HAKEN, cx - 20, cy - 20, 40, 0x06261C); }
         else if (sd == 3) { ring(cx, cy, 36, 3, S_GOLD); text_mitte(cx, cy + 14, 3, 40, S_GOLD, "!"); }
         else { ring(cx, cy, 30, 5, 0x2A3644); ring_teil(cx, cy, 30, 5, (float)(SDL_GetTicks() % 1200) / 1200.f, S_TUERKIS); lauf_aktiv = true; }
-        const char *t1 = sd == 2 ? T("Rückmeldung gesendet – danke!", "Feedback sent – thank you!") : sd == 3 ? T("Senden hat nicht geklappt", "Sending did not work") : T("Wird gesendet …", "Sending …");
+        const char *t1 = sd == 2 ? T3("Rückmeldung gesendet – danke!", "Feedback sent – thank you!", "Отзыв отправлен - спасибо!") : sd == 3 ? T3("Senden hat nicht geklappt", "Sending did not work", "Не удалось отправить") : T3("Wird gesendet …", "Sending …", "Отправка …");
         const char *t2 = sd == 2 ? (RM.aktion == 2 || neustart ? T3("Die PS5 startet in 3 Sekunden neu …", "The PS5 restarts in 3 seconds …", "PS5 перезапустится через 3 секунды …") : RM.aktion == 1 ? T3("PS5 Cleanup beendet sich gleich …", "PS5 Cleanup quits in a moment …", "PS5 Cleanup скоро завершит работу …") : T3("Gleich geht es zurück.", "Returning in a moment.", "Скоро вернёмся назад."))
-                       : sd == 3 ? T("Kein Problem – gleich erscheint der QR-Code fürs Handy.", "No problem – the QR code for your phone appears in a moment.") : T3("Bitte kurz warten.", "Please wait a moment.", "Подождите немного.");
+                       : sd == 3 ? T3("Kein Problem – gleich erscheint der QR-Code fürs Handy.", "No problem – the QR code for your phone appears in a moment.", "Сейчас появится QR-код для телефона.") : T3("Bitte kurz warten.", "Please wait a moment.", "Подождите немного.");
         text(cx + 38 + 28, cy - 6, 3, 34, S_TEXT_W, t1);
         text_passend(cx + 38 + 28, cy + 32, 0, 26, 22, S_TEXT2, t2, x + w - 36 - (cx + 38 + 28));
         if (sd != 1) lauf_aktiv = true;
@@ -5469,7 +5469,7 @@ static void schirm_fertig(void)
     text_gesperrt(lx + 32, y0 + 24 + 24, 1, 24, S_GRAU2, T3("ERGEBNIS", "RESULT", "РЕЗУЛЬТАТ"), .14f);
     const char *wo = protokoll_wo(), *rt = kern_rest_text(K, fa);
     b_hinweis hw[6]; int nh = 0;
-    hw[nh++] = (b_hinweis){ wo[0] ? VERB(fa, T("Das Protokoll liegt ", "The log is "), wo, ".") : T("Das Protokoll siehst du mit der Options-Taste.", "View the log with the Options button."), N_GRAU, SYM_INFO };
+    hw[nh++] = (b_hinweis){ wo[0] ? VERB(fa, T3("Das Protokoll liegt ", "The log is ", "Журнал сохранён "), wo, ".") : T3("Das Protokoll siehst du mit der Options-Taste.", "View the log with the Options button.", "Просмотрите журнал с помощью кнопки Options."), N_GRAU, SYM_INFO };
     { const char *nl = strchr(kopf, '\n'); if (nl && nl[1]) hw[nh++] = (b_hinweis){ nl + 1, N_GRAU, SYM_INFO }; }
     if (sm[0]) hw[nh++] = (b_hinweis){ sm, N_GELB, SYM_INFO };
     if (rt[0]) hw[nh++] = (b_hinweis){ rt, fehler ? N_GELB : N_GRAU, fehler ? SYM_WARNUNG : SYM_INFO };
@@ -5489,7 +5489,7 @@ static void schirm_fertig(void)
         { SDL_Surface *eb = e->bild[0] ? kachelbild_id(e->bild, 76) : NULL;   /* NEU 1.3: das vorher geladene Bild der Kachel */
           if (eb) surf_rund(eb, lx + 32 + 16, cy - 24, 48, 48, 11); else bild_kachel11(lx + 32 + 16, cy - 24, 48, 11, NULL, e->kat, n1, 1.f); }
         const char *st = e->zustand == 2 ? T("nicht gelöscht", "not deleted") : e->zustand == 3 ? T("unverändert", "unchanged") : e->zustand == 4 ? T("geschützt", "protected")
-                       : sim ? T("geprüft", "checked") : T("gelöscht", "deleted");
+                       : sim ? T3("geprüft", "checked", "проверено") : T3("gelöscht", "deleted", "удалено");
         uint32_t sf = e->zustand == 2 || e->zustand == 4 ? S_GOLD : e->zustand == 3 ? S_GRAU : S_GRUEN;
         int sw = textbreite(1, 26, st) + (e->zustand <= 1 ? 36 : 0), sx = lx + lw - 32 - 20 - sw;
         if (e->zustand <= 1) symbol(SYM_HAKEN, sx, cy - 14, 28, sf);
@@ -5507,13 +5507,12 @@ static void schirm_fertig(void)
         int h = 220; if (auftrag_jetzt != AUF_DEINST) karte11(rx, y0, kw, h, 20);
         int cx = rx + 24 + 32; if (auftrag_jetzt != AUF_DEINST) { ring(cx, y0 + h / 2, 31, 2, S_GRAU3); symbol(SYM_DOKUMENT, cx - 18, y0 + h / 2 - 18, 36, S_SYM); }
         int tx = cx + 32 + 24, tb = rx + kw - 24 - tx;
-        if (auftrag_jetzt != AUF_DEINST) text(tx, y0 + 52, 3, 28, S_TEXT_W, T("Danach kurz Rückmeldung", "Then a quick feedback"));
+        if (auftrag_jetzt != AUF_DEINST) text(tx, y0 + 52, 3, 28, S_TEXT_W, T3("Danach kurz Rückmeldung", "Then a quick feedback", "Краткий отзыв"));
         zeilen z = umbrechen(0, 24, (auftrag_jetzt == AUF_DEINST) ? ""
-                                   : T("Nach Neu starten oder Beenden fragt PS5 Cleanup kurz nach – Senden mit einem Knopfdruck, freiwillig. Kein Handy nötig.",
-                                      "After Restart or Quit, PS5 Cleanup asks briefly – send with one press, optional. No phone needed."), tb);
+                                   : T3("Nach Neu starten oder Beenden fragt PS5 Cleanup kurz nach – Senden mit einem Knopfdruck, freiwillig. Kein Handy nötig.", "After Restart or Quit, PS5 Cleanup asks briefly – send with one press, optional. No phone needed.", "После перезапуска или выхода можно оставить отзыв одним нажатием. Телефон не нужен."), tb);
         for (int i = 0; i < z.n && i < 4; i++) text(tx, y0 + 94 + i * 34, 0, 24, S_TEXT2, z.z[i]);
         int bh = 130, by2 = unten - bh, by1 = by2 - 24 - bh;
-        halte_karte_entwurf(rx, by1, kw, bh, -1.f, false, T3("PS5 neu starten", "Restart PS5", "Перезапустить PS5"), sim ? T("Simulation: wird nur angezeigt", "Simulation: only shown") : T("empfohlen – lädt alles frisch", "recommended – loads everything fresh"));
+        halte_karte_entwurf(rx, by1, kw, bh, -1.f, false, T3("PS5 neu starten", "Restart PS5", "Перезапустить PS5"), sim ? T3("Simulation: wird nur angezeigt", "Simulation: only shown", "Симуляция: только отображение") : T3("empfohlen – lädt alles frisch", "recommended – loads everything fresh", "Рекомендуется - обновляет систему"));
         { flaeche f = F_NEBEN11(); f.d = 2; f.rand = 0x3B4A63; f.rand_oben = f.rand_unten = 1; flaeche_zeichnen(rx, by2, kw, bh, 24, &f); }
         ring(rx + 24 + 26, by2 + bh / 2, 25, 2, S_GRAU); ring(rx + 24 + 26, by2 + bh / 2, 9, 2, S_TEXT2);
         text_passend(rx + 24 + 52 + 24, gl11(by2, bh, 30), 3, 30, 22, S_TEXT_W, neustart_pflicht ? T("Beenden (startet trotzdem neu)", "Quit (restarts anyway)") : T3("Beenden", "Quit", "Выйти"), kw - (24 + 52 + 24) - 24);   /* PS5-Test 17:27: lief über den Rand */
@@ -5523,7 +5522,7 @@ static void schirm_fertig(void)
         int h = 230; karte11(rx, y0, kw, h, 20);
         text_gesperrt(rx + 32, y0 + 32 + 22, 1, 24, S_GRAU2, T("WENN ES WIEDER NICHT KLAPPT", "IF IT FAILS AGAIN"), .14f);
         zeilen z = umbrechen(0, 26, VERB(fa, T("PS5 neu starten und PS5 Cleanup noch einmal laufen lassen.", "Restart the PS5 and run PS5 Cleanup again."),
-                                         wo[0] ? VERB(fa, T(" Das Protokoll liegt ", " The log is "), wo, ".") : ""), kw - 64);
+                                         wo[0] ? VERB(fa, T3(" Das Protokoll liegt ", " The log is ", " Журнал сохранён "), wo, ".") : ""), kw - 64);
         for (int i = 0; i < z.n && i < 4; i++) text(rx + 32, y0 + 32 + 22 + 48 + i * 38, 0, 26, S_TEXT, z.z[i]);
         int y2 = y0 + h + 24, h2 = 230; karte11(rx, y2, kw, h2, 20);
         int cx = rx + 24 + 32; ring(cx, y2 + h2 / 2, 31, 2, S_GRAU3); symbol(SYM_DOKUMENT, cx - 18, y2 + h2 / 2 - 18, 36, S_SYM);
@@ -5560,8 +5559,8 @@ static void nochmal_anhaken(void)   /* aus der Hauptschleife, wenn nach "Noch ei
         for (int j = 0; j < nochmal_n; j++) if (!strcmp(z, nochmal_namen[j]) && !f->Gesperrt) { if (!f->Wahl) eintrag_umschalten(f); n++; break; }
     }
     AUSWAHL_OFFEN = true; fokus_zone = 1; fokus_bereich = 0; AL.k = -1; al_b = 0; al_t = -1; al_py = 0;
-    kurz(n == 1 ? T3("Der übrige Eintrag ist angehakt – □ löscht ihn noch einmal.", "The remaining entry is ticked – □ deletes it again.", "Оставшийся элемент отмечен — □ повторит удаление.")
-         : n ? a_fmt(fa, T3("%d übrige Einträge sind angehakt – □ löscht sie noch einmal.", "%d remaining entries are ticked – □ deletes them again.", "Отмечено оставшихся элементов: %d — □ повторит удаление."), n)
+    kurz(n == 1 ? T3("Der übrige Eintrag ist angehakt – □ löscht ihn noch einmal.", "The remaining entry is ticked – □ deletes it again.", "Оставшийся элемент отмечен - □ повторит удаление.")
+         : n ? a_fmt(fa, T3("%d übrige Einträge sind angehakt – □ löscht sie noch einmal.", "%d remaining entries are ticked – □ deletes them again.", "Отмечено оставшихся элементов: %d - □ повторит удаление."), n)
            : T3("Nach dem Nachschauen ist nichts mehr davon da.", "After checking again, none of it is left.", "После повторной проверки ничего не осталось."));
     hinweis_dauer(8000);
 }
@@ -5627,7 +5626,7 @@ static void schirm_frage(void)
     hintergrund11();
     /* NEU 1.1 (PS5-Test da_Chris86 17.11.2026): über einer Frage stand "Noch einmal prüfen" (die Überschrift der Bestätigungsseite) - auch
      * bei "PS5 Cleanup jetzt auch entfernen?" nach dem Löschen. Fragen haben eine eigene, neutrale Überschrift. */
-    if (auftrag_jetzt != AUF_SUCHEN) seite11_titel = auftrag_jetzt == AUF_DEINST ? T("Deinstallieren", "Uninstall") : T("Rückfrage", "Question");
+    if (auftrag_jetzt != AUF_SUCHEN) seite11_titel = auftrag_jetzt == AUF_DEINST ? T3("Deinstallieren", "Uninstall", "Удалить приложение") : T3("Rückfrage", "Question", "Подтверждение");
     kopf_neu(auftrag_jetzt == AUF_DEINST ? 0 : auftrag_jetzt == AUF_SUCHEN ? 1 : 3, NULL);   /* 1.4: Deinstallieren ohne Schritte */
     bilder_neu = 0;
     pthread_mutex_lock(&G.m);
@@ -5687,7 +5686,7 @@ static void schirm_frage(void)
     if (fehler) kn[nk++] = (fussknopf){ KN_X, "OK", false };
     else {
         kn[nk++] = (fussknopf){ KN_LINKSRECHTS, T3("Knopf wählen", "Choose button", "Выберите кнопку"), false };
-        kn[nk++] = (fussknopf){ KN_X, T("drücken", "Press"), false };
+        kn[nk++] = (fussknopf){ KN_X, T3("drücken", "Press", "Подтвердить"), false };
         kn[nk++] = (fussknopf){ KN_O, si[0] ? kuerzen_still(1, 22, si, 360) : T3("Abbrechen", "Cancel", "Отмена"), false };   /* 1.4: statt "sicherer Knopf" der Name des Knopfs */
     }
     if (mehr) kn[nk++] = (fussknopf){ KN_HOCHRUNTER, T3("weiterlesen", "Read more", "Подробнее"), false };
@@ -5920,7 +5919,7 @@ static void vor_selbstweg_app(void *c)
     const char *wo = prot_stick_f ? VERB(K->a, prot_stick_pfad) : prot_f ? VERB(K->a, prot_intern_pfad) : NULL;
     pthread_mutex_unlock(&G.m);
     ui_log(NULL, wo ? VERB(K->a, T("Das Protokoll bleibt erhalten: ", "The log is kept: "), wo)
-                    : T3("Das Protokoll ließ sich nicht als Datei speichern – es steht nur in der Ansicht.", "The log could not be saved as a file – it is only in the log view.", "Не удалось сохранить журнал в файл — он доступен только для просмотра."));
+                    : T3("Das Protokoll ließ sich nicht als Datei speichern – es steht nur in der Ansicht.", "The log could not be saved as a file – it is only in the log view.", "Не удалось сохранить журнал в файл - он доступен только для просмотра."));
 }
 
 /* =================================================================== NEU 1.0.9: Bedienung im Browser (fern.c) - am Fernseher
@@ -5932,7 +5931,7 @@ static void fern_log(const char *t) { ui_log(NULL, t); }
 static void fern_info_zeigen(void)
 {
     if (fern_an()) { optionen_offen = false; fern_info_offen = true; neu_zeichnen(); return; }
-    kurz(T3("Die Browser-Bedienung ist nicht verfügbar – der Grund steht im Protokoll.", "Browser control is not available – the reason is in the log.", "Управление через браузер недоступно — причина указана в журнале."));
+    kurz(T3("Die Browser-Bedienung ist nicht verfügbar – der Grund steht im Protokoll.", "Browser control is not available – the reason is in the log.", "Управление через браузер недоступно - причина указана в журнале."));
 }
 static void fern_karte(int w, int h, int *x, int *y) { abdunkeln(); *x = (BREITE - w) / 2; *y = (HOEHE - h) / 2; karte_rund(*x, *y, w, h, 22, 1, N_RAND, N_KARTE); }
 static void schirm_fern_info(void)
@@ -6230,7 +6229,7 @@ static void *upd_lade_faden(void *x)
         else if (!digest || groesse < 0) fehler = T("Zur Datei fehlen Prüfsumme oder Größe – ohne sie wird nichts abgelegt.", "Checksum or size missing for the file – nothing is saved without them.");   /* Codex-Prüfung 339 (P2) */
         else if ((long long)el != groesse) fehler = T3("Die Datei ist unvollständig.", "The file is incomplete.", "Файл неполный.");
         else if (!speicher_enthaelt(elf, el, KERN_KENNUNG, strlen(KERN_KENNUNG))) fehler = T("Die Datei ist nicht PS5 Cleanup.", "The file is not PS5 Cleanup.");
-        else { sha256((const uint8_t *)elf, el, hex); if (strlen(digest) != 64 || strcasecmp(hex, digest)) fehler = T3("Prüfsumme stimmt nicht – die Datei ist beschädigt.", "Checksum mismatch – the file is damaged.", "Контрольная сумма не совпадает — файл повреждён."); }
+        else { sha256((const uint8_t *)elf, el, hex); if (strlen(digest) != 64 || strcasecmp(hex, digest)) fehler = T3("Prüfsumme stimmt nicht – die Datei ist beschädigt.", "Checksum mismatch – the file is damaged.", "Контрольная сумма не совпадает - файл повреждён."); }
     }
     if (!fehler) {   /* ablegen */
         if (K->SCHUTZ.eigene.n == 0) upd_alt_suchen();   /* NEU 1.3: frisch suchen - seit der Update-Prüfung kann sich etwas geändert haben */
@@ -6301,7 +6300,7 @@ static void upd_dialog11(void)
             yy += (z.n > 1 ? 2 : 1) * 38 + 10;
         }
     } else {
-        const char *t = st == 1 ? T3("Bitte warten – gleich fertig.", "Please wait – almost done.", "Подождите — почти готово.") : st == 2 ? VERB(fa, UPD.schon_da ? T("Die neue Version lag schon da: ", "The new version was already there: ") : T("Abgelegt: ", "Saved: "), UPD.ziel,
+        const char *t = st == 1 ? T3("Bitte warten – gleich fertig.", "Please wait – almost done.", "Подождите - почти готово.") : st == 2 ? VERB(fa, UPD.schon_da ? T("Die neue Version lag schon da: ", "The new version was already there: ") : T("Abgelegt: ", "Saved: "), UPD.ziel,
                                                                                                          T(". Zum Starten künftig diese Datei nehmen: ", ". From now on, start this file: "), UPD.datei, ".", UPD.altinfo)
                                                                                                 : VERB(fa, UPD.grund, satzende(UPD.grund) ? "" : ".", T(" Die alte Version bleibt unverändert.", " The old version stays unchanged."));
         zeilen z = umbrechen(0, 26, t, bw - 48); for (int q = 0; q < z.n && q < 5; q++) text(bx + 24, by + 24 + 26 + q * 38, 0, 26, st == 3 ? S_GOLD_T : S_TEXT, z.z[q]);
@@ -6476,7 +6475,7 @@ static void optionen11(void)
 #ifdef NUR_LESEN
             t2 = T3("diese Testversion schaut immer nur nach", "this test version only ever looks", "Только чтение данных");
 #else
-            t2 = testmodus ? T("an – es wird nur angeschaut", "on – only looking") : T("aus – Löschen ist möglich", "off – deleting is possible");
+            t2 = testmodus ? T3("an – es wird nur angeschaut", "on – only looking", "Вкл. - только сканирование") : T3("aus – Löschen ist möglich", "off – deleting is possible", "Выкл. - удаление разрешено");
 #endif
             break;
         case OP_NOCHMAL: t1 = T3("Nochmal nachschauen", "Scan again", "Сканировать снова"); t2 = T3("sucht alles noch einmal", "searches everything again", "Повторное сканирование"); break;
@@ -6676,7 +6675,7 @@ static void taste_liste(int t)
         }
         break;
 #ifdef NUR_LESEN
-    case T_QUADRAT: kurz(T3("In dieser Testversion gesperrt – es wird nur nachgeschaut.", "Locked in this test version – only looking.", "Недоступно в тестовой версии — только просмотр.")); break;
+    case T_QUADRAT: kurz(T3("In dieser Testversion gesperrt – es wird nur nachgeschaut.", "Locked in this test version – only looking.", "Недоступно в тестовой версии - только просмотр.")); break;
 #else
     case T_QUADRAT:
         if (testmodus) { kurz(testmodus_hinweis()); hinweis_dauer(6000); break; }   /* NEU 1.0.8 (3.6) */
@@ -6738,7 +6737,7 @@ static void taste(int t)
     if (t == T_X) { if (fertig) { AUSWAHL_OFFEN = true; fokus_zone = 1; fokus_bereich = 0; AL.k = -1; al_b = 0; al_t = -1; al_py = 0; optionen_offen = false; } else starte(AUF_SUCHEN); }
     else if (t == T_DREIECK && fertig) {   /* NEU 1.1 (da_Chris86 15.11.2026): △ = Alles bereinigen; "Nochmal nachschauen" steht in den Optionen */
 #ifdef NUR_LESEN
-        kurz(T3("In dieser Testversion gesperrt – es wird nur nachgeschaut.", "Locked in this test version – only looking.", "Недоступно в тестовой версии — только просмотр."));
+        kurz(T3("In dieser Testversion gesperrt – es wird nur nachgeschaut.", "Locked in this test version – only looking.", "Недоступно в тестовой версии - только просмотр."));
 #else
         if (testmodus) { kurz(testmodus_hinweis()); hinweis_dauer(6000); }
         else if (K->Funde.n > 0) { dlg_fokus = 0; dlg_scroll = 0; starte(AUF_KOMPLETT); }
@@ -7018,7 +7017,7 @@ static char *fd_zustand_json(void)
         fj_s(l, "t1", gw == 0 ? T3("Nichts ausgewählt.", "Nothing selected.", "Ничего не выбрано.") : VERB(fa, T("Ausgewählt: ", "Selected: "), a_fmt(fa, "%d", gw), EINTRAEGE(gw), galle ? VERB(fa, " · ", groesse_von(fa, gb, ggek)) : ""));
         const char *eg = kern_endgueltig_satz(K, fa), *t2 = NULL, *c2 = "d";
         if (rot && eg[0]) { t2 = VERB(fa, T("Achtung: ", "Caution: "), eg); c2 = "r"; }
-        else if (rot) { t2 = jbw ? T3("Achtung: Jailbreak-Einstieg gewählt – dein Jailbreak startet danach nicht mehr so wie bisher.", "Caution: jailbreak entry selected – your jailbreak will no longer start the way it did.", "Внимание: выбран компонент запуска джейлбрейка — прежний способ запуска перестанет работать.")
+        else if (rot) { t2 = jbw ? T3("Achtung: Jailbreak-Einstieg gewählt – dein Jailbreak startet danach nicht mehr so wie bisher.", "Caution: jailbreak entry selected – your jailbreak will no longer start the way it did.", "Внимание: выбран компонент запуска джейлбрейка - прежний способ запуска перестанет работать.")
                                  : T3("Achtung: rot markierte Einträge sind danach endgültig weg.", "Caution: entries marked red are gone for good afterwards.", "Внимание: элементы, отмеченные красным, будут удалены безвозвратно."); c2 = "r"; }
         else { const char *sh = kern_selbstschutz_hinweis(K, false); t2 = sh[0] ? sh : T3("Gelöscht wird erst nach dem Bestätigen.", "Nothing is deleted before you confirm.", "До подтверждения ничего не удаляется."); }
         bool auswahl = gw > 0, komplett = K->Funde.n > 0;
@@ -7060,7 +7059,7 @@ static char *fd_zustand_json(void)
             fj_s(x, "titel", ab ? T3("Wird abgebrochen …", "Cancelling …", "Отмена …") : nach_loeschen ? T3("Schaue nach, was übrig ist …", "Checking what is left …", "Проверка оставшихся данных …") : suchen ? T3("Schaue nach …", "Scanning …", "Сканирование …")
                          : txt_beginnt(st, T3("Zähle", "Only counting", "Только подсчёт")) ? T3("Zähle die Größe …", "Counting the size …", "Подсчёт размера …") : T3("Einen Moment …", "One moment …", "Подождите …"));
             fj_s(x, "stand", st[0] ? st : T3("Wird vorbereitet …", "Preparing …", "Подготовка …"));
-            fj_s(x, "unten", nach_loeschen ? T("Das Löschen ist fertig – jetzt wird nur noch nachgeschaut.", "Deleting is done – now it only checks what is left.") : suchen ? T3("Nur lesen – es wird nichts verändert.", "Read only – nothing is changed.", "Только чтение — ничего не изменяется.") : T3("Es wird noch nichts gelöscht – vorher kommt immer die Abschlussfrage.", "Nothing is deleted yet – the final question always comes first.", "Пока ничего не удаляется — сначала требуется окончательное подтверждение."));
+            fj_s(x, "unten", nach_loeschen ? T("Das Löschen ist fertig – jetzt wird nur noch nachgeschaut.", "Deleting is done – now it only checks what is left.") : suchen ? T3("Nur lesen – es wird nichts verändert.", "Read only – nothing is changed.", "Только чтение - ничего не изменяется.") : T3("Es wird noch nichts gelöscht – vorher kommt immer die Abschlussfrage.", "Nothing is deleted yet – the final question always comes first.", "Пока ничего не удаляется - сначала требуется окончательное подтверждение."));
         }
     }
     if (G.art != D_KEINER) {   /* eine Frage: Bestätigen, LÖSCHEN eintippen, Frage, Fehler oder Fertig */
@@ -7141,7 +7140,7 @@ static char *fd_zustand_json(void)
             bool sim = K->simulation; const char *gt = groesse_von(fa, A.rm_frei.Bytes, A.rm_frei.Gekappt);
             fj_s(x, "gross", sim ? VERB(fa, gt, T3(" würden frei", " would be freed", " было бы освобождено")) : VERB(fa, gt, T3(" frei geräumt", " freed", " освобождено")));
             fj_b(x, "ok", fok); fj_s(x, "kopf", fk); fj_s(x, "frei", ff); fj_s(x, "sm", fs);
-            const char *rt = kern_rest_text(K, fa); fj_s(x, "rest", (fok && !rt[0]) ? "" : rt[0] ? rt : T3("Nicht alles – was übrig ist, steht im Protokoll.", "Not everything – the log shows what is left.", "Не всё удалено — остатки указаны в журнале."));
+            const char *rt = kern_rest_text(K, fa); fj_s(x, "rest", (fok && !rt[0]) ? "" : rt[0] ? rt : T3("Nicht alles – was übrig ist, steht im Protokoll.", "Not everything – the log shows what is left.", "Не всё удалено - остатки указаны в журнале."));
             const char *wo = protokoll_wo(), *pd = A.protokoll_datei ? A.protokoll_datei : "", *dp = strchr(pd, ':');
             fj_s(x, "prot", wo[0] ? VERB(fa, T3("Gespeichert ", "Saved ", "Сохранено: "), wo) : T3("Nur in der Protokoll-Ansicht", "Only in the log view", "Только в окне журнала")); if (wo[0] && dp) fj_s(x, "prot_wo", dp + 2);
             rueckmeldung r = rueckmeldung_daten(); fj_s(x, "rueckmeldung", rueckmeldung_link(fa, &r));
@@ -7203,7 +7202,7 @@ static void fd_block_setzen(int k, int kopf)
         bool reste = x[b].kopf == &RESTE_ZEILE;
         if (kopf < 0 ? reste : (!reste && kopf < K->Funde.n && x[b].kopf == K->Funde.e[kopf])) { block_setzen_p(&x[b].teile, reste, true); return; }
     }
-    kurz(T3("Die Liste hat sich geändert – bitte noch einmal.", "The list has changed – please try again.", "Список изменился — повторите попытку."));
+    kurz(T3("Die Liste hat sich geändert – bitte noch einmal.", "The list has changed – please try again.", "Список изменился - повторите попытку."));
 }
 static int jzahl(const cJSON *j, const char *k, int nein) { const cJSON *v = cJSON_GetObjectItemCaseSensitive(j, k); return cJSON_IsNumber(v) ? (int)v->valuedouble : nein; }
 static bool jja(const cJSON *j, const char *k) { return cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(j, k)); }
@@ -7359,7 +7358,7 @@ static void fd_befehl(const cJSON *j)
     else if (liste && (!strcmp(b, "wahl") || !strcmp(b, "block") || !strcmp(b, "bereich")) && !AUSWAHL_OFFEN) {   /* der Fernseher geht mit zur Auswahl */
         AUSWAHL_OFFEN = true; fokus_zone = 0; fokus_bereich = 0; AL.k = -1; al_b = 0; al_t = -1; al_py = 0; fd_befehl(j); return;
     }
-    else if (!strcmp(b, "wahl")) { if (liste && i >= 0 && i < K->Funde.n) eintrag_umschalten(K->Funde.e[i]); else if (!liste) kurz(T3("Die Liste hat sich geändert – bitte noch einmal.", "The list has changed – please try again.", "Список изменился — повторите попытку.")); }
+    else if (!strcmp(b, "wahl")) { if (liste && i >= 0 && i < K->Funde.n) eintrag_umschalten(K->Funde.e[i]); else if (!liste) kurz(T3("Die Liste hat sich geändert – bitte noch einmal.", "The list has changed – please try again.", "Список изменился - повторите попытку.")); }
     else if (!strcmp(b, "block")) { if (liste) fd_block_setzen(k, jzahl(j, "kopf", -2)); }
     else if (!strcmp(b, "bereich")) {
         if (liste && k >= 1 && k <= KAT_ANZ) {
@@ -7372,7 +7371,7 @@ static void fd_befehl(const cJSON *j)
     else if (!strcmp(b, "auswahl_loeschen") || !strcmp(b, "komplett")) {
         if (!liste) return;
 #ifdef NUR_LESEN
-        kurz(T3("In dieser Testversion gesperrt – es wird nur nachgeschaut.", "Locked in this test version – only looking.", "Недоступно в тестовой версии — только просмотр."));
+        kurz(T3("In dieser Testversion gesperrt – es wird nur nachgeschaut.", "Locked in this test version – only looking.", "Недоступно в тестовой версии - только просмотр."));
 #else
         if (testmodus) { kurz(testmodus_hinweis()); hinweis_dauer(6000); return; }
         if (!strcmp(b, "auswahl_loeschen")) { if (gewaehlt_anzahl() > 0) { dlg_fokus = 0; dlg_scroll = 0; starte(AUF_AUSWAHL); } else kurz(T3("Erst etwas auswählen.", "Select something first.", "Сначала выберите элемент.")); }
@@ -7722,8 +7721,8 @@ static int programm(void)
 #ifdef HINTERGRUND
     {   /* NEU 1.3 (Probe): ohne Bild sieht man sonst nicht, dass PS5 Cleanup läuft */
         char ad[64]; fern_adresse(ad, sizeof ad);
-        plattform_melden(ad[0] ? VERB(K->a, T3("PS5 Cleanup läuft im Hintergrund – im Browser: ", "PS5 Cleanup is running in the background – in the browser: ", "PS5 Cleanup работает в фоне — в браузере: "), ad)
-                               : T3("PS5 Cleanup läuft im Hintergrund – Browser-Bedienung nicht verfügbar", "PS5 Cleanup is running in the background – browser control not available", "PS5 Cleanup работает в фоне — управление через браузер недоступно"));
+        plattform_melden(ad[0] ? VERB(K->a, T3("PS5 Cleanup läuft im Hintergrund – im Browser: ", "PS5 Cleanup is running in the background – in the browser: ", "PS5 Cleanup работает в фоне - в браузере: "), ad)
+                               : T3("PS5 Cleanup läuft im Hintergrund – Browser-Bedienung nicht verfügbar", "PS5 Cleanup is running in the background – browser control not available", "PS5 Cleanup работает в фоне - управление через браузер недоступно"));
     }
 #endif
 #ifdef MITSCHNITT

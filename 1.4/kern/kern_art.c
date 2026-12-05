@@ -677,8 +677,8 @@ void kern_arten_setzen(kern *k)
 /* kurzer Satz neben der Zeile (Textliste "So steht es in der Zeile", Spalte "Daneben") */
 const char *kern_folge(const eintrag *f)
 {
-    if (f->PkgOffen) return T3("kann PKG-Dateien enthalten – endgültig weg", "may contain PKG files – gone for good", "Может содержать PKG — удаление безвозвратно");   /* Codex-Prüfung 90 */
-    if (f->KrakenId) return T3("dein Spiel – endgültig weg", "your game – gone for good", "Ваша игра — удаление безвозвратно");   /* NEU 1.3: Kraken Mount */
+    if (f->PkgOffen) return T3("kann PKG-Dateien enthalten – endgültig weg", "may contain PKG files – gone for good", "Может содержать PKG - удаление безвозвратно");   /* Codex-Prüfung 90 */
+    if (f->KrakenId) return T3("dein Spiel – endgültig weg", "your game – gone for good", "Ваша игра - удаление безвозвратно");   /* NEU 1.3: Kraken Mount */
     if (playden_starter(f)) return T3("über Playden neu installieren", "reinstall via Playden", "Переустановить через Playden");
     if (playden_daten(f)) return T3("Playden startet danach nicht mehr", "Playden no longer starts afterwards", "Playden больше не запустится");   /* NEU 1.0.10 (19:51) */
     if (f->PlSpst) return T3("endgültig weg, außer Steam Cloud hat sie", "gone for good unless Steam Cloud has them", "Безвозвратно, если нет копии в Steam Cloud");   /* NEU 1.0.10 */
@@ -694,33 +694,33 @@ const char *kern_folge(const eintrag *f)
     case ART_SM_KACHEL:          return T3("kommt von selbst wieder", "comes back by itself", "Восстановится автоматически");
     case ART_SM_DATEI:           return T3("endgültig weg", "gone for good", "Безвозвратно");
     case ART_SM_TOT:             return T3("es geht nichts verloren", "nothing is lost", "Данные не потеряются");
-    case ART_ABBILD:             return T3("dein Spiel – endgültig weg", "your game – gone for good", "Ваша игра — удаление безвозвратно");
+    case ART_ABBILD:             return T3("dein Spiel – endgültig weg", "your game – gone for good", "Ваша игра - удаление безвозвратно");
     case ART_SPIELSTAND:         return T3("endgültig weg, außer du hast eine Sicherung", "gone for good unless you have a backup", "Безвозвратно, если нет резервной копии");
     case ART_TR_FORTSCHRITT:     return T3("endgültig weg", "gone for good", "Безвозвратно");
     case ART_TR_ZAEHLER:         return T3("Anzeige kann sich ändern", "display may change", "Отображение может измениться");
     case ART_TR_LISTE:           return T3("kommt beim Spielstart wieder", "comes back when the game starts", "Восстановится при запуске игры");
     case ART_TR_LISTE_REST:      return T3("es geht nichts verloren", "nothing is lost", "Данные не потеряются");
-    case ART_TR_DATEN:           return T3("Inhalt unklar – lieber stehen lassen", "content unclear – better keep it", "Содержимое неизвестно — лучше оставить");
+    case ART_TR_DATEN:           return T3("Inhalt unklar – lieber stehen lassen", "content unclear – better keep it", "Содержимое неизвестно - лучше оставить");
     case ART_AUFNAHMEN:          return T3("endgültig weg", "gone for good", "Безвозвратно");
     case ART_AUFNAHME_UNFERTIG:  return T3("ließ sich nicht abspielen", "could not be played anyway", "Не воспроизводилось и ранее");
     case ART_GALERIE_REST:       return T3("es geht nichts verloren", "nothing is lost", "Данные не потеряются");
-    case ART_GALERIE_SONST:      return T3("Inhalt unklar – lieber stehen lassen", "content unclear – better keep it", "Содержимое неизвестно — лучше оставить");
+    case ART_GALERIE_SONST:      return T3("Inhalt unklar – lieber stehen lassen", "content unclear – better keep it", "Содержимое неизвестно - лучше оставить");
     case ART_TOOL_KACHEL:        return T3("Tool neu installieren", "reinstall the tool", "Переустановить инструмент");
     case ART_TOOL_DATEN:         return T3("startet mit Grundeinstellungen", "starts with default settings", "Запустится с настройками по умолчанию");
     case ART_TOOL_DATEN_WICHTIG: return T3("eigene Sicherungen endgültig weg", "own backups gone for good", "Резервные копии удаляются безвозвратно");
-    case ART_DATEI:              return kern_selbst_hochgeladen(f) ? T3("selbst hochgeladen – neu hochladen", "uploaded by you – upload again", "Загружено вами — загрузить повторно") : T3("neu herunterladen", "download again", "Скачать заново");
+    case ART_DATEI:              return kern_selbst_hochgeladen(f) ? T3("selbst hochgeladen – neu hochladen", "uploaded by you – upload again", "Загружено вами - загрузить повторно") : T3("neu herunterladen", "download again", "Скачать заново");
     case ART_PAKET_DATEI:        return T3("endgültig weg", "gone for good", "Безвозвратно");
     case ART_REST:               return T3("es geht nichts verloren", "nothing is lost", "Данные не потеряются");
     case ART_FAKE_LIZENZ:        return T3("kommt mit dem Spiel wieder", "comes back with the game", "Восстановится вместе с игрой");
     case ART_APP_DATEN:          return T3("Inhalt unbekannt", "content unknown", "Содержимое неизвестно");
     case ART_UNBEKANNT:          /* NEU 1.0.10 (da_Chris86 11.11.2026): nachdem die Programme selbst gelesen wurden - kein Programm nennt den Ordner */
         return rest_ungenannt(f) ? T3("von keinem Programm genannt", "named by no program", "Ни одна программа не ссылается на папку") : T3("Inhalt unbekannt", "content unknown", "Содержимое неизвестно");
-    case ART_SPIEL_SICHERUNG:    return T3("deine Original-Spiele – endgültig weg", "your original games – gone for good", "Оригиналы игр — удаление безвозвратно");
+    case ART_SPIEL_SICHERUNG:    return T3("deine Original-Spiele – endgültig weg", "your original games – gone for good", "Оригиналы игр - удаление безвозвратно");
     case ART_JAILBREAK:          return T3("Jailbreak danach neu einrichten", "set up the jailbreak again afterwards", "Потребуется заново настроить джейлбрейк");
     case ART_ALTE_SICHERUNG:     return T3("wird nicht mehr gebraucht", "no longer needed", "Больше не требуется");
-    case ART_USB_KOPIE:          return T3("deine Daten – endgültig weg", "your data – gone for good", "Ваши данные — удаление безвозвратно");   /* NEU 1.0.8 */
-    case ART_PROTOKOLL:          return T3("Protokoll – nur zum Nachlesen", "log – for reference only", "Журнал — только для справки");   /* NEU 1.0.8 */
-    case ART_STORE_FASSUNG:      return T3("ältere Fassung samt deinen Dateien – endgültig weg", "older version with your files – gone for good", "Старая версия с вашими файлами — безвозвратно");   /* NEU 1.0.9 (#145) */
+    case ART_USB_KOPIE:          return T3("deine Daten – endgültig weg", "your data – gone for good", "Ваши данные - удаление безвозвратно");   /* NEU 1.0.8 */
+    case ART_PROTOKOLL:          return T3("Protokoll – nur zum Nachlesen", "log – for reference only", "Журнал - только для справки");   /* NEU 1.0.8 */
+    case ART_STORE_FASSUNG:      return T3("ältere Fassung samt deinen Dateien – endgültig weg", "older version with your files – gone for good", "Старая версия с вашими файлами - безвозвратно");   /* NEU 1.0.9 (#145) */
     default:                     return T3("neu einrichten oder neu laden", "set up or download again", "Настроить или скачать заново");
     }
 }
@@ -879,7 +879,7 @@ static const char *zeile_ohne_warnung(arena *a, const eintrag *f)
     }
     if (f->HochName && kern_selbst_hochgeladen(f)) {   /* NEU 1.3: selbst Hochgeladenes heißt wie seine Programmdatei, dahinter wo es liegt */
         htreffer hv = h_mt(a, f->PfadeBasis.e[0], "^/user/data/([^/]+)/payloads/local/");
-        return VERB(a, o, f->HochName, T3(" – von dir hochgeladen", " – uploaded by you", " — загружено вами"), hv.ok ? VERB(a, " (", hv.gr[1], ")") : "");
+        return VERB(a, o, f->HochName, T3(" – von dir hochgeladen", " – uploaded by you", " - загружено вами"), hv.ok ? VERB(a, " (", hv.gr[1], ")") : "");
     }
     if (f->KrakenId)   /* NEU 1.3: "Krakentest – Spieldatei (Kraken Mount)" - das Spiel selbst, kein Installationsrest */
         return VERB(a, o, f->KrakenName ? f->KrakenName : f->KrakenId, T(" – Spieldatei (", " – game file ("), f->KrakenWer ? f->KrakenWer : "Kraken Mount", ")");
@@ -901,15 +901,15 @@ static const char *zeile_ohne_warnung(arena *a, const eintrag *f)
         const char *pk = zusatz_von(a, t, "PKG: ");   /* NEU 1.0.8: Spielname aus dem PKG (2.2) */
         return VERB(a, o, m ? a_kopie_n(a, t, (size_t)(m - t)) : t, pk ? VERB(a, " – PKG: ", pk) : "");
     }
-    case ART_SPIEL:          return VERB(a, o, name_von(a, t, NULL), T3(" – Spiel", " – game", " — игра"));
-    case ART_APP:            return VERB(a, o, name_von(a, t, NULL), T3(" – App", " – app", " — приложение"));
+    case ART_SPIEL:          return VERB(a, o, name_von(a, t, NULL), T3(" – Spiel", " – game", " - игра"));
+    case ART_APP:            return VERB(a, o, name_von(a, t, NULL), T3(" – App", " – app", " - приложение"));
     case ART_UPDATE:         return VERB(a, o, name_von(a, t, NULL), " – Update");
     case ART_DLC: {
         int p = txt_index(t, T(" - Zusatzinhalt: ", " - add-on: "));
-        return VERB(a, o, name_von(a, t, NULL), T3(" – Zusatzinhalt", " – add-on", " — дополнение"), p >= 0 ? VERB(a, ": ", t + p + strlen(T(" - Zusatzinhalt: ", " - add-on: "))) : "");
+        return VERB(a, o, name_von(a, t, NULL), T3(" – Zusatzinhalt", " – add-on", " - дополнение"), p >= 0 ? VERB(a, ": ", t + p + strlen(T(" - Zusatzinhalt: ", " - add-on: "))) : "");
     }
-    case ART_SM_KACHEL:      return VERB(a, o, name_von(a, t, NULL), T3(" – ShadowMount-Kachel", " – ShadowMount tile", " — плитка ShadowMount"));
-    case ART_SM_DATEI:       return VERB(a, o, name_von(a, t, NULL), playden_starter(f) ? T3(" – Starter (Playden)", " – launcher (Playden)", " — лаунчер (Playden)") : T3(" – Spieldatei", " – game file", " — файл игры"));
+    case ART_SM_KACHEL:      return VERB(a, o, name_von(a, t, NULL), T3(" – ShadowMount-Kachel", " – ShadowMount tile", " - плитка ShadowMount"));
+    case ART_SM_DATEI:       return VERB(a, o, name_von(a, t, NULL), playden_starter(f) ? T3(" – Starter (Playden)", " – launcher (Playden)", " - лаунчер (Playden)") : T3(" – Spieldatei", " – game file", " - файл игры"));
     case ART_SM_TOT:         return VERB(a, T3("Kachel ohne Spiel: ", "Tile without game: ", "Плитка без игры: "), name_von(a, t, NULL));
     case ART_ABBILD: {       /* NEU 1.0.8: Spielname aus dem Abbild (2.1) vorne, der Dateiname dahinter */
         /* NEU 1.0.10 (da_Chris86 14.11.2026 07:58, Codex-Pruefung 260): PS3-ISO - der Spielname ohne Kennung und Endung, davor was es ist */
@@ -918,23 +918,23 @@ static const char *zeile_ohne_warnung(arena *a, const eintrag *f)
         return sp ? VERB(a, o, T3("Spieldatei ohne Kachel: ", "Game file without tile: ", "Файл игры без плитки: "), sp, " (", name_von(a, t, NULL), ")")
                   : VERB(a, o, T3("Spieldatei ohne Kachel: ", "Game file without tile: ", "Файл игры без плитки: "), name_von(a, t, NULL));
     }
-    case ART_SPIELSTAND:     return VERB(a, name_von(a, t, T("Spielstand ", "Saved data ")), T3(" – Spielstände", " – saved data", " — сохранённые данные"));
-    case ART_TR_FORTSCHRITT: return VERB(a, name_von(a, t, T("Trophäen-Fortschritt: ", "Trophy progress: ")), T3(" – dein Trophäen-Fortschritt", " – your trophy progress", " — ваш прогресс трофеев"),
+    case ART_SPIELSTAND:     return VERB(a, name_von(a, t, T("Spielstand ", "Saved data ")), T3(" – Spielstände", " – saved data", " - сохранённые данные"));
+    case ART_TR_FORTSCHRITT: return VERB(a, name_von(a, t, T("Trophäen-Fortschritt: ", "Trophy progress: ")), T3(" – dein Trophäen-Fortschritt", " – your trophy progress", " - ваш прогресс трофеев"),
                                          f->ListeNr > 0 ? a_fmt(a, T3(" (Liste %d)", " (list %d)", " (список %d)"), f->ListeNr) : "",
                                          zusatz_von(a, t, T("Kopie: ", "copy: ")) ? T3(" (Kopie)", " (copy)", " (копия)") : "");   /* NEU 1.0.8: "<Liste>_BK" */
     case ART_TR_ZAEHLER:     return T3("Trophäen-Gesamtzähler", "Trophy totals", "Общие счётчики трофеев");
     case ART_TR_LISTE:
-    case ART_TR_LISTE_REST:  return VERB(a, name_von(a, t, T("Trophäen-Liste: ", "Trophy list: ")), T3(" – Trophäen-Liste", " – trophy list", " — список трофеев"),
+    case ART_TR_LISTE_REST:  return VERB(a, name_von(a, t, T("Trophäen-Liste: ", "Trophy list: ")), T3(" – Trophäen-Liste", " – trophy list", " - список трофеев"),
                                          f->ListeNr > 0 ? a_fmt(a, " %d", f->ListeNr) : "");   /* NEU 1.0.7 (02.11.2026): mehrere Listen eines Spiels */
-    case ART_TOOL_KACHEL:    return VERB(a, name_von(a, t, T("Tool-Kachel: ", "Tool tile: ")), T3(" – Kachel", " – tile", " — плитка"));
+    case ART_TOOL_KACHEL:    return VERB(a, name_von(a, t, T("Tool-Kachel: ", "Tool tile: ")), T3(" – Kachel", " – tile", " - плитка"));
     case ART_SPIEL_SICHERUNG: { const char *m = strstr(t, "  ["); return VERB(a, o, T3("Spiel-Sicherung: ", "Game backup: ", "Резервная копия игры: "), m ? a_kopie_n(a, t, (size_t)(m - t)) : t); }
     case ART_JAILBREAK: {
         const char *w = kern_jb_weg_eintrag(f);
-        const char *n = txt_beginnt(t, T("Spielstand ", "Saved data ")) ? VERB(a, name_von(a, t, T("Spielstand ", "Saved data ")), T3(" – Spielstand", " – saved data", " — сохранённые данные"))
+        const char *n = txt_beginnt(t, T("Spielstand ", "Saved data ")) ? VERB(a, name_von(a, t, T("Spielstand ", "Saved data ")), T3(" – Spielstand", " – saved data", " - сохранённые данные"))
                       : txt_beginnt(t, T("Browserspeicher", "Browser storage")) ? T3("Browserspeicher", "Browser storage", "Данные браузера")
                       /* NEU 1.0.8 (Befund 14): die Kachel eines Jailbreak-Tools wie jede Tool-Kachel ("WebKit Autoloader v0.4.0 – Kachel") - sie ist
                        * jetzt Kopf eines Blocks mit ihren ELF-Dateien, bis hier stand "Tool-Kachel: " im Namen */
-                      : (txt_beginnt(t, T("Tool-Kachel: ", "Tool tile: "))) ? VERB(a, name_von(a, t, T("Tool-Kachel: ", "Tool tile: ")), T3(" – Kachel", " – tile", " – плитка"))
+                      : (txt_beginnt(t, T("Tool-Kachel: ", "Tool tile: "))) ? VERB(a, name_von(a, t, T("Tool-Kachel: ", "Tool tile: ")), T3(" – Kachel", " – tile", " - плитка"))
                       : txt_beginnt(t, T("App-Daten eines Jailbreak-Einstiegs: ", "App data of a jailbreak entry: ")) ? VERB(a, name_von(a, t, T("App-Daten eines Jailbreak-Einstiegs: ", "App data of a jailbreak entry: ")), T(" – App-Daten", " – app data"))
                       : f->SmDatei ? VERB(a, name_von(a, t, NULL), T(" – Spieldatei", " – game file"))
                       : (f->Quelle && f->Quelle[0]) ? VERB(a, name_von(a, t, NULL), T(" – ShadowMount-Kachel", " – ShadowMount tile"))
@@ -947,7 +947,7 @@ static const char *zeile_ohne_warnung(arena *a, const eintrag *f)
         /* NEU 1.0.7 (03.11.2026): eine einzelne Datei des Tools (whitelist.txt, ps5upload_startup.log) heißt einfach wie sie heißt */
         bool datei = dn && h_m(dn, "\\.[A-Za-z0-9]{1,8}$");
         const char *r = datei ? (w ? VERB(a, a_kopie(a, dn), " – ", a_kopie(a, w)) : a_kopie(a, dn))
-                      : dn ? VERB(a, a_kopie(a, dn), w ? VERB(a, T3(" – Einstellungen und ", " – settings and ", " – настройки и "), a_kopie(a, w)) : T3(" – Einstellungen", " – settings", " – настройки"))
+                      : dn ? VERB(a, a_kopie(a, dn), w ? VERB(a, T3(" – Einstellungen und ", " – settings and ", " - настройки и "), a_kopie(a, w)) : T3(" – Einstellungen", " – settings", " - настройки"))
                       : VERB(a, o, name_von(a, t, "   – "));
         /* 1.0.9 (PS5-Test 09.11.2026 19:39): /data/user des Patch Managers - der Ordnername "user" sagt nichts, Einstellungen liegen darin
          * keine (nur patches und patch_backup): nur, was es ist */
@@ -958,7 +958,7 @@ static const char *zeile_ohne_warnung(arena *a, const eintrag *f)
         const char *app = (dn && !f->ToolKachel && r_m(pp, "^/user/data/[^/]+$")) ? kern_bekannte_app(dn, NULL, NULL) : NULL;   /* NEU 1.0.9 (#146): ohne ihre Kachel - wem es gehört (nur /data/<Ordner>, Codex-Prüfung 137) */
         if (app) r = f->Erkannt ? VERB(a, r, T(" – erkannt, nicht bewiesen", " – detected, not proven"))   /* im Block der App: der Name steht darüber */
                    : f->Begleit ? r   /* NEU 1.3: steht im Block seines Programms (payload_dateien) - der Name steht darüber */
-                               : VERB(a, r, T3(" – gehört zu ", " – belongs to ", " — относится к "), app);
+                               : VERB(a, r, T3(" – gehört zu ", " – belongs to ", " - относится к "), app);
         else if (f->Erkannt && f->Begleit) r = VERB(a, r, T(" – erkannt, nicht bewiesen", " – detected, not proven"));   /* Codex-Prüfung 584 (P3) */
         arena_frei(b);
         return r;
@@ -1093,10 +1093,10 @@ static const char *art_info_basis(arena *a, const eintrag *f)
                 "Saves and settings of a PC game you already uninstalled via Playden – Playden kept them. Reinstall the game via Playden and they are back. Once deleted they are gone for good unless Steam Cloud has backed them up.", "Сохранения и настройки ПК-игры, которую вы уже удалили через Playden. Playden сохранил их. При повторной установке через Playden они вернутся. Их удаление необратимо, если они не были сохранены в Steam Cloud.");
     if (playden_daten(f))   /* NEU 1.0.10 (da_Chris86 14.11.2026 19:51) */
         return T3("Achtung: Das sind Playdens eigene Daten – Anmeldung, Spieleliste und Einstellungen. Danach startet Playden nicht mehr, bis du es neu einrichtest. Für ein einzelnes Spiel diesen Eintrag nicht anhaken.",
-                 "Warning: this is Playden's own data – sign-in, game list and settings. Afterwards Playden no longer starts until you set it up again. To delete a single game, do not tick this entry.", "Внимание: это собственные данные Playden — вход в аккаунт, список игр и настройки. После удаления Playden не запустится до повторной настройки. Для удаления отдельной игры не отмечайте этот пункт.");
+                 "Warning: this is Playden's own data – sign-in, game list and settings. Afterwards Playden no longer starts until you set it up again. To delete a single game, do not tick this entry.", "Внимание: это собственные данные Playden - вход в аккаунт, список игр и настройки. После удаления Playden не запустится до повторной настройки. Для удаления отдельной игры не отмечайте этот пункт.");
     if (playden_starter(f))
         return T3("Der Starter dieses Spiels, den Playden bei der Installation angelegt hat. Nichts Eigenes darin – deine Spielstände stehen in einer eigenen Zeile. Ohne ihn startet das Spiel nicht mehr; Playden legt ihn bei einer neuen Installation wieder an.",
-                 "The launcher Playden created for this game when installing it. Nothing of your own in it – your saves are a separate line. Without it the game no longer starts; Playden creates it again when you reinstall.", "Лаунчер, созданный Playden при установке игры. Личных данных в нём нет — сохранения указаны отдельно. Без него игра не запустится; Playden создаст его при повторной установке.");
+                 "The launcher Playden created for this game when installing it. Nothing of your own in it – your saves are a separate line. Without it the game no longer starts; Playden creates it again when you reinstall.", "Лаунчер, созданный Playden при установке игры. Личных данных в нём нет - сохранения указаны отдельно. Без него игра не запустится; Playden создаст его при повторной установке.");
     if (f->StoreTeil)   /* NEU 1.0.9 (#145) */
         return f->StoreTeil == STORE_FASSUNG
             ? T3("Die vorige Fassung dieser App samt allem, was darin lag – auch Dateien, die du selbst hineingelegt hattest (z. B. Spiele oder BIOS-Dateien eines Emulators). ProsperoStore hebt sie bei einem Update auf; die App selbst braucht sie nicht. Gelöscht ist sie endgültig weg.",
@@ -1108,15 +1108,15 @@ static const char *art_info_basis(arena *a, const eintrag *f)
                 "A leftover of ProsperoStore: an unfinished download or an app it did not finish deleting. Nothing is lost.", "Остаточные данные ProsperoStore: незавершённая загрузка или не полностью удалённое приложение. Данные не будут потеряны.");
     switch (f->Art) {
     case ART_SPIEL: return T3("Spiel und Kachel samt Update und Zusatzinhalten – immer alles zusammen, wie beim Löschen im PS5-Menü. Spielstände, Trophäen und Aufnahmen bleiben. Neu installieren geht über den PS Store (nur mit PSN-Zugang) oder mit der Installationsdatei – selbst installierte PS5-Spiele starten danach nur bis Firmware 11.60.",
-                             "Game and tile with update and add-ons – always together, like deleting in the PS5 menu. Saved data, trophies and captures stay. Reinstall via the PS Store (PSN access only) or with the install file – self-installed PS5 games only start up to firmware 11.60.", "Игра и плитка вместе с обновлением и дополнениями — всё вместе, как при удалении в меню PS5. Сохранения, трофеи и снимки останутся. Повторная установка возможна через PS Store (только с доступом к PSN) или из установочного файла. Самостоятельно установленные игры PS5 после этого запускаются только на прошивках до 11.60 включительно.");
+                             "Game and tile with update and add-ons – always together, like deleting in the PS5 menu. Saved data, trophies and captures stay. Reinstall via the PS Store (PSN access only) or with the install file – self-installed PS5 games only start up to firmware 11.60.", "Игра и плитка вместе с обновлением и дополнениями - всё вместе, как при удалении в меню PS5. Сохранения, трофеи и снимки останутся. Повторная установка возможна через PS Store (только с доступом к PSN) или из установочного файла. Самостоятельно установленные игры PS5 после этого запускаются только на прошивках до 11.60 включительно.");
     case ART_APP: return T3("App und Kachel samt ihren Daten. Neu laden geht nur über den PlayStation Store, also nur mit PSN-Zugang. Danach musst du dich in der App neu anmelden.",
                            "App and tile with their data. Downloading again only works via the PlayStation Store, so only with PSN access. Afterwards you have to sign in to the app again.", "Приложение и плитка вместе с их данными. Повторная загрузка возможна только через PlayStation Store при наличии доступа к PSN. После этого потребуется снова войти в приложение.");
     case ART_UPDATE: case ART_DLC: return T3("Geht nur zusammen mit dem Spiel weg – ob das Spiel ohne Update oder Zusatzinhalt noch startet, ist nicht sicher.",
-                                            "Goes only together with the game – it is not certain the game still starts without its update or add-on.", "Удаляется только вместе с игрой — неизвестно, запустится ли игра без обновления или дополнения.");
+                                            "Goes only together with the game – it is not certain the game still starts without its update or add-on.", "Удаляется только вместе с игрой - неизвестно, запустится ли игра без обновления или дополнения.");
     case ART_SM_KACHEL: return T3("Nur die Kachel. Die Spieldatei bleibt – ShadowMount legt die Kachel beim nächsten Start wieder an, solange die Spieldatei in einem seiner Suchordner liegt.",
-                                 "Only the tile. The game file stays – ShadowMount creates the tile again on its next start as long as the game file is in one of its scan folders.", "Только плитка. Файл игры останется — ShadowMount создаст плитку при следующем запуске, если файл находится в одной из папок сканирования.");
+                                 "Only the tile. The game file stays – ShadowMount creates the tile again on its next start as long as the game file is in one of its scan folders.", "Только плитка. Файл игры останется - ShadowMount создаст плитку при следующем запуске, если файл находится в одной из папок сканирования.");
     case ART_SM_DATEI: return T3("Die Spieldatei – das ist das Spiel selbst. Die Kachel geht automatisch mit. Danach endgültig weg: zum Spielen bräuchtest du die Datei wieder.",
-                                "The game file – this is the game itself. The tile goes with it automatically. Gone for good afterwards: to play you would need the file again.", "Файл игры — это сама игра. Плитка удаляется автоматически вместе с ним. Удаление безвозвратно: для запуска игры снова понадобится файл.");
+                                "The game file – this is the game itself. The tile goes with it automatically. Gone for good afterwards: to play you would need the file again.", "Файл игры - это сама игра. Плитка удаляется автоматически вместе с ним. Удаление безвозвратно: для запуска игры снова понадобится файл.");
     case ART_SM_TOT: return T3("Nur die Kachel, die Spieldatei wird nie angefasst. Ist die Spieldatei wieder erreichbar, legt ShadowMount die Kachel beim nächsten Start wieder an.",
                               "Only the tile, the game file is never touched. Once the game file is reachable again, ShadowMount creates the tile again on its next start.", "Только плитка, файл игры не затрагивается. Когда файл снова станет доступен, ShadowMount создаст плитку при следующем запуске.");
     case ART_ABBILD: return T3("Das ist kein Rest, sondern dein Spiel: Liegt die Datei in einem Suchordner von ShadowMount, wird beim nächsten Start wieder ein spielbares Spiel daraus. Gelöscht ist sie endgültig weg.",
@@ -1124,7 +1124,7 @@ static const char *art_info_basis(arena *a, const eintrag *f)
     case ART_SPIELSTAND: return T3("Alle Spielstände dieses Spiels auf der Konsole. Endgültig weg, außer du hast sie gesichert (PS Plus Cloud oder USB).",
                                   "All saved data of this game on the console. Gone for good unless you backed it up (PS Plus cloud or USB).", "Все сохранённые данные этой игры на консоли. Удаляются безвозвратно, если нет резервной копии (облако PS Plus или USB).");
     case ART_TR_FORTSCHRITT: return T3("Welche Trophäen du in diesem Spiel hast – die einzige Kopie auf der Konsole. Was schon mit dem PSN abgeglichen war, bleibt in deinem Konto; ob es zurück auf die Konsole kommt, ist nicht sicher.",
-                                      "Which trophies you have in this game – the only copy on the console. Anything already synced with PSN stays in your account; whether it comes back to the console is not certain.", "Сведения о полученных трофеях в этой игре — единственная копия на консоли. Уже синхронизированные с PSN данные останутся в аккаунте, но их восстановление на консоли не гарантируется.");
+                                      "Which trophies you have in this game – the only copy on the console. Anything already synced with PSN stays in your account; whether it comes back to the console is not certain.", "Сведения о полученных трофеях в этой игре - единственная копия на консоли. Уже синхронизированные с PSN данные останутся в аккаунте, но их восстановление на консоли не гарантируется.");
     case ART_TR_ZAEHLER: return T3("Nur die Zusammenfassung (Level, Bronze/Silber/Gold). Zahlen und Level auf der Konsole können sich danach ändern oder falsch angezeigt werden. Dein Fortschritt je Spiel bleibt.",
                                   "Only the summary (level, bronze/silver/gold). Numbers and level on the console may change or show wrongly afterwards. Your progress per game stays.", "Только сводка (уровень, бронза/серебро/золото). После удаления числа и уровень на консоли могут измениться или отображаться неверно. Прогресс отдельных игр сохранится.");
     case ART_TR_LISTE: return T3("Nur Namen und Bilder der Trophäen, nicht dein Fortschritt. Die PS5 legt sie beim Spielstart an; bei selbst kopierten (gedumpten) Spielen klappt das eventuell nicht.",
@@ -1151,7 +1151,7 @@ static const char *art_info_basis(arena *a, const eintrag *f)
     case ART_DATEI:
         if (kern_selbst_hochgeladen(f))   /* NEU 1.0.10 (13.11.2026) */
             return T3("Du hast diese Datei selbst hochgeladen – der Payload-Verwalter bewahrt sie nur auf und kann sie nicht neu herunterladen. Gelöscht musst du sie erneut hochladen, wenn du das Programm wieder willst. Der Haken auf den Block nimmt sie nicht mit – einzeln anhaken geht.",
-                     "You uploaded this file yourself – the payload manager only keeps it and cannot download it again. Once deleted, you have to upload it again if you want the program back. Ticking the block does not include it – you can tick it individually.", "Вы загрузили этот файл самостоятельно — менеджер пейлоадов лишь хранит его и не может скачать заново. После удаления для возврата программы потребуется загрузить файл повторно. Выбор всей группы не включает этот файл — его можно отметить отдельно.");
+                     "You uploaded this file yourself – the payload manager only keeps it and cannot download it again. Once deleted, you have to upload it again if you want the program back. Ticking the block does not include it – you can tick it individually.", "Вы загрузили этот файл самостоятельно - менеджер пейлоадов лишь хранит его и не может скачать заново. После удаления для возврата программы потребуется загрузить файл повторно. Выбор всей группы не включает этот файл - его можно отметить отдельно.");
         return "";
     case ART_FAKE_LIZENZ: return T3("Die Lizenz eines selbst installierten Spiels, das nicht mehr da ist. Installierst du es neu, bringt das Paket sie wieder mit. Sie gilt auch für die Zusatzinhalte dieses Spiels. Echte Lizenzen fasst PS5 Cleanup nie an.",
                                    "The license of a self-installed game that is no longer there. If you reinstall it, the package brings it back. It also covers this game's add-ons. PS5 Cleanup never touches real licenses.", "Лицензия самостоятельно установленной игры, которой больше нет. При повторной установке пакет восстановит её. Она также распространяется на дополнения этой игры. PS5 Cleanup никогда не затрагивает подлинные лицензии.");
@@ -1164,7 +1164,7 @@ static const char *art_info_basis(arena *a, const eintrag *f)
     case ART_ALTE_SICHERUNG:
         if (f->ToolKachel)   /* NEU 1.0.10 (13.11.2026): Sicherung von Sonys App-Datenbank unter der Kachel ihres Programms */
             return T3("Eine Kopie von Sonys App-Datenbank, die dieses Programm vor seinen eigenen Änderungen angelegt hat. Mit dem Programm wird sie nicht mehr gebraucht: zurückgespielt würde sie einen alten Stand von Sonys App-Liste herstellen. Der Haken auf den Block des Programms lässt sie aus – sie geht nur weg, wenn du sie hier einzeln anhakst oder „Alles bereinigen“ wählst. Sonys Datenbank selbst wird dabei nicht angefasst. Gelöscht ist die Kopie endgültig weg.",
-                     "A copy of Sony's app database that this program made before its own changes. With the program gone it is no longer needed: restored, it would bring back an old state of Sony's app list. Ticking the program's block leaves it out – it only goes if you tick it here yourself or choose \"Clean up everything\". Sony's database itself is not touched. Once deleted, the copy is gone for good.", "Копия базы данных приложений Sony, созданная программой перед внесением изменений. После удаления программы копия больше не нужна: её восстановление вернуло бы прежний список приложений Sony. Выбор группы программы не включает эту копию — она удаляется только при отдельном выборе или выборе «Очистить всё». Сама база данных Sony не затрагивается. Удаление копии необратимо.");
+                     "A copy of Sony's app database that this program made before its own changes. With the program gone it is no longer needed: restored, it would bring back an old state of Sony's app list. Ticking the program's block leaves it out – it only goes if you tick it here yourself or choose \"Clean up everything\". Sony's database itself is not touched. Once deleted, the copy is gone for good.", "Копия базы данных приложений Sony, созданная программой перед внесением изменений. После удаления программы копия больше не нужна: её восстановление вернуло бы прежний список приложений Sony. Выбор группы программы не включает эту копию - она удаляется только при отдельном выборе или выборе «Очистить всё». Сама база данных Sony не затрагивается. Удаление копии необратимо.");
         return T3("Kopien der Kachel-Datenbank, die ältere Versionen von PS5 Cleanup vor dem Löschen angelegt haben. Die jetzige Version legt keine mehr an und braucht sie nicht. Gelöscht sind sie endgültig weg.",
                                       "Copies of the tile database that older versions of PS5 Cleanup made before deleting. The current version no longer makes or needs them. Once deleted, they are gone for good.", "Копии базы данных плиток, созданные предыдущими версиями PS5 Cleanup перед удалением. Текущая версия не создаёт их и не нуждается в них. Удаление необратимо.");
     case ART_SPIEL_SICHERUNG: return T3("Die Originale deiner Spiele, die der LZ4-Game-Compressor vor dem Packen gesichert hat. Danach endgültig weg.",
@@ -1172,21 +1172,21 @@ static const char *art_info_basis(arena *a, const eintrag *f)
     case ART_JAILBREAK:
         /* NEU 1.3: die Ordner von WK Store (Quellcode X-F1REBALL-X/wk-store: src/ps5_launcher.c, store/appcache_clean.c, store/store_remap.c) */
         if (wkstore_teil(f) == 1) return T3("Programme von WK Store für Neustart, Ausschalten und Ruhemodus, dazu seine Kopie des Browser-Zwischenspeichers. Der Jailbreak-Start selbst steckt in der PS-Store-Kachel – die fasst PS5 Cleanup nie an.",
-                                           "WK Store's programs for restart, power off and rest mode, plus its copy of the browser cache. The jailbreak start itself is in the PS Store tile – PS5 Cleanup never touches that.", "Программы WK Store для перезапуска, выключения и режима покоя, а также копия кэша браузера. Сам запуск джейлбрейка находится в плитке PS Store — PS5 Cleanup никогда её не затрагивает.");
+                                           "WK Store's programs for restart, power off and rest mode, plus its copy of the browser cache. The jailbreak start itself is in the PS Store tile – PS5 Cleanup never touches that.", "Программы WK Store для перезапуска, выключения и режима покоя, а также копия кэша браузера. Сам запуск джейлбрейка находится в плитке PS Store - PS5 Cleanup никогда её не затрагивает.");
         if (wkstore_teil(f) == 3) return T3("Das Programm, das WK Store einrichtet: Es stellt die PS-Store-Kachel um. Du hast es selbst in den Payload-Verwalter hochgeladen. Der eingerichtete Jailbreak-Start läuft auch ohne diese Datei weiter – zum erneuten Einrichten müsstest du sie neu hochladen.",
                                            "The program that sets WK Store up: it changes the PS Store tile. You uploaded it to the payload manager yourself. The jailbreak start that is already set up keeps working without this file – to set it up again you would have to upload it again.", "Программа настройки WK Store, изменяющая плитку PS Store. Вы самостоятельно загрузили её в менеджер пейлоадов. Уже настроенный запуск джейлбрейка продолжит работать без этого файла, но для повторной настройки потребуется загрузить его снова.");
         if (wkstore_teil(f) == 4) return T3("Das Programm, das WK Store wieder entfernt und die PS-Store-Kachel zurückstellt. Du hast es selbst in den Payload-Verwalter hochgeladen. Ohne es lässt sich WK Store nicht zurückbauen – du müsstest es neu hochladen.",
-                                           "The program that removes WK Store again and puts the PS Store tile back. You uploaded it to the payload manager yourself. Without it WK Store cannot be removed – you would have to upload it again.", "Программа удаления WK Store и восстановления плитки PS Store. Вы самостоятельно загрузили её в менеджер пейлоадов. Без неё удалить WK Store не получится — потребуется загрузить её снова.");
+                                           "The program that removes WK Store again and puts the PS Store tile back. You uploaded it to the payload manager yourself. Without it WK Store cannot be removed – you would have to upload it again.", "Программа удаления WK Store и восстановления плитки PS Store. Вы самостоятельно загрузили её в менеджер пейлоадов. Без неё удалить WK Store не получится - потребуется загрузить её снова.");
         if (wkstore_teil(f) == 2) return T3("Kopie von Sonys App-Datenbank, die WK Store vor dem Umbau der PS-Store-Kachel angelegt hat. Seine Restore-Datei stellt die Kachel damit zurück. Gelöscht ist die Kopie endgültig weg.",
                                            "Copy of Sony's app database that WK Store made before changing the PS Store tile. Its restore file uses it to put the tile back. Once deleted, the copy is gone for good.", "Копия базы данных приложений Sony, созданная WK Store перед изменением плитки PS Store. Файл восстановления использует её для возврата плитки. Удаление копии необратимо.");
         return T3("Darüber startet dein Jailbreak. Danach startet er über diesen Weg nicht mehr – du musst ihn neu einrichten, mit PC und der passenden App-Version.",
-                                 "Your jailbreak starts through this. Afterwards it no longer starts this way – you have to set it up again, with a PC and the matching app version.", "Через этот компонент запускается джейлбрейк. После удаления запуск этим способом станет невозможен — потребуется повторная настройка с ПК и подходящей версией приложения.");
+                                 "Your jailbreak starts through this. Afterwards it no longer starts this way – you have to set it up again, with a PC and the matching app version.", "Через этот компонент запускается джейлбрейк. После удаления запуск этим способом станет невозможен - потребуется повторная настройка с ПК и подходящей версией приложения.");
     case ART_USB_KOPIE:   /* NEU 1.0.8 (PS5-Test 07.11.2026 22:53, da_Chris86s USB-Laufwerk: PS5/CREATE stand als "neu herunterladen" da) */
         return VERB(a, T("Diesen Ordner legt die PlayStation an, wenn du etwas auf ein USB-Laufwerk kopierst. Darin: deine ", "The PlayStation creates this folder when you copy something to a USB drive. It holds your "),
                     usb_kopie_was(a, f), T(". Gelöscht ist das endgültig weg, außer es liegt noch auf der Konsole oder woanders.", ". Once deleted, it is gone for good unless it is still on the console or somewhere else."));
     case ART_PROTOKOLL:   /* NEU 1.0.8 (07.11.2026) */
         return T3("Ein Protokoll von PS5 Cleanup aus einem früheren Lauf. Das Programm braucht es nicht mehr. Gelöscht ist es weg – brauchst du es noch, um einen Fehler zu melden, lass es stehen.",
-                 "A log of PS5 Cleanup from an earlier run. The program does not need it anymore. Once deleted, it is gone – if you still need it to report a problem, keep it.", "Журнал предыдущего запуска PS5 Cleanup. Программе он больше не нужен. Удаление необратимо — сохраните журнал, если он нужен для сообщения об ошибке.");
+                 "A log of PS5 Cleanup from an earlier run. The program does not need it anymore. Once deleted, it is gone – if you still need it to report a problem, keep it.", "Журнал предыдущего запуска PS5 Cleanup. Программе он больше не нужен. Удаление необратимо - сохраните журнал, если он нужен для сообщения об ошибке.");
     case ART_PAKET_DATEI: {   /* NEU 1.0.8 (PS5-Test 06.11.2026, Befund 12) */
         if (!f->PkgArt) return "";
         const char *n = f->PkgAnzahl > 1 ? a_fmt(a, T3("Das sind %d PKG-Dateien auf diesem Speicher. ", "These are %d PKG files on this storage. ", "Файлов PKG на этом накопителе: %d. "), f->PkgAnzahl) : "";
@@ -1213,9 +1213,9 @@ static const char *art_info_basis(arena *a, const eintrag *f)
         const eintrag *kk = f->PkgOhneSpiel ? f : f->Begleit;
         if (kk && kk->PkgOhneSpiel)
             return VERB(a, n, T3("Dieses Spiel ist gerade nicht installiert. Seine PKG-Dateien sind alles, was davon auf der Konsole liegt – gelöscht ist es ganz weg von der Konsole. Zum Spielen bräuchtest du die Dateien wieder.",
-                                "This game is not installed right now. Its PKG files are all there is of it on the console – once deleted, it is gone from the console completely. To play you would need the files again.", "Эта игра сейчас не установлена. Её PKG-файлы — единственные оставшиеся данные игры на консоли. После удаления игра полностью исчезнет с консоли. Чтобы играть, потребуется снова получить эти файлы."));
+                                "This game is not installed right now. Its PKG files are all there is of it on the console – once deleted, it is gone from the console completely. To play you would need the files again.", "Эта игра сейчас не установлена. Её PKG-файлы - единственные оставшиеся данные игры на консоли. После удаления игра полностью исчезнет с консоли. Чтобы играть, потребуется снова получить эти файлы."));
         return VERB(a, n, T3("Eine Installationsdatei (PKG). Zu welchem Spiel sie gehört, ließ sich nicht lesen. Gelöscht ist sie endgültig weg – zum Installieren bräuchtest du sie wieder.",
-                            "An install file (PKG). Which game it belongs to could not be read. Once deleted, it is gone for good – to install you would need it again.", "Установочный файл (PKG). Не удалось определить, к какой игре он относится. Удаление необратимо — для установки потребуется снова получить этот файл."));
+                            "An install file (PKG). Which game it belongs to could not be read. Once deleted, it is gone for good – to install you would need it again.", "Установочный файл (PKG). Не удалось определить, к какой игре он относится. Удаление необратимо - для установки потребуется снова получить этот файл."));
     }
     default: return "";
     }
