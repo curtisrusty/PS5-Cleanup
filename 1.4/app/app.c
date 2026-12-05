@@ -6423,6 +6423,28 @@ static int opt_ids11(int *ids)
       if (als_app) ids[n++] = OP_DEINST; }   /* 1.4: überall (auch in der Liste); ohne Nachschauen wird erst nachgeschaut (deinst_kette) */
     return n;
 }
+/* Draw the controller symbol separately from the localized text. */
+static void opt_prot_hinweis11(int x, int y, int gr, int min, int breite, const char *prefix, bool rechts)
+{
+    const char *label = T3("Ansehen", "View", "Просмотр");
+    int icon, rest, pw;
+    do {
+        icon = gr; rest = icon + 12 + textbreite(0, gr, label);
+        pw = textbreite(0, gr, prefix);
+        if (pw + rest <= breite || gr - 2 < min) break;
+        gr -= 2;
+    } while (true);
+    if (rest > breite) return;
+    prefix = kuerzen(0, gr, prefix, breite - rest);
+    pw = textbreite(0, gr, prefix);
+    if (rechts) x -= pw + rest;
+    text(x, y, 0, gr, S_TEXT2, prefix);
+    x += pw + 6;
+    int cy = y - gr / 3;
+    ring(x + icon / 2, cy, icon / 2 - 1, 1.5f, S_TEXT2);
+    symbol(SYM_KN_QUADRAT, x + icon / 4, cy - icon / 4, icon / 2, S_TEXT2);
+    text(x + icon + 6, y, 0, gr, S_TEXT2, label);
+}
 static void optionen11(void)
 {
     app_stand_fragen();   /* NEU 1.4 */
@@ -6462,9 +6484,9 @@ static void optionen11(void)
         case OP_ORDNER: t1 = T3("Ordner anzeigen", "Show folders", "Показать папки"); t2 = ordner_zeigen ? T("an – im Kasten rechts", "on – in the box on the right") : T("aus", "off"); break;
         case OP_BROWSER: t1 = T3("Bedienung im Browser", "Browser control", "Управление через браузер"); if (fern_an()) { fern_adresse(a, sizeof a); t2 = VERB(fa, T3("an · ", "on · ", "Вкл. · "), txt_beginnt(a, "http://") ? a + 7 : a); } else t2 = T("nicht verfügbar", "not available"); break;
         case OP_PROT: t1 = T3("Protokoll speichern", "Save log", "Сохранить журнал");   /* 1.4 (da_Chris86 25.11.2026: ohne USB-Laufwerk stand trotzdem "auf das USB-Laufwerk") */
-            t2 = prot_stick_f ? T3("schon auf dem USB-Laufwerk · □ ansehen", "already on the USB drive · □ view", "Уже на USB · □ просмотр")
-               : plattform_stick_ordner() ? T3("auf das USB-Laufwerk · □ ansehen", "to the USB drive · □ view", "На USB · □ просмотр")
-               : T3("geht mit USB-Laufwerk – keins steckt · □ ansehen", "needs a USB drive – none plugged in · □ view", "Нет USB · □ просмотр"); break;
+            t2 = prot_stick_f ? T3("schon auf dem USB-Laufwerk ·", "already on the USB drive ·", "Уже на USB ·")
+               : plattform_stick_ordner() ? T3("auf das USB-Laufwerk ·", "to the USB drive ·", "На USB ·")
+               : T3("geht mit USB-Laufwerk – keins steckt ·", "needs a USB drive – none plugged in ·", "Нет USB ·"); break;
         case OP_APP: app_opt_texte(&t1, &t2); break;   /* NEU 1.4 */
         case OP_DEINST: t1 = T("PS5 Cleanup deinstallieren", "Uninstall PS5 Cleanup"); t2 = (GESUCHT && ablauf_verbunden(&A)) ? T("Programm, eigene Daten, Kachel und App – mit Rückfrage", "program, its data, tile and app – asks first") : T("schaut zuerst kurz nach, dann kommt die Rückfrage", "scans first, then asks"); break;
         default: t1 = T3("Rückmeldung geben", "Give feedback", "Оставить отзыв"); t2 = T3("Direkt senden · ohne Internet per QR-Code", "Send directly · without internet via QR code", "Напрямую или через QR-код без интернета"); break;
@@ -6472,13 +6494,16 @@ static void optionen11(void)
         bool zwei = rh >= 76, zwei_klein = !zwei && rh >= 52;
         if (zwei_klein) {   /* NEU 1.4: zweizeilig, kleinere Schrift - nichts abgeschnitten */
             text(x + 32 + 24, yy + rh / 2 - 6, 3, 24, S_TEXT_W, t1);
-            text_passend(x + 32 + 24, yy + rh / 2 + 20, 0, 20, 17, S_TEXT2, t2, w - 64 - 48 - 40);
+            if (ids[i] == OP_PROT) opt_prot_hinweis11(x + 56, yy + rh / 2 + 20, 20, 17, w - 152, t2, false);
+            else text_passend(x + 32 + 24, yy + rh / 2 + 20, 0, 20, 17, S_TEXT2, t2, w - 64 - 48 - 40);
         } else {
         text(x + 32 + 24, zwei ? yy + rh / 2 - 4 : gl11(yy, rh, 28), 3, 28, S_TEXT_W, t1);
-        if (zwei) text_passend(x + 32 + 24, yy + rh / 2 + 28, 0, 24, 20, S_TEXT2, t2, w - 64 - 48 - 40);
+        if (zwei && ids[i] == OP_PROT) opt_prot_hinweis11(x + 56, yy + rh / 2 + 28, 24, 20, w - 152, t2, false);
+        else if (zwei) text_passend(x + 32 + 24, yy + rh / 2 + 28, 0, 24, 20, S_TEXT2, t2, w - 64 - 48 - 40);
         else {   /* 1.4: rechts nur so breit, wie neben dem Titel Platz ist (PS5-Test 22.11.2026: "PS5 Cleanup deinstallieren" lief in den Zusatz) */
             int frei = w - 64 - 24 - textbreite(3, 28, t1) - 24 - 56; if (frei > w / 2 - 60) frei = w / 2 - 60;
-            if (frei >= 60) text_rechts(x + w - 32 - 56, gl11(yy, rh, 24), 0, 24, S_TEXT2, kuerzen_still(0, 24, t2, frei));
+            if (frei >= 60 && ids[i] == OP_PROT) opt_prot_hinweis11(x + w - 88, gl11(yy, rh, 24), 24, 20, frei, t2, true);
+            else if (frei >= 60) text_rechts(x + w - 32 - 56, gl11(yy, rh, 24), 0, 24, S_TEXT2, kuerzen_still(0, 24, t2, frei));
         }
         }
         symbol(SYM_RECHTS, x + w - 32 - 24 - 22, yy + rh / 2 - 11, 22, S_TEXT2);
