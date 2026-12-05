@@ -76,7 +76,7 @@ void fern_dateien(const fern_datei_t *liste, int n) { f_dateien = liste; f_datei
 static void (*f_wecken)(void) = NULL;
 typedef struct { char id[24]; unsigned char *jpeg; size_t n; bool keins; } bild_t;
 static struct {
-    bool an; int lausch; int port; char adresse[64]; uint32_t gen; int faeden; bool en;
+    bool an; int lausch; int port; char adresse[64]; uint32_t gen; int faeden; int lang;
     char schluessel[17];                     /* Codex-Prüfung 141: steht nur in der Seite selbst, jede Daten-Adresse braucht ihn (k=...) */
     pthread_t t_lausch;
     int offen[FAEDEN_MAX]; int offen_n;       /* Codex-Prüfung 123 (P2): offene Verbindungen - beim Ausschalten beendet */
@@ -116,7 +116,8 @@ static void ausgeben(void)   /* ohne fm */
     for (int i = 0; i < n; i++) if (f_protokoll) f_protokoll(z[i]);
 }
 static void wecken(void) { if (f_wecken) f_wecken(); }
-static const char *TX(const char *de, const char *en) { return F.en ? en : de; }
+static const char *tr(int lang, const char *de, const char *en, const char *ru) { return lang == 2 ? ru : (lang == 1 ? en : de); }
+static const char *TX(const char *de, const char *en, const char *ru) { return tr(F.lang, de, en, ru); }
 void fern_einrichten(void (*p)(const char *t), void (*w)(void)) { f_protokoll = p; f_wecken = w; }
 
 static bool heimnetz(uint32_t ip)   /* Adresse in Host-Reihenfolge */
@@ -134,19 +135,19 @@ static bool zum_ersten_mal(uint32_t ip, unsigned char art)
     F.bekannt[F.bekannt_n].ip = ip; F.bekannt[F.bekannt_n].gemeldet = art; F.bekannt_n++;
     return true;
 }
-static const char *abgew_grund(int art) { return art == 3 ? TX("nicht die Zahlen-Adresse vom Fernseher", "not the numeric address from the TV") : TX("nicht im Heimnetz", "not in the home network"); }
+static const char *abgew_grund(int art) { return art == 3 ? TX("nicht die Zahlen-Adresse vom Fernseher", "not the numeric address from the TV", "не числовой адрес с экрана ТВ") : TX("nicht im Heimnetz", "not in the home network", "не в домашней сети"); }
 static bool kontakt(uint32_t ip)   /* eine gültige Anfrage (Adresse geprüft) aus dem Heimnetz oder von der PS5 selbst */
 {
     if (!zum_ersten_mal(ip, 1)) return false;
     ip_text(F.letzt_ip, sizeof F.letzt_ip, ip); F.letzt_art = 1;
-    melden(TX("Browser-Bedienung: erste Anfrage von %s angekommen (Port %d).", "Browser control: first request from %s arrived (port %d)."), F.letzt_ip, F.port);
+    melden(TX("Browser-Bedienung: erste Anfrage von %s angekommen (Port %d).", "Browser control: first request from %s arrived (port %d).", "Управление через браузер: первый запрос от %s получен (порт %d)."), F.letzt_ip, F.port);
     return true;
 }
 static bool abgewiesen(uint32_t ip, int art)   /* art 2: nicht im Heimnetz, 3: nicht die Zahlen-Adresse (Kopfzeile Host) */
 {
     if (!zum_ersten_mal(ip, 2)) return false;
     ip_text(F.letzt_ip, sizeof F.letzt_ip, ip); F.letzt_art = art;
-    melden(TX("Browser-Bedienung: Anfrage von %s abgewiesen (%s).", "Browser control: request from %s refused (%s)."), F.letzt_ip, abgew_grund(art));
+    melden(TX("Browser-Bedienung: Anfrage von %s abgewiesen (%s).", "Browser control: request from %s refused (%s).", "Управление через браузер: запрос от %s отклонён (%s)."), F.letzt_ip, abgew_grund(art));
     return true;
 }
 /* eigene Adresse im Heimnetz: ein UDP-Socket "verbindet" sich (es wird nichts gesendet) - das System wählt die Adresse, über die es ginge */
@@ -546,7 +547,7 @@ static bool lausch_erneuern(uint32_t gen)   /* false = Bedienung wurde inzwische
     F.lausch = n;
     if (n >= 0) {
         if (ip_da) snprintf(F.adresse, sizeof F.adresse, "http://%s:%d", ip, port);
-        melden("%s", F.en ? "Browser control reopened (e.g. after rest mode)." : "Browser-Bedienung neu geöffnet (z. B. nach dem Ruhemodus).");
+        melden("%s", TX("Browser-Bedienung neu geöffnet (z. B. nach dem Ruhemodus).", "Browser control reopened (e.g. after rest mode).", "Управление через браузер возобновлено (например, после режима покоя)."));
     }
     pthread_mutex_unlock(&fm);
     if (n >= 0) ausgeben();
@@ -600,34 +601,34 @@ static void *lauscher(void *x)
 }
 
 /* =================================================================== für die Oberfläche */
-bool fern_starten(bool englisch, char *fehler, size_t fn)
+bool fern_starten(int lang, char *fehler, size_t fn)
 {
-    pthread_mutex_lock(&fm); bool schon = F.an; F.en = englisch; pthread_mutex_unlock(&fm);
+    pthread_mutex_lock(&fm); bool schon = F.an; F.lang = lang; pthread_mutex_unlock(&fm);
     if (schon) return true;
     char ip[32] = "";
     bool ip_da = eigene_adresse(ip, sizeof ip);
     char schl[17] = "";
-    if (!schluessel_neu(schl)) { snprintf(fehler, fn, "%s", englisch ? "no random source for the key" : "keine Zufallsquelle für den Schlüssel"); return false; }
+    if (!schluessel_neu(schl)) { snprintf(fehler, fn, "%s", tr(lang, "keine Zufallsquelle für den Schlüssel", "no random source for the key", "нет источника случайных чисел для ключа")); return false; }
     int s = socket(AF_INET, SOCK_STREAM, 0), port = 0;
-    if (s < 0) { snprintf(fehler, fn, "%s", englisch ? "no network socket" : "kein Netzwerk-Socket"); return false; }
+    if (s < 0) { snprintf(fehler, fn, "%s", tr(lang, "kein Netzwerk-Socket", "no network socket", "нет сетевого сокета")); return false; }
     int eins = 1; setsockopt(s, SOL_SOCKET, SO_REUSEADDR, &eins, sizeof eins);
     for (int p = PORT_ERSTER; p <= PORT_LETZTER && !port; p++) {
         struct sockaddr_in a; memset(&a, 0, sizeof a); a.sin_family = AF_INET; a.sin_port = htons((uint16_t)p); a.sin_addr.s_addr = htonl(INADDR_ANY);
         if (bind(s, (struct sockaddr *)&a, sizeof a) == 0) port = p;
     }
-    if (!port || listen(s, 16) != 0) { close(s); snprintf(fehler, fn, englisch ? "ports %d to %d are all in use" : "die Ports %d bis %d sind alle belegt", PORT_ERSTER, PORT_LETZTER); return false; }
+    if (!port || listen(s, 16) != 0) { close(s); snprintf(fehler, fn, tr(lang, "die Ports %d bis %d sind alle belegt", "ports %d to %d are all in use", "все порты с %d по %d заняты"), PORT_ERSTER, PORT_LETZTER); return false; }
     pthread_mutex_lock(&fm);
     F.an = true; F.gen++; F.lausch = s; F.port = port; memcpy(F.schluessel, schl, sizeof F.schluessel);
-    snprintf(F.adresse, sizeof F.adresse, "http://%s:%d", ip_da ? ip : (englisch ? "<PS5 address>" : "<Adresse der PS5>"), port);
+    snprintf(F.adresse, sizeof F.adresse, "http://%s:%d", ip_da ? ip : (tr(lang, "<Adresse der PS5>", "<PS5 address>", "<адрес PS5>")), port);
     F.bekannt_n = 0; F.letzt_art = 0; F.letzt_ip[0] = 0; F.bef_n = 0; F.wunsch_n = 0;
     uint32_t gen = F.gen;
     char adr[64]; snprintf(adr, sizeof adr, "%s", F.adresse);
     bool l_ok = faden(&F.t_lausch, lauscher, (void *)(uintptr_t)gen) == 0;
     if (!l_ok) { F.an = false; F.lausch = -1; F.adresse[0] = 0; }
     pthread_mutex_unlock(&fm);
-    if (!l_ok) { close(s); snprintf(fehler, fn, "%s", englisch ? "no thread" : "kein Faden"); return false; }
-    if (f_protokoll) { char z[300]; snprintf(z, sizeof z, englisch ? "Browser control switched on: %s%s" : "Browser-Bedienung eingeschaltet: %s%s", adr,
-              ip_da ? "" : (englisch ? " (own address in the home network not found)" : " (eigene Adresse im Heimnetz nicht gefunden)")); f_protokoll(z); }
+    if (!l_ok) { close(s); snprintf(fehler, fn, "%s", tr(lang, "kein Faden", "no thread", "не удалось создать поток")); return false; }
+    if (f_protokoll) { char z[300]; snprintf(z, sizeof z, tr(lang, "Browser-Bedienung eingeschaltet: %s%s", "Browser control switched on: %s%s", "Управление через браузер включено: %s%s"), adr,
+              ip_da ? "" : (tr(lang, " (eigene Adresse im Heimnetz nicht gefunden)", " (own address in the home network not found)", " (адрес в домашней сети не найден)"))); f_protokoll(z); }
     return true;
 }
 void fern_stoppen(void)
@@ -637,19 +638,19 @@ void fern_stoppen(void)
     F.an = false; F.gen++;
     for (int i = 0; i < F.offen_n; i++) shutdown(F.offen[i], SHUT_RDWR);   /* Codex-Prüfung 123 (P2): offene Verbindungen beenden */
     pthread_cond_broadcast(&zustand_c); pthread_cond_broadcast(&bild_c);
-    pthread_t tl = F.t_lausch; bool en = F.en;
+    pthread_t tl = F.t_lausch; int lang = F.lang;
     pthread_mutex_unlock(&fm);
     pthread_join(tl, NULL);
     pthread_mutex_lock(&fm);
     if (F.lausch >= 0) close(F.lausch);
     F.lausch = -1; F.adresse[0] = 0;
-    melden("%s", en ? "Browser control switched off." : "Browser-Bedienung ausgeschaltet.");
+    melden("%s", tr(lang, "Browser-Bedienung ausgeschaltet.", "Browser control switched off.", "Управление через браузер выключено."));
     pthread_mutex_unlock(&fm);
     ausgeben();
 }
 bool fern_an(void) { pthread_mutex_lock(&fm); bool a = F.an; pthread_mutex_unlock(&fm); return a; }
 void fern_adresse(char *a, size_t n) { pthread_mutex_lock(&fm); snprintf(a, n, "%s", F.an ? F.adresse : ""); pthread_mutex_unlock(&fm); }
-void fern_sprache(bool englisch) { pthread_mutex_lock(&fm); F.en = englisch; pthread_mutex_unlock(&fm); }
+void fern_sprache(int lang) { pthread_mutex_lock(&fm); F.lang = lang; pthread_mutex_unlock(&fm); }
 int fern_kontakt(char *z, size_t n)
 {
     if (!n) return 0;
@@ -657,10 +658,10 @@ int fern_kontakt(char *z, size_t n)
     if (!F.an) { z[0] = 0; pthread_mutex_unlock(&fm); return 0; }
     int r = F.letzt_art == 1 ? 1 : F.letzt_art >= 2 ? 2 : 0;
     char a[200];
-    if (r == 1) snprintf(a, sizeof a, TX("Anfrage von %s angekommen", "request from %s arrived"), F.letzt_ip);
-    else if (r == 2) snprintf(a, sizeof a, TX("Anfrage von %s abgewiesen (%s)", "request from %s refused (%s)"), F.letzt_ip, abgew_grund(F.letzt_art));
-    else snprintf(a, sizeof a, "%s", TX("noch keine Anfrage vom Browser", "no request from a browser yet"));
-    snprintf(z, n, TX("Port %d offen · %s", "Port %d open · %s"), F.port, a);
+    if (r == 1) snprintf(a, sizeof a, TX("Anfrage von %s angekommen", "request from %s arrived", "получен запрос от %s"), F.letzt_ip);
+    else if (r == 2) snprintf(a, sizeof a, TX("Anfrage von %s abgewiesen (%s)", "request from %s refused (%s)", "запрос от %s отклонён (%s)"), F.letzt_ip, abgew_grund(F.letzt_art));
+    else snprintf(a, sizeof a, "%s", TX("noch keine Anfrage vom Browser", "no request from a browser yet", "запросов от браузера пока нет"));
+    snprintf(z, n, TX("Port %d offen · %s", "Port %d open · %s", "Порт %d открыт · %s"), F.port, a);
     pthread_mutex_unlock(&fm);
     return r;
 }

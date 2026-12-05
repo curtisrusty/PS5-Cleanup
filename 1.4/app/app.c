@@ -2638,7 +2638,7 @@ static void starte(auftrag a);
  * wie bisher nur umstellen. Für Fernseher, Optionen und Browser gleich. */
 static void sprache_wechseln(void)
 {
-    sprache_umschalten(); fern_sprache(SP_EN);
+    sprache_umschalten(); fern_sprache(sprache_aktuell());
     if (GESUCHT && ablauf_verbunden(&A)) {
         AUSWAHL_OFFEN = false; optionen_offen = false;
         starte(AUF_SUCHEN);   /* NEU 1.4 (PS5-Prüfung 26.11.2026): kein Hinweis mehr - er lag halb über dem Text der Suchseite, die selbst zeigt, dass neu nachgeschaut wird */
@@ -7666,7 +7666,7 @@ static int programm(void)
         fern_dateien(D, (int)(sizeof D / sizeof D[0]));
     }
     fern_einrichten(fern_log, neu_zeichnen);   /* NEU 1.0.9: Bedienung im Browser - ab dem Start an (da_Chris86 08.11.2026: "Immer gleich an") */
-    { char ff[160] = ""; if (!fern_starten(SP_EN, ff, sizeof ff)) ui_log(NULL, VERB(K->a, T("Browser-Bedienung nicht verfügbar: ", "Browser control not available: "), ff)); }
+    { char ff[160] = ""; if (!fern_starten(sprache_aktuell(), ff, sizeof ff)) ui_log(NULL, VERB(K->a, T("Browser-Bedienung nicht verfügbar: ", "Browser control not available: "), ff)); }
 #ifdef HINTERGRUND
     {   /* NEU 1.3 (Probe): ohne Bild sieht man sonst nicht, dass PS5 Cleanup läuft */
         char ad[64]; fern_adresse(ad, sizeof ad);

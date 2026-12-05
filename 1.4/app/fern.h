@@ -23,11 +23,12 @@
 
 /* protokoll: Zeile ins Protokoll, wecken: Oberfläche neu zeichnen bzw. Befehle abholen (beides darf aus jedem Faden kommen) */
 void fern_einrichten(void (*protokoll)(const char *t), void (*wecken)(void));
-bool fern_starten(bool englisch, char *fehler, size_t fn);   /* true = läuft (Adresse: fern_adresse) */
+/* lang: 0 = DE, 1 = EN, 2 = RU */
+bool fern_starten(int lang, char *fehler, size_t fn);   /* true = läuft (Adresse: fern_adresse) */
 void fern_stoppen(void);
 bool fern_an(void);
 void fern_adresse(char *a, size_t n);                        /* "http://192.168.178.78:9100", "" = aus */
-void fern_sprache(bool englisch);
+void fern_sprache(int lang);
 /* "Port 9100 offen · noch keine Anfrage vom Browser" bzw. "... Anfrage von 192.168.178.23 angekommen" oder "... abgewiesen (Grund)" - das
  * zuletzt Gemeldete; 0 = noch nichts, 1 = angekommen, 2 = abgewiesen, "" = aus. Ändert sich nur beim ersten Mal je Gerät. */
 int fern_kontakt(char *z, size_t n);
