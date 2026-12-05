@@ -174,7 +174,7 @@ static void fd_rm(cJSON *t)
     fj_n(x, "gr", RM.grund); fj_n(x, "gf", RM.gfokus);   /* NEU 1.3: Grund bei "Nein" */
     { cJSON *gn = cJSON_AddArrayToObject(x, "gn"); for (int i = 1; i <= 4; i++) cJSON_AddItemToArray(gn, cJSON_CreateString(rm_grund_name(i))); }
     fj_n(x, "netz", netz); fj_n(x, "sd", sd); fj_b(x, "offline", offline); fj_b(x, "neustart", neustart);
-    if (RM.aktion) fj_s(x, "chip", VERB(fa, komplett ? T("nach „Alles bereinigen“", "after \"Clean up everything\"") : T("nach „Selbst auswählen“", "after \"Choose yourself\""), " · ", neustart ? T3("Neu starten", "Restart", "Перезапустить") : T3("Beenden", "Quit", "Выйти")));
+    if (RM.aktion) fj_s(x, "chip", VERB(fa, komplett ? T3("nach „Alles bereinigen“", "after \"Clean up everything\"", "после «Очистить всё»") : T3("nach „Selbst auswählen“", "after \"Choose yourself\"", "после «Выбрать вручную»"), " · ", neustart ? T3("Neu starten", "Restart", "Перезапустить") : T3("Beenden", "Quit", "Выйти")));
     fj_s(x, "nt", netz == 0 ? T3("Internet wird geprüft …", "Checking internet …", "Проверка интернета …") : offline && netz == 1 ? T3("Senden ging nicht", "Sending failed", "Не удалось отправить") : netz == 1 ? T3("Internet verbunden", "Internet connected", "Интернет подключён") : T3("Kein Internet", "No internet", "Нет интернета"));
     const char *aktt = RM.aktion == 0 ? T3("zurück", "back", "назад") : neustart ? T3("neu starten", "restart", "перезапустить") : T3("beenden", "quit", "выйти");
     fj_s(x, "aktt", aktt);
@@ -188,8 +188,8 @@ static void fd_rm(cJSON *t)
         fj_s(x, "ja2", kp ? T3("Auf den gewählten Laufwerken ist alles weg", "Everything on the chosen drives is gone", "Все данные на выбранных накопителях удалены") : T3("Alles Ausgewählte ist weg", "Everything selected is gone", "Всё выбранное удалено"));
         fj_s(x, "nein", kp ? T3("Nein, etwas ist noch da", "No, something is still there", "Нет, что-то осталось") : T3("Nein, etwas hat nicht geklappt", "No, something did not work", "Нет, что-то не получилось"));
         fj_s(x, "hw", RM.aktion == 0 ? T3("Danach geht es zurück zum Ergebnis.", "Afterwards you return to the result.", "Затем вы вернётесь к результатам.")
-                      : neustart ? T("Du hast „Neu starten“ gewählt – die PS5 startet danach neu, mit oder ohne Rückmeldung.", "You chose \"Restart\" – the PS5 restarts afterwards, with or without feedback.")
-                                 : T("Du hast „Beenden“ gewählt – PS5 Cleanup beendet sich danach, mit oder ohne Rückmeldung.", "You chose \"Quit\" – PS5 Cleanup quits afterwards, with or without feedback."));
+                      : neustart ? T3("Du hast „Neu starten“ gewählt – die PS5 startet danach neu, mit oder ohne Rückmeldung.", "You chose \"Restart\" – the PS5 restarts afterwards, with or without feedback.", "Вы выбрали «Перезапустить» — PS5 перезапустится независимо от отправки отзыва.")
+                                 : T3("Du hast „Beenden“ gewählt – PS5 Cleanup beendet sich danach, mit oder ohne Rückmeldung.", "You chose \"Quit\" – PS5 Cleanup quits afterwards, with or without feedback.", "Вы выбрали «Выйти» — PS5 Cleanup завершит работу независимо от отправки отзыва."));
     } else {
         fj_s(x, "titel", T3("Rückmeldung per Handy", "Feedback via phone", "Отзыв через телефон"));
         fj_s(x, "satz", RM.offline && netz == 1 ? T3("Direkt senden hat gerade nicht geklappt. Deine Rückmeldung geht trotzdem – über dein Handy.", "Sending directly did not work just now. Your feedback still works – via your phone.", "Не удалось отправить отзыв напрямую. Вы можете отправить его через телефон.")
@@ -202,7 +202,7 @@ static void fd_rm(cJSON *t)
                 fj_s(x, "qr", q); }
         }
         fj_s(x, "knopf", RM.aktion == 0 ? T3("Zurück", "Back", "Назад") : neustart ? T3("Neu starten", "Restart", "Перезапустить") : T3("Beenden", "Quit", "Выйти"));
-        fj_s(x, "qr_hw", neustart ? T("Das Protokoll ist zu groß für den Code – es bleibt auf dem USB-Laufwerk. Freiwillig – du kannst auch einfach neu starten.", "The log is too big for the code – it stays on the USB drive. Optional – you can simply restart.") : T("Das Protokoll ist zu groß für den Code – es bleibt auf dem USB-Laufwerk. Freiwillig – du kannst auch einfach weitermachen.", "The log is too big for the code – it stays on the USB drive. Optional – you can simply carry on."));
+        fj_s(x, "qr_hw", neustart ? T3("Das Protokoll ist zu groß für den Code – es bleibt auf dem USB-Laufwerk. Freiwillig – du kannst auch einfach neu starten.", "The log is too big for the code – it stays on the USB drive. Optional – you can simply restart.", "Журнал слишком велик для QR-кода — он останется на USB-накопителе. Отзыв необязателен — можно просто перезапустить PS5.") : T3("Das Protokoll ist zu groß für den Code – es bleibt auf dem USB-Laufwerk. Freiwillig – du kannst auch einfach weitermachen.", "The log is too big for the code – it stays on the USB drive. Optional – you can simply carry on.", "Журнал слишком велик для QR-кода — он останется на USB-накопителе. Отзыв необязателен — можно просто продолжить."));
     }
     cJSON *kv = cJSON_AddArrayToObject(x, "kv");
     const char *reihe = K->MODELL_TYP[0] ? kern_modell_reihe(K->MODELL_TYP, K->MODELL_DIGITAL) : "PS5";
@@ -260,8 +260,8 @@ static void fd_komplett(cJSON *t)
     fj_s(x, "frei", VERB(fa, kv_voll ? T3("etwa ", "about ", "около ") : T3("mindestens ", "at least ", "не менее "), kern_groesse_text(fa, frei_ges)));
     fj_s(x, "wo", VERB(fa, wo, " · ", a_fmt(fa, "%d", anz_ges), EINTRAEGE(anz_ges)));
     const char *jn = kopf_jb_name();
-    fj_s(x, "bleibt", VERB(fa, T("Laufwerkskopplung, Lizenzen und Konten, Systemsoftware", "Disc drive pairing, licenses and accounts, system software"),
-                       jn ? VERB(fa, T(", Jailbreak ", ", jailbreak "), jn) : "", T(", der Bereich Jailbreak und alles auf dem USB-Laufwerk.", ", the jailbreak area and everything on the USB drive.")));
+    fj_s(x, "bleibt", VERB(fa, T3("Laufwerkskopplung, Lizenzen und Konten, Systemsoftware", "Disc drive pairing, licenses and accounts, system software", "Привязка дисковода, лицензии и учётные записи, системное ПО"),
+                       jn ? VERB(fa, T3(", Jailbreak ", ", jailbreak ", ", джейлбрейк "), jn) : "", T3(", der Bereich Jailbreak und alles auf dem USB-Laufwerk.", ", the jailbreak area and everything on the USB drive.", ", раздел джейлбрейка и все данные на USB-накопителе.")));
     pthread_mutex_lock(&G.m); char ein[64]; snprintf(ein, sizeof ein, "%s", G.eingabe); pthread_mutex_unlock(&G.m);
     fj_s(x, "eingabe", ein); fj_b(x, "passt", eingabe_passt()); fj_s(x, "wort", T("LÖSCHEN", "DELETE"));
     fd_speicher_danach(x, weg);
@@ -318,7 +318,7 @@ static void fd_fertig(cJSON *t)
     const char *wo = protokoll_wo(), *rt = kern_rest_text(K, fa);
     cJSON *h = cJSON_AddArrayToObject(x, "hw");
     #define HW(t_, c_, s_) do { cJSON *z_ = cJSON_CreateObject(); fj_s(z_, "t", t_); fj_s(z_, "c", c_); fj_s(z_, "s", s_); cJSON_AddItemToArray(h, z_); } while (0)
-    HW(wo[0] ? VERB(fa, T("Das Protokoll liegt ", "The log is "), wo, ".") : T("Das Protokoll siehst du mit der Options-Taste.", "View the log with the Options button."), "d", "INFO");
+    HW(wo[0] ? VERB(fa, T3("Das Protokoll liegt ", "The log is ", "Журнал находится: "), wo, ".") : T3("Das Protokoll siehst du mit der Options-Taste.", "View the log with the Options button.", "Просмотрите журнал с помощью кнопки Options."), "d", "INFO");
     { const char *nl = strchr(kopf, '\n'); if (nl && nl[1]) HW(nl + 1, "d", "INFO"); }
     if (sm[0]) HW(sm, "y", "INFO");
     if (rt[0]) HW(rt, fehler ? "y" : "d", fehler ? "WARNUNG" : "INFO");
@@ -342,7 +342,7 @@ static void fd_fertig(cJSON *t)
         fj_n(x, "en", erg_n); fj_n(x, "nf", nf);
         pthread_mutex_unlock(&erg_m);
     }
-    fj_s(x, "wieder", VERB(fa, T("PS5 neu starten und PS5 Cleanup noch einmal laufen lassen.", "Restart the PS5 and run PS5 Cleanup again."), wo[0] ? VERB(fa, T(" Das Protokoll liegt ", " The log is "), wo, ".") : ""));
+    fj_s(x, "wieder", VERB(fa, T3("PS5 neu starten und PS5 Cleanup noch einmal laufen lassen.", "Restart the PS5 and run PS5 Cleanup again.", "Перезапустите PS5 и снова запустите PS5 Cleanup."), wo[0] ? VERB(fa, T3(" Das Protokoll liegt ", " The log is ", " Журнал находится: "), wo, ".") : ""));
 }
 /* Auswahl: Reiter wie am Fernseher (sicht[]) und welcher gewählt ist */
 static void fd_reiter(cJSON *t)
