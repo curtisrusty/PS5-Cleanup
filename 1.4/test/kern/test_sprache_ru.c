@@ -48,5 +48,25 @@ int main(void)
     assert(buf[0] == 'X');
     utf8_kopie(buf, 5, "😀abc");
     assert(!strcmp(buf, "…"));
+    /* Raw copies must not introduce an ellipsis in any language. */
+    const sprache_t langs[] = {LANG_DE, LANG_EN, LANG_RU};
+    for (unsigned i = 0; i < sizeof langs / sizeof langs[0]; ++i) {
+        sprache_setzen(langs[i]);
+        utf8_kopie_roh(buf, sizeof buf, "Привет");
+        assert(!strcmp(buf, "Привет"));
+        utf8_kopie_roh(buf, 6, "Привет");
+        assert(!strcmp(buf, "Пр"));
+        utf8_kopie_roh(buf, 5, "😀abc");
+        assert(!strcmp(buf, "😀"));
+        utf8_kopie_roh(buf, 4, "😀abc");
+        assert(!strcmp(buf, ""));
+        utf8_kopie_roh(buf, 4, "abcdef");
+        assert(!strcmp(buf, "abc"));
+        utf8_kopie_roh(buf, 1, "abc");
+        assert(!strcmp(buf, ""));
+        buf[0] = 'X';
+        utf8_kopie_roh(buf, 0, "abc");
+        assert(buf[0] == 'X');
+    }
     return 0;
 }

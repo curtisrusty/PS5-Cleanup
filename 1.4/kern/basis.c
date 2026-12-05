@@ -206,6 +206,18 @@ void utf8_kopie(char *ziel, size_t n, const char *q)
     while (m > 0 && ((unsigned char)q[m] & 0xC0) == 0x80) m--;      /* q[m] ist das erste nicht kopierte Byte: kein Folgebyte */
     memcpy(ziel, q, m); memcpy(ziel + m, "…", 4);
 }
+/* Copy a UTF-8 prefix without adding display punctuation. */
+void utf8_kopie_roh(char *ziel, size_t n, const char *q)
+{
+    if (!n) return;
+    size_t m = strlen(q);
+    if (m >= n) {
+        m = n - 1;
+        while (m > 0 && ((unsigned char)q[m] & 0xC0) == 0x80) m--;
+    }
+    memcpy(ziel, q, m);
+    ziel[m] = 0;
+}
 uint32_t utf8_naechstes(const unsigned char **pp)
 {
     const unsigned char *p = *pp;

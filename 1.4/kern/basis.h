@@ -138,6 +138,7 @@ char *a_gross(arena *a, const char *s);
 /* UTF-8 lesen: ungültige Bytes zählen als U+FFFD (wie UTF8Encoding in .NET) */
 /* Copy display text without splitting UTF-8; append ellipsis if it fits. */
 void utf8_kopie(char *ziel, size_t n, const char *q);
+void utf8_kopie_roh(char *ziel, size_t n, const char *q);
 uint32_t utf8_naechstes(const unsigned char **p);
 
 #endif

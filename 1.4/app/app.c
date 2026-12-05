@@ -6085,7 +6085,7 @@ static void taste_komplett11(int t)
     else if (t == T_DREIECK) {
         if (!eingabe_passt()) tastatur_auf();
         else {
-            pthread_mutex_lock(&G.m); utf8_kopie(KB.wort, sizeof KB.wort, G.eingabe); pthread_mutex_unlock(&G.m);
+            pthread_mutex_lock(&G.m); utf8_kopie_roh(KB.wort, sizeof KB.wort, G.eingabe); pthread_mutex_unlock(&G.m);
             KB.auto_an = true; memcpy(KB.auto_leeren, KB.leeren, sizeof KB.leeren);
             kv_da = false; komplett_vorschau_holen(); KB.auto_voll = kv_voll;
             KB.auto_gezeigt = 0; for (int o = ORT_INTERN; o <= ORT_USB; o++) if (o == ORT_INTERN || KB.leeren[o]) KB.auto_gezeigt += kv_wahl[o].bytes;   /* 1.1 (Codex-Prüfung 345): Größen nicht alle bekannt - die Abschlussfrage wird gezeigt */
@@ -6219,7 +6219,7 @@ static void *upd_lade_faden(void *x)
         else {   /* NEU 1.1 (PS5-Test 15.11.2026): der wirkliche Name (auch _2 ..) und ob sie schon da lag */
             ziel = VERB(a, wo, g2[0] ? VERB(a, " (", g2, ")") : "");
             UPD.schon_da = da;
-            const char *sl = strrchr(wo, '/'); utf8_kopie(UPD.datei, sizeof UPD.datei, sl ? sl + 1 : wo);
+            const char *sl = strrchr(wo, '/'); utf8_kopie_roh(UPD.datei, sizeof UPD.datei, sl ? sl + 1 : wo);
             /* NEU 1.3: ehrlich sagen, was mit der alten Version ist - "gelöscht" nur, wenn das Löschen wirklich geklappt hat */
             if (weg) snprintf(UPD.altinfo, sizeof UPD.altinfo, T(" Die alte Version ist gelöscht: %s.", " The old version has been deleted: %s."), alt);
             else if (alt[0] && strcmp(alt, wo)) snprintf(UPD.altinfo, sizeof UPD.altinfo, T(" Die alte Version bleibt daneben: %s.", " The old version stays next to it: %s."), alt);
