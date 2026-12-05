@@ -6941,7 +6941,7 @@ static void rezept_payloads(kern *k)
     for (int i = 0; i < dateien.n; i++) {
         const char *p = dateien.e[i];
         long long gr = atoll(groessen.e[i]);
-        if (summe + gr > REZ_GESAMT_MAX) { REZ_UNVOLL = true; kern_melde(k, T("Programme lesen: Grenze erreicht – weitere werden nicht gelesen.", "Reading programs: limit reached – no more are read.")); break; }
+        if (summe + gr > REZ_GESAMT_MAX) { REZ_UNVOLL = true; kern_melde(k, T3("Programme lesen: Grenze erreicht – weitere werden nicht gelesen.", "Reading programs: limit reached – no more are read.", "Чтение программ: достигнут предел — остальные программы не читаются.")); break; }
         summe += gr;
         rscan st = { k, arena_neu(), mt_neu(true), mt_neu(true), mt_neu(true), {0}, 0, false, false, false, false };   /* eigener Speicher je Programm */
         int r = s_stuecke(k->S, p, BELEG_STUECK, rez_weiter, &st);
@@ -7563,7 +7563,7 @@ static void suche_funde_innen(kern *k)
         sliste *gp = mt_hole(&gPfade, id);
         MERKE(k, gp, 4, VERB(A, T("Aufnahmen von ", "Captures of "), galerie_name(k, id, gp), ": ", was), 0);
     }
-    if (vorschauReste.n > 0) MERKE(k, &vorschauReste, 4, VERB(A, T("Vorschaubilder ohne Aufnahme (", "Thumbnails without capture ("), zahl(A, vorschauReste.n), T(") – Reste", ") – leftovers")), 0);
+    if (vorschauReste.n > 0) MERKE(k, &vorschauReste, 4, VERB(A, T3("Vorschaubilder ohne Aufnahme (", "Thumbnails without capture (", "Миниатюры без записи ("), zahl(A, vorschauReste.n), T3(") – Reste", ") – leftovers", ") — остатки")), 0);
     sliste leere = {0};
     {
         sliste ids = s_namen(k->S, "/user/av_contents/content_tmp", false);
@@ -7592,7 +7592,7 @@ static void suche_funde_innen(kern *k)
             else { sliste l = L1(A, pf); MERKE(k, &l, 4, VERB(A, T("Unfertige Aufnahme von ", "Unfinished capture of "), galerie_name(k, ids.e[i], NULL), " (", zahl(A, n), n != 1 ? T(" Dateien", " files") : T(" Datei", " file"), ")"), 0); }
         }
     }
-    if (leere.n > 0) MERKE(k, &leere, 4, VERB(A, T("Leere Aufnahme-Zwischenordner (", "Empty capture temp folders ("), zahl(A, leere.n), T(") – Reste", ") – leftovers")), 0);
+    if (leere.n > 0) MERKE(k, &leere, 4, VERB(A, T3("Leere Aufnahme-Zwischenordner (", "Empty capture temp folders (", "Пустые временные папки записей ("), zahl(A, leere.n), T3(") – Reste", ") – leftovers", ") — остатки")), 0);
     /* NEU 1.0.10 (PS5-Test 13.11.2026 22:18, /user/temp/share/FAKE77031 und PPSA99000 nach der vollständigen Bereinigung): auch diesen Ordner
      * legt die PS5 je App selbst an (belegt an PSCL00002, kern_loeschen.c 2b). Leer und die App nicht mehr da = Rest; nie der eigene, nie der
      * eines Systemprogramms. Geht die App in diesem Lauf, nimmt das Löschen ihn mit (zwischenordner_weg). */
@@ -7614,8 +7614,8 @@ static void suche_funde_innen(kern *k)
             if (k->SCHUTZ.aktiv && !kern_selbstschutz_anbieten(k, pf)) continue;
             sl_add(A, &ad, pf);
         }
-        if (ad.n == 1) MERKE(k, &ad, 5, VERB(A, T("Reste: leere Datei im Kachel-Ordner (", "Leftovers: empty file in the tile folder ("), ad.e[0] + 10, ")"), 0);
-        else if (ad.n > 1) MERKE(k, &ad, 5, VERB(A, T("Reste: leere Dateien im Kachel-Ordner (", "Leftovers: empty files in the tile folder ("), zahl(A, ad.n), ")"), 0);
+        if (ad.n == 1) MERKE(k, &ad, 5, VERB(A, T3("Reste: leere Datei im Kachel-Ordner (", "Leftovers: empty file in the tile folder (", "Остатки: пустой файл в папке плитки ("), ad.e[0] + 10, ")"), 0);
+        else if (ad.n > 1) MERKE(k, &ad, 5, VERB(A, T3("Reste: leere Dateien im Kachel-Ordner (", "Leftovers: empty files in the tile folder (", "Остатки: пустые файлы в папке плитки ("), zahl(A, ad.n), ")"), 0);
     }
     {
         sliste ts = s_namen(k->S, "/user/temp/share", false), tl = {0};
@@ -7630,7 +7630,7 @@ static void suche_funde_innen(kern *k)
             if (ok && (!k->SCHUTZ.aktiv || kern_selbstschutz_anbieten(k, pf))) sl_add(A, &tl, pf);
         }
         if (tl.n > 0) {   /* Codex-Prüfung 213: wie die leeren Einhängeordner - "Reste: " (grün, ART_REST) und nur leer (nur RMD, nie mit Inhalt) */
-            MERKE(k, &tl, 5, VERB(A, T("Reste: leere Zwischenordner gelöschter Apps (", "Leftovers: empty temp folders of removed apps ("), zahl(A, tl.n), ")"), 0);
+            MERKE(k, &tl, 5, VERB(A, T3("Reste: leere Zwischenordner gelöschter Apps (", "Leftovers: empty temp folders of removed apps (", "Остатки: пустые временные папки удалённых приложений ("), zahl(A, tl.n), ")"), 0);
             if (k->MERKE_OK) ((eintrag *)k->bau.e[k->bau.n - 1])->NurLeer = true;
         }
     }
@@ -7643,21 +7643,21 @@ static void suche_funde_innen(kern *k)
             if (h_gleich(s, "sdr")) {   /* NEU 1.0.7: was nicht zu "Aufnahmen von …" gehört, einzeln wie bisher */
                 sliste xs = s_namen(k->S, "/user/av_contents/sdr", false);
                 for (int j = 0; j < xs.n; j++) {
-                    if (!h_m(xs.e[j], "^(photo|video)$")) { sliste l = L1(A, VERB(A, "/user/av_contents/sdr/", xs.e[j])); MERKE(k, &l, 4, VERB(A, T("Weitere Galerie-Daten: ", "Other gallery data: "), "sdr/", xs.e[j]), 0); continue; }
+                    if (!h_m(xs.e[j], "^(photo|video)$")) { sliste l = L1(A, VERB(A, "/user/av_contents/sdr/", xs.e[j])); MERKE(k, &l, 4, VERB(A, T3("Weitere Galerie-Daten: ", "Other gallery data: ", "Другие данные галереи: "), "sdr/", xs.e[j]), 0); continue; }
                     sliste ag = s_namen(k->S, VERB(A, "/user/av_contents/sdr/", xs.e[j]), false);
                     for (int g = 0; g < ag.n; g++) {
                         sliste ids = s_namen(k->S, VERB(A, "/user/av_contents/sdr/", xs.e[j], "/", ag.e[g]), false);
                         for (int q = 0; q < ids.n; q++) {
                             const char *pf = VERB(A, "/user/av_contents/sdr/", xs.e[j], "/", ag.e[g], "/", ids.e[q]);
                             if (mt_hat(&sdrDrin, pf)) continue;
-                            sliste l = L1(A, pf); MERKE(k, &l, 4, VERB(A, T("Weitere Galerie-Daten: ", "Other gallery data: "), "sdr/", xs.e[j], "/", ag.e[g], "/", mit_name(k, ids.e[q])), 0);
+                            sliste l = L1(A, pf); MERKE(k, &l, 4, VERB(A, T3("Weitere Galerie-Daten: ", "Other gallery data: ", "Другие данные галереи: "), "sdr/", xs.e[j], "/", ag.e[g], "/", mit_name(k, ids.e[q])), 0);
                         }
                     }
                 }
                 continue;
             }
             sliste xs = s_namen(k->S, VERB(A, "/user/av_contents/", s), false);
-            for (int j = 0; j < xs.n; j++) { sliste l = L1(A, VERB(A, "/user/av_contents/", s, "/", xs.e[j])); MERKE(k, &l, 4, VERB(A, T("Weitere Galerie-Daten: ", "Other gallery data: "), s, "/", mit_name(k, xs.e[j])), 0); }
+            for (int j = 0; j < xs.n; j++) { sliste l = L1(A, VERB(A, "/user/av_contents/", s, "/", xs.e[j])); MERKE(k, &l, 4, VERB(A, T3("Weitere Galerie-Daten: ", "Other gallery data: ", "Другие данные галереи: "), s, "/", mit_name(k, xs.e[j])), 0); }
         }
     }
 
@@ -7831,7 +7831,7 @@ static void suche_funde_innen(kern *k)
             if (nur) {
                 sl_add(A, &l, "/system_data/ps4mount");
                 /* GEÄNDERT 1.3 (da_Chris86 22.11.2026 09:49/09:51): eindeutig von ps4mount - unter Apps bei "ps4mount", nicht unter Sonstiges */
-                MERKE(k, &l, 6, VERB(A, T("ps4mount – leere Ordner (", "ps4mount – empty folders ("), zahl(A, l.n), ")"), 0);
+                MERKE(k, &l, 6, VERB(A, T3("ps4mount – leere Ordner (", "ps4mount – empty folders (", "ps4mount — пустые папки ("), zahl(A, l.n), ")"), 0);
                 if (k->MERKE_OK) ((eintrag *)k->bau.e[k->bau.n - 1])->NurLeer = true;
             }
         }
@@ -7964,32 +7964,32 @@ static void suche_funde_innen(kern *k)
         }
         if (shareIds.n > 0) {
             sliste l = {0}; for (int i = 0; i < shareIds.n; i++) sl_add(A, &l, VERB(A, "/user/system/share/", shareIds.e[i]));
-            MERKE(k, &l, 5, VERB(A, T("Share-Einstellungen alter Spiele (", "Share settings of old games ("), zahl(A, shareIds.n), ")"), 0);
+            MERKE(k, &l, 5, VERB(A, T3("Share-Einstellungen alter Spiele (", "Share settings of old games (", "Настройки общего доступа старых игр ("), zahl(A, shareIds.n), ")"), 0);
         }
     }
     {
         sliste cache = {0};
         const char *us[2] = { "conceptmeta", "appmeta" };
         for (int u = 0; u < 2; u++) { sliste xs = s_namen(k->S, VERB(A, "/user/catalog_downloader/", us[u]), false); for (int i = 0; i < xs.n; i++) sl_add(A, &cache, VERB(A, "/user/catalog_downloader/", us[u], "/", xs.e[i])); }
-        if (cache.n > 0) MERKE(k, &cache, 5, VERB(A, T("Store-Bildercache (", "Store image cache ("), zahl(A, cache.n), T(", lädt die PS5 neu)", ", re-downloaded by the PS5)")), 0);
+        if (cache.n > 0) MERKE(k, &cache, 5, VERB(A, T3("Store-Bildercache (", "Store image cache (", "Кэш изображений магазина ("), zahl(A, cache.n), T3(", lädt die PS5 neu)", ", re-downloaded by the PS5)", ", PS5 загрузит заново)")), 0);
     }
     {
         sliste tmp = {0};
         const char *os[5] = { "/user/bgft/trash", "/user/savedata/temp", "/user/temp/gls/screenshot", "/user/temp/video_recording", "/user/temp/common_temp/telemetry" };
         for (int o = 0; o < 5; o++) { sliste xs = s_namen(k->S, os[o], false); for (int i = 0; i < xs.n; i++) sl_add(A, &tmp, VERB(A, os[o], "/", xs.e[i])); }
-        if (tmp.n > 0) MERKE(k, &tmp, 5, VERB(A, T("Temporäre Dateien (", "Temporary files ("), zahl(A, tmp.n), ")"), 0);
+        if (tmp.n > 0) MERKE(k, &tmp, 5, VERB(A, T3("Temporäre Dateien (", "Temporary files (", "Временные файлы ("), zahl(A, tmp.n), ")"), 0);
     }
     {
         sliste fehler = {0};
         sliste xs = s_namen(k->S, "/system_data/priv/error/history", false);
         for (int i = 0; i < xs.n; i++) if (h_like(xs.e[i], "*.json")) sl_add(A, &fehler, VERB(A, "/system_data/priv/error/history/", xs.e[i]));
-        if (fehler.n > 0) MERKE(k, &fehler, 5, VERB(A, T("Fehlerberichte (", "Error reports ("), zahl(A, fehler.n), ")"), 0);
+        if (fehler.n > 0) MERKE(k, &fehler, 5, VERB(A, T3("Fehlerberichte (", "Error reports (", "Отчёты об ошибках ("), zahl(A, fehler.n), ")"), 0);
     }
     {
         sliste ext = {0};
         sliste xs = s_namen(k->S, SYS_META "/external", false);
         for (int i = 0; i < xs.n; i++) if (h_m(xs.e[i], "^[A-Z]{4}\\d{5}$") && !h_like(xs.e[i], "NPXS*")) sl_add(A, &ext, VERB(A, SYS_META "/external/", xs.e[i]));
-        if (ext.n > 0) MERKE(k, &ext, 5, VERB(A, T("Infos zu Spielen auf USB-Platten (", "Info on games on USB drives ("), zahl(A, ext.n), T(", legt die PS5 neu an)", ", recreated by the PS5)")), 0);
+        if (ext.n > 0) MERKE(k, &ext, 5, VERB(A, T3("Infos zu Spielen auf USB-Platten (", "Info on games on USB drives (", "Сведения об играх на USB-накопителях ("), zahl(A, ext.n), T3(", legt die PS5 neu an)", ", recreated by the PS5)", ", PS5 создаст заново)")), 0);
     }
     for (int i = 0; i < sysmeta.n; i++) {
         const char *x = sysmeta.e[i];
@@ -7998,7 +7998,7 @@ static void suche_funde_innen(kern *k)
         const char *t = app_titel(k, x);
         if (t[0] == 0) t = T("unbekannter Name", "unknown name");
         sliste l = L1(A, VERB(A, SYS_META "/", x));
-        MERKE(k, &l, 5, VERB(A, T("Leere Kachel (Schloss): ", "Empty tile (lock icon): "), t, " (", x, ")"), .kachel = true);
+        MERKE(k, &l, 5, VERB(A, T3("Leere Kachel (Schloss): ", "Empty tile (lock icon): ", "Пустая плитка (значок замка): "), t, " (", x, ")"), .kachel = true);
         kachel_merken(k, x, NULL);   /* Codex-Prüfung 32: Kachel ohne App-Ordner - bleibt im Menü, wird als TEILWEISE gemeldet */
     }
     /* NEU 1.0.10 (da_Chris86 12.11.2026 20:06, TabShifter TBSH00001: Kachel im Menü, PS5 Cleanup bot nichts an): Kachel ohne jede Datei -
@@ -8016,8 +8016,8 @@ static void suche_funde_innen(kern *k)
         const char *t = n && net_laenge(n + 3) >= 1 && net_laenge(n + 3) <= 100 && !h_steuerzeichen(n + 3) ? n + 3 : app_titel(k, x);
         if (!t || !t[0]) t = T("unbekannter Name", "unknown name");
         /* 23:43: unter Apps (6) wie jede Kachel eines Programms, nicht unter Sonstiges - dort ist sie Kopf ihres Blocks (ist_block_kopf) */
-        eintrag *f = merke_ohne_datei(k, 6, VERB(A, T("Kachel ohne Dateien: ", "Tile without files: "), t, " (", x, ")",
-                                                 T(" – nur noch Sonys Eintrag, keine Dateien", " – only Sony's entry is left, no files")));
+        eintrag *f = merke_ohne_datei(k, 6, VERB(A, T3("Kachel ohne Dateien: ", "Tile without files: ", "Плитка без файлов: "), t, " (", x, ")",
+                                                 T3(" – nur noch Sonys Eintrag, keine Dateien", " – only Sony's entry is left, no files", " — осталась только запись Sony, файлов нет")));
         f->Kachel = true; f->KachelId = x; f->KachelOrdner = NULL;
     }
     for (int i = 0; i < dlcInfos.n; i++) { const char *x = dlcInfos.e[i]; if (!mt_hat(&benutzt, VERB(A, "/user/appmeta/addcont/", x)) && !h_like(x, "NPXS*") && h_m(x, "^[A-Z]{4}\\d{5}$")) {   /* NPXS: Sony (Anforderungen 27.10.2026) */ sliste l = L1(A, VERB(A, "/user/appmeta/addcont/", x)); if (!verk_belegt(k, x)) MERKE(k, &l, 5, VERB(A, T("Zusatzinhalt-Infos: ", "Add-on info: "), mit_name(k, x)), 0); } }
@@ -8128,7 +8128,7 @@ static void suche_funde_innen(kern *k)
             sl_add(A, &leer, p);
         }
         if (leer.n > 0) {
-            MERKE(k, &leer, 5, VERB(A, T("Reste: leere Einhängeordner von ShadowMount (", "Leftovers: empty ShadowMount mount folders ("), zahl(A, leer.n), ")"), 0);
+            MERKE(k, &leer, 5, VERB(A, T3("Reste: leere Einhängeordner von ShadowMount (", "Leftovers: empty ShadowMount mount folders (", "Остатки: пустые папки монтирования ShadowMount ("), zahl(A, leer.n), ")"), 0);
             if (k->MERKE_OK) ((eintrag *)k->bau.e[k->bau.n - 1])->NurLeer = true;
         }
     }
@@ -8275,8 +8275,8 @@ static void suche_funde_innen(kern *k)
         k->PS4_UNKLAR = false;
         VERSUCHE { kern_ps4_erfassen(k); }
         FANGE { if (ausn_art == AUSN_ABBRUCH) WEITERWERFEN(); k->PS4 = (pliste){0}; k->PS4_UNKLAR = true;
-                kern_melde(k, VERB(A, T("PS4-Spiele ließen sich nicht vollständig erfassen (", "PS4 games could not be listed completely ("), ausn_text,
-                              T(") – alles, was zu einem PS4-Spiel gehören könnte, bleibt geschützt.", ") – everything that might belong to a PS4 game stays protected."))); } ENDE_VERSUCHE;
+                kern_melde(k, VERB(A, T3("PS4-Spiele ließen sich nicht vollständig erfassen (", "PS4 games could not be listed completely (", "Не удалось полностью получить список игр PS4 ("), ausn_text,
+                              T3(") – alles, was zu einem PS4-Spiel gehören könnte, bleibt geschützt.", ") – everything that might belong to a PS4 game stays protected.", ") — все данные, которые могут относиться к игре PS4, остаются защищёнными."))); } ENDE_VERSUCHE;
     }
     kern_privat_markieren(k);   /* NEU 1.0.9 (da_Chris86 08.11.2026): Einträge mit privaten Daten von Programmen - Zeile, Kasten, Protokoll */
     usb_app_teile(k);           /* NEU 1.4: Teile einer App auf dem USB-Stick ohne Sammlung darin (Block-Haken) */
