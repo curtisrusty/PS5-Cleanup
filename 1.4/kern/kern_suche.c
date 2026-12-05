@@ -52,26 +52,26 @@ const char *kern_ort_name(int ort)
 const char *kern_kat_name(int k)
 {
     switch (k) {
-    case 1: return T("Spiele", "Games");
-    case 2: return T("Spielstände", "Saved data");
-    case 3: return T("Trophäen", "Trophies");
-    case 4: return T("Bilder & Videos", "Screenshots & videos");
-    case 5: return T("Sonstiges", "Other");
-    case 6: return T("Apps", "Apps");
-    case 7: return T("Jailbreak", "Jailbreak");
+    case 1: return T3("Spiele", "Games", "Игры");
+    case 2: return T3("Spielstände", "Saved data", "Сохранённые данные");
+    case 3: return T3("Trophäen", "Trophies", "Трофеи");
+    case 4: return T3("Bilder & Videos", "Screenshots & videos", "Снимки экрана и видео");
+    case 5: return T3("Sonstiges", "Other", "Прочее");
+    case 6: return T3("Apps", "Apps", "Приложения");
+    case 7: return T3("Jailbreak", "Jailbreak", "Джейлбрейк");
     }
     return "";
 }
 const char *kern_kat_info(int k)
 {
     switch (k) {
-    case 1: return T("Spiele samt Update und Zusatzinhalten – intern, auf der M.2 und auf dem erweiterten Speicher (USB-Festplatte). Der Ort steht vorne.", "Games with their update and add-ons – internal, on the M.2 and on the extended storage (USB drive). The location comes first.");
-    case 2: return T("Spielstände auf der Konsole. Ohne eigene Sicherung endgültig weg.", "Saved data on the console. Without your own backup it is gone for good.");
-    case 3: return T("Trophäen-Fortschritt und Trophäen-Listen. Nie mit dem PSN abgeglichene Trophäen sind endgültig weg.", "Trophy progress and trophy lists. Trophies never synced with PSN are gone for good.");
-    case 4: return T("Screenshots und Videoclips, je Spiel mit Anzahl.", "Screenshots and video clips, per game with count.");
-    case 5: return T("Was keinem Spiel und keiner App mehr gehört oder wo nicht sicher ist, wem es gehört: Updates und Zusatzinhalte ohne Spiel, Reste gelöschter Spiele, Fehlerberichte, temporäre Dateien, unbekannte Ordner.", "Whatever no longer belongs to a game or app, or where it is not certain who it belongs to: updates and add-ons without a game, leftovers of deleted games, error reports, temporary files, unknown folders.");
-    case 6: return T("Normale Apps und Homebrew-Tools – Kachel und Daten zusammen, dazu ELF-Dateien aller Speicher.", "Regular apps and homebrew tools – tile and data together, plus ELF files on all storage.");
-    case 7: return T("Nur, was dein Jailbreak zum Starten braucht. Nur einzeln wählbar, nie bei der vollständigen Bereinigung.", "Only what your jailbreak needs to start. Single selection only, never part of the full cleanup.");
+    case 1: return T3("Spiele samt Update und Zusatzinhalten – intern, auf der M.2 und auf dem erweiterten Speicher (USB-Festplatte). Der Ort steht vorne.", "Games with their update and add-ons – internal, on the M.2 and on the extended storage (USB drive). The location comes first.", "Игры с обновлениями и дополнениями — на внутреннем SSD, M.2 и расширенном хранилище (USB). Место хранения указано в начале.");
+    case 2: return T3("Spielstände auf der Konsole. Ohne eigene Sicherung endgültig weg.", "Saved data on the console. Without your own backup it is gone for good.", "Сохранённые данные на консоли. Без резервной копии будут удалены безвозвратно.");
+    case 3: return T3("Trophäen-Fortschritt und Trophäen-Listen. Nie mit dem PSN abgeglichene Trophäen sind endgültig weg.", "Trophy progress and trophy lists. Trophies never synced with PSN are gone for good.", "Прогресс и списки трофеев. Трофеи, не синхронизированные с PSN, будут удалены безвозвратно.");
+    case 4: return T3("Screenshots und Videoclips, je Spiel mit Anzahl.", "Screenshots and video clips, per game with count.", "Снимки экрана и видеоклипы по играм с указанием количества.");
+    case 5: return T3("Was keinem Spiel und keiner App mehr gehört oder wo nicht sicher ist, wem es gehört: Updates und Zusatzinhalte ohne Spiel, Reste gelöschter Spiele, Fehlerberichte, temporäre Dateien, unbekannte Ordner.", "Whatever no longer belongs to a game or app, or where it is not certain who it belongs to: updates and add-ons without a game, leftovers of deleted games, error reports, temporary files, unknown folders.", "Данные без игры или приложения либо с неизвестной принадлежностью: обновления и дополнения без игры, остатки удалённых игр, отчёты об ошибках, временные файлы и неизвестные папки.");
+    case 6: return T3("Normale Apps und Homebrew-Tools – Kachel und Daten zusammen, dazu ELF-Dateien aller Speicher.", "Regular apps and homebrew tools – tile and data together, plus ELF files on all storage.", "Обычные приложения и Homebrew-инструменты — плитки вместе с данными, а также ELF-файлы на всех накопителях.");
+    case 7: return T3("Nur, was dein Jailbreak zum Starten braucht. Nur einzeln wählbar, nie bei der vollständigen Bereinigung.", "Only what your jailbreak needs to start. Single selection only, never part of the full cleanup.", "Только компоненты, необходимые для запуска джейлбрейка. Выбираются исключительно по отдельности и никогда не входят в полную очистку.");
     }
     return "";
 }

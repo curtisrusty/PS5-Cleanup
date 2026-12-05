@@ -3012,7 +3012,7 @@ static const char *schild_text(const eintrag *f, int k)
     /* NEU 1.3: hat der Kern für diesen Teil eines Einstiegs einen eigenen kurzen Satz (die Ordner von WK Store: "gehört zu WK Store",
      * "endgültig weg"), steht der da - sonst wie bisher "neu einrichten" */
     const char *kz = kern_folge_kurz(f);
-    return strcmp(kz, T("Jailbreak neu einrichten", "set up jailbreak again")) != 0 ? kz : T("neu einrichten", "set up again");
+    return strcmp(kz, T3("Jailbreak neu einrichten", "set up jailbreak again", "Настроить джейлбрейк заново")) != 0 ? kz : T3("neu einrichten", "set up again", "Настроить заново");
 }
 /* Name und Zusatz einer Zeile für die zweizeilige Anzeige ("Grand Theft Auto V" / "Spielstände"):
  * - "Name – Zusatz" (der Name kommt aus dem Kern, kern_name)

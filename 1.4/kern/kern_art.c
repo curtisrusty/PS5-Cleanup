@@ -677,51 +677,51 @@ void kern_arten_setzen(kern *k)
 /* kurzer Satz neben der Zeile (Textliste "So steht es in der Zeile", Spalte "Daneben") */
 const char *kern_folge(const eintrag *f)
 {
-    if (f->PkgOffen) return T("kann PKG-Dateien enthalten – endgültig weg", "may contain PKG files – gone for good");   /* Codex-Prüfung 90 */
-    if (f->KrakenId) return T("dein Spiel – endgültig weg", "your game – gone for good");   /* NEU 1.3: Kraken Mount */
-    if (playden_starter(f)) return T("über Playden neu installieren", "reinstall via Playden");
-    if (playden_daten(f)) return T("Playden startet danach nicht mehr", "Playden no longer starts afterwards");   /* NEU 1.0.10 (19:51) */
-    if (f->PlSpst) return T("endgültig weg, außer Steam Cloud hat sie", "gone for good unless Steam Cloud has them");   /* NEU 1.0.10 */
-    if (f->MitApp == 2 && f->ToolKachel) return T("geht nur mit dem Spiel", "goes only with the game");   /* NEU 1.3: ps4mount-Daten eines installierten Spiels */
-    if (wkstore_teil(f) == 1) return T("WK Store nutzt den Ordner weiter", "WK Store keeps using the folder");   /* NEU 1.3 */
-    if (wkstore_teil(f) == 2) return T("endgültig weg", "gone for good");
-    if (wkstore_teil(f) >= 3) return T("neu hochladen", "upload again");
+    if (f->PkgOffen) return T3("kann PKG-Dateien enthalten – endgültig weg", "may contain PKG files – gone for good", "Может содержать PKG — удаление безвозвратно");   /* Codex-Prüfung 90 */
+    if (f->KrakenId) return T3("dein Spiel – endgültig weg", "your game – gone for good", "Ваша игра — удаление безвозвратно");   /* NEU 1.3: Kraken Mount */
+    if (playden_starter(f)) return T3("über Playden neu installieren", "reinstall via Playden", "Переустановить через Playden");
+    if (playden_daten(f)) return T3("Playden startet danach nicht mehr", "Playden no longer starts afterwards", "Playden больше не запустится");   /* NEU 1.0.10 (19:51) */
+    if (f->PlSpst) return T3("endgültig weg, außer Steam Cloud hat sie", "gone for good unless Steam Cloud has them", "Безвозвратно, если нет копии в Steam Cloud");   /* NEU 1.0.10 */
+    if (f->MitApp == 2 && f->ToolKachel) return T3("geht nur mit dem Spiel", "goes only with the game", "Удаляется только вместе с игрой");   /* NEU 1.3: ps4mount-Daten eines installierten Spiels */
+    if (wkstore_teil(f) == 1) return T3("WK Store nutzt den Ordner weiter", "WK Store keeps using the folder", "WK Store продолжит использовать папку");   /* NEU 1.3 */
+    if (wkstore_teil(f) == 2) return T3("endgültig weg", "gone for good", "Безвозвратно");
+    if (wkstore_teil(f) >= 3) return T3("neu hochladen", "upload again", "Загрузить повторно");
     switch (f->Art) {
-    case ART_SPIEL:              return T("neu installieren nötig", "reinstall needed");
-    case ART_APP:                return T("neu laden und neu anmelden", "download and sign in again");
+    case ART_SPIEL:              return T3("neu installieren nötig", "reinstall needed", "Требуется переустановка");
+    case ART_APP:                return T3("neu laden und neu anmelden", "download and sign in again", "Скачать и войти заново");
     case ART_UPDATE:
-    case ART_DLC:                return T("geht nur mit dem Spiel", "goes only with the game");
-    case ART_SM_KACHEL:          return T("kommt von selbst wieder", "comes back by itself");
-    case ART_SM_DATEI:           return T("endgültig weg", "gone for good");
-    case ART_SM_TOT:             return T("es geht nichts verloren", "nothing is lost");
-    case ART_ABBILD:             return T("dein Spiel – endgültig weg", "your game – gone for good");
-    case ART_SPIELSTAND:         return T("endgültig weg, außer du hast eine Sicherung", "gone for good unless you have a backup");
-    case ART_TR_FORTSCHRITT:     return T("endgültig weg", "gone for good");
-    case ART_TR_ZAEHLER:         return T("Anzeige kann sich ändern", "display may change");
-    case ART_TR_LISTE:           return T("kommt beim Spielstart wieder", "comes back when the game starts");
-    case ART_TR_LISTE_REST:      return T("es geht nichts verloren", "nothing is lost");
-    case ART_TR_DATEN:           return T("Inhalt unklar – lieber stehen lassen", "content unclear – better keep it");
-    case ART_AUFNAHMEN:          return T("endgültig weg", "gone for good");
-    case ART_AUFNAHME_UNFERTIG:  return T("ließ sich nicht abspielen", "could not be played anyway");
-    case ART_GALERIE_REST:       return T("es geht nichts verloren", "nothing is lost");
-    case ART_GALERIE_SONST:      return T("Inhalt unklar – lieber stehen lassen", "content unclear – better keep it");
-    case ART_TOOL_KACHEL:        return T("Tool neu installieren", "reinstall the tool");
-    case ART_TOOL_DATEN:         return T("startet mit Grundeinstellungen", "starts with default settings");
-    case ART_TOOL_DATEN_WICHTIG: return T("eigene Sicherungen endgültig weg", "own backups gone for good");
-    case ART_DATEI:              return kern_selbst_hochgeladen(f) ? T("selbst hochgeladen – neu hochladen", "uploaded by you – upload again") : T("neu herunterladen", "download again");
-    case ART_PAKET_DATEI:        return T("endgültig weg", "gone for good");
-    case ART_REST:               return T("es geht nichts verloren", "nothing is lost");
-    case ART_FAKE_LIZENZ:        return T("kommt mit dem Spiel wieder", "comes back with the game");
-    case ART_APP_DATEN:          return T("Inhalt unbekannt", "content unknown");
+    case ART_DLC:                return T3("geht nur mit dem Spiel", "goes only with the game", "Удаляется только вместе с игрой");
+    case ART_SM_KACHEL:          return T3("kommt von selbst wieder", "comes back by itself", "Восстановится автоматически");
+    case ART_SM_DATEI:           return T3("endgültig weg", "gone for good", "Безвозвратно");
+    case ART_SM_TOT:             return T3("es geht nichts verloren", "nothing is lost", "Данные не потеряются");
+    case ART_ABBILD:             return T3("dein Spiel – endgültig weg", "your game – gone for good", "Ваша игра — удаление безвозвратно");
+    case ART_SPIELSTAND:         return T3("endgültig weg, außer du hast eine Sicherung", "gone for good unless you have a backup", "Безвозвратно, если нет резервной копии");
+    case ART_TR_FORTSCHRITT:     return T3("endgültig weg", "gone for good", "Безвозвратно");
+    case ART_TR_ZAEHLER:         return T3("Anzeige kann sich ändern", "display may change", "Отображение может измениться");
+    case ART_TR_LISTE:           return T3("kommt beim Spielstart wieder", "comes back when the game starts", "Восстановится при запуске игры");
+    case ART_TR_LISTE_REST:      return T3("es geht nichts verloren", "nothing is lost", "Данные не потеряются");
+    case ART_TR_DATEN:           return T3("Inhalt unklar – lieber stehen lassen", "content unclear – better keep it", "Содержимое неизвестно — лучше оставить");
+    case ART_AUFNAHMEN:          return T3("endgültig weg", "gone for good", "Безвозвратно");
+    case ART_AUFNAHME_UNFERTIG:  return T3("ließ sich nicht abspielen", "could not be played anyway", "Не воспроизводилось и ранее");
+    case ART_GALERIE_REST:       return T3("es geht nichts verloren", "nothing is lost", "Данные не потеряются");
+    case ART_GALERIE_SONST:      return T3("Inhalt unklar – lieber stehen lassen", "content unclear – better keep it", "Содержимое неизвестно — лучше оставить");
+    case ART_TOOL_KACHEL:        return T3("Tool neu installieren", "reinstall the tool", "Переустановить инструмент");
+    case ART_TOOL_DATEN:         return T3("startet mit Grundeinstellungen", "starts with default settings", "Запустится с настройками по умолчанию");
+    case ART_TOOL_DATEN_WICHTIG: return T3("eigene Sicherungen endgültig weg", "own backups gone for good", "Резервные копии удаляются безвозвратно");
+    case ART_DATEI:              return kern_selbst_hochgeladen(f) ? T3("selbst hochgeladen – neu hochladen", "uploaded by you – upload again", "Загружено вами — загрузить повторно") : T3("neu herunterladen", "download again", "Скачать заново");
+    case ART_PAKET_DATEI:        return T3("endgültig weg", "gone for good", "Безвозвратно");
+    case ART_REST:               return T3("es geht nichts verloren", "nothing is lost", "Данные не потеряются");
+    case ART_FAKE_LIZENZ:        return T3("kommt mit dem Spiel wieder", "comes back with the game", "Восстановится вместе с игрой");
+    case ART_APP_DATEN:          return T3("Inhalt unbekannt", "content unknown", "Содержимое неизвестно");
     case ART_UNBEKANNT:          /* NEU 1.0.10 (da_Chris86 11.11.2026): nachdem die Programme selbst gelesen wurden - kein Programm nennt den Ordner */
-        return rest_ungenannt(f) ? T("von keinem Programm genannt", "named by no program") : T("Inhalt unbekannt", "content unknown");
-    case ART_SPIEL_SICHERUNG:    return T("deine Original-Spiele – endgültig weg", "your original games – gone for good");
-    case ART_JAILBREAK:          return T("Jailbreak danach neu einrichten", "set up the jailbreak again afterwards");
-    case ART_ALTE_SICHERUNG:     return T("wird nicht mehr gebraucht", "no longer needed");
-    case ART_USB_KOPIE:          return T("deine Daten – endgültig weg", "your data – gone for good");   /* NEU 1.0.8 */
-    case ART_PROTOKOLL:          return T("Protokoll – nur zum Nachlesen", "log – for reference only");   /* NEU 1.0.8 */
-    case ART_STORE_FASSUNG:      return T("ältere Fassung samt deinen Dateien – endgültig weg", "older version with your files – gone for good");   /* NEU 1.0.9 (#145) */
-    default:                     return T("neu einrichten oder neu laden", "set up or download again");
+        return rest_ungenannt(f) ? T3("von keinem Programm genannt", "named by no program", "Ни одна программа не ссылается на папку") : T3("Inhalt unbekannt", "content unknown", "Содержимое неизвестно");
+    case ART_SPIEL_SICHERUNG:    return T3("deine Original-Spiele – endgültig weg", "your original games – gone for good", "Оригиналы игр — удаление безвозвратно");
+    case ART_JAILBREAK:          return T3("Jailbreak danach neu einrichten", "set up the jailbreak again afterwards", "Потребуется заново настроить джейлбрейк");
+    case ART_ALTE_SICHERUNG:     return T3("wird nicht mehr gebraucht", "no longer needed", "Больше не требуется");
+    case ART_USB_KOPIE:          return T3("deine Daten – endgültig weg", "your data – gone for good", "Ваши данные — удаление безвозвратно");   /* NEU 1.0.8 */
+    case ART_PROTOKOLL:          return T3("Protokoll – nur zum Nachlesen", "log – for reference only", "Журнал — только для справки");   /* NEU 1.0.8 */
+    case ART_STORE_FASSUNG:      return T3("ältere Fassung samt deinen Dateien – endgültig weg", "older version with your files – gone for good", "Старая версия с вашими файлами — безвозвратно");   /* NEU 1.0.9 (#145) */
+    default:                     return T3("neu einrichten oder neu laden", "set up or download again", "Настроить или скачать заново");
     }
 }
 
@@ -729,39 +729,39 @@ const char *kern_folge(const eintrag *f)
  * Kasten ("Was passiert danach?", kern_art_info). Bis 1.0.7 brach z. B. "endgültig weg, außer du hast eine Sicherung" in jeder Zeile um. */
 const char *kern_folge_kurz(const eintrag *f)
 {
-    if (f->KrakenId) return T("endgültig weg", "gone for good");   /* NEU 1.3: Kraken Mount */
-    if (playden_starter(f)) return T("neu installieren", "reinstall");
-    if (playden_daten(f)) return T("Playden startet nicht mehr", "Playden won't start");   /* NEU 1.0.10 (19:51) */
-    if (f->MitApp == 2 && f->ToolKachel) return T("nur mit dem Spiel", "only with the game");   /* NEU 1.3 */
-    if (wkstore_teil(f) == 1) return T("nur einzeln", "individually only");   /* NEU 1.3: Ordner von WK Store - kein "neu einrichten" (der Start steckt in der PS-Store-Kachel) */
-    if (wkstore_teil(f) == 2) return T("endgültig weg", "gone for good");
-    if (wkstore_teil(f) >= 3) return T("neu hochladen", "upload again");
+    if (f->KrakenId) return T3("endgültig weg", "gone for good", "Безвозвратно");   /* NEU 1.3: Kraken Mount */
+    if (playden_starter(f)) return T3("neu installieren", "reinstall", "Переустановить");
+    if (playden_daten(f)) return T3("Playden startet nicht mehr", "Playden won't start", "Playden не запустится");   /* NEU 1.0.10 (19:51) */
+    if (f->MitApp == 2 && f->ToolKachel) return T3("nur mit dem Spiel", "only with the game", "Только вместе с игрой");   /* NEU 1.3 */
+    if (wkstore_teil(f) == 1) return T3("nur einzeln", "individually only", "Только по отдельности");   /* NEU 1.3: Ordner von WK Store - kein "neu einrichten" (der Start steckt in der PS-Store-Kachel) */
+    if (wkstore_teil(f) == 2) return T3("endgültig weg", "gone for good", "Безвозвратно");
+    if (wkstore_teil(f) >= 3) return T3("neu hochladen", "upload again", "Загрузить повторно");
     switch (f->Art) {
-    case ART_SPIEL: case ART_TOOL_KACHEL:            return T("neu installieren", "reinstall");
-    case ART_APP:                                    return T("neu laden", "download again");
-    case ART_UPDATE: case ART_DLC:                   return T("nur mit dem Spiel", "only with the game");
-    case ART_SM_KACHEL:                              return T("kommt wieder", "comes back");
+    case ART_SPIEL: case ART_TOOL_KACHEL:            return T3("neu installieren", "reinstall", "Переустановить");
+    case ART_APP:                                    return T3("neu laden", "download again", "Скачать заново");
+    case ART_UPDATE: case ART_DLC:                   return T3("nur mit dem Spiel", "only with the game", "Только вместе с игрой");
+    case ART_SM_KACHEL:                              return T3("kommt wieder", "comes back", "Восстановится");
     /* 1.0.9 (PS5-Test 09.11.2026 20:14, da_Chris86 "Sicher, dass das die Fehler sind"): Schild und Farbe passen zusammen - beide sind gelb
      * ("kommt" nicht sicher von selbst wieder: Trophäen-Liste bei selbst kopierten Spielen, Fake-Lizenz nur mit dem Spiel), also auch der
      * gelbe Text wie in der Farb-Erklärung ("Lässt sich zurückholen") */
-    case ART_TR_LISTE:                               return T("neu laden", "download again");
-    case ART_FAKE_LIZENZ:                            return T("neu installieren", "reinstall");
-    case ART_SM_TOT: case ART_TR_LISTE_REST: case ART_GALERIE_REST: case ART_REST: return T("nichts geht verloren", "nothing is lost");
+    case ART_TR_LISTE:                               return T3("neu laden", "download again", "Скачать заново");
+    case ART_FAKE_LIZENZ:                            return T3("neu installieren", "reinstall", "Переустановить");
+    case ART_SM_TOT: case ART_TR_LISTE_REST: case ART_GALERIE_REST: case ART_REST: return T3("nichts geht verloren", "nothing is lost", "Данные не потеряются");
     case ART_SM_DATEI: case ART_ABBILD: case ART_SPIELSTAND: case ART_TR_FORTSCHRITT: case ART_AUFNAHMEN: case ART_TOOL_DATEN_WICHTIG:
-    case ART_SPIEL_SICHERUNG:                        return T("endgültig weg", "gone for good");
-    case ART_TR_ZAEHLER:                             return T("Anzeige ändert sich", "display changes");
-    case ART_TR_DATEN: case ART_GALERIE_SONST: case ART_APP_DATEN: return T("Inhalt unklar", "content unclear");
-    case ART_UNBEKANNT:                              return rest_ungenannt(f) ? T("Rest", "leftover") : T("Inhalt unklar", "content unclear");   /* NEU 1.0.10 */
-    case ART_AUFNAHME_UNFERTIG:                      return T("war unbrauchbar", "was unusable");
-    case ART_TOOL_DATEN:                             return T("neu einrichten", "set up again");
-    case ART_DATEI:                                  return kern_selbst_hochgeladen(f) ? T("neu hochladen", "upload again") : T("neu herunterladen", "download again");
-    case ART_PAKET_DATEI:                            return T("endgültig weg", "gone for good");   /* NEU 1.0.8 (Befund 12) */
-    case ART_JAILBREAK:                              return T("Jailbreak neu einrichten", "set up jailbreak again");
-    case ART_ALTE_SICHERUNG:                         return T("nicht mehr gebraucht", "no longer needed");
-    case ART_USB_KOPIE:                              return T("endgültig weg", "gone for good");   /* NEU 1.0.8 */
-    case ART_PROTOKOLL:                              return T("nur zum Nachlesen", "for reference only");   /* NEU 1.0.8 */
-    case ART_STORE_FASSUNG:                          return T("endgültig weg", "gone for good");   /* NEU 1.0.9 (#145) */
-    default:                                         return T("neu einrichten", "set up again");
+    case ART_SPIEL_SICHERUNG:                        return T3("endgültig weg", "gone for good", "Безвозвратно");
+    case ART_TR_ZAEHLER:                             return T3("Anzeige ändert sich", "display changes", "Отображение изменится");
+    case ART_TR_DATEN: case ART_GALERIE_SONST: case ART_APP_DATEN: return T3("Inhalt unklar", "content unclear", "Содержимое неизвестно");
+    case ART_UNBEKANNT:                              return rest_ungenannt(f) ? T3("Rest", "leftover", "Остаток") : T3("Inhalt unklar", "content unclear", "Содержимое неизвестно");   /* NEU 1.0.10 */
+    case ART_AUFNAHME_UNFERTIG:                      return T3("war unbrauchbar", "was unusable", "Не работало");
+    case ART_TOOL_DATEN:                             return T3("neu einrichten", "set up again", "Настроить заново");
+    case ART_DATEI:                                  return kern_selbst_hochgeladen(f) ? T3("neu hochladen", "upload again", "Загрузить повторно") : T3("neu herunterladen", "download again", "Скачать заново");
+    case ART_PAKET_DATEI:                            return T3("endgültig weg", "gone for good", "Безвозвратно");   /* NEU 1.0.8 (Befund 12) */
+    case ART_JAILBREAK:                              return T3("Jailbreak neu einrichten", "set up jailbreak again", "Настроить джейлбрейк заново");
+    case ART_ALTE_SICHERUNG:                         return T3("nicht mehr gebraucht", "no longer needed", "Больше не требуется");
+    case ART_USB_KOPIE:                              return T3("endgültig weg", "gone for good", "Безвозвратно");   /* NEU 1.0.8 */
+    case ART_PROTOKOLL:                              return T3("nur zum Nachlesen", "for reference only", "Только для справки");   /* NEU 1.0.8 */
+    case ART_STORE_FASSUNG:                          return T3("endgültig weg", "gone for good", "Безвозвратно");   /* NEU 1.0.9 (#145) */
+    default:                                         return T3("neu einrichten", "set up again", "Настроить заново");
     }
 }
 /* Name aus "Name (PPSA12345) - Art" bzw. "Vorsatz: Name ..." - ohne Kennung, ohne Marken "  [...]" */
@@ -1111,34 +1111,34 @@ static const char *art_info_basis(arena *a, const eintrag *f)
                              "Game and tile with update and add-ons – always together, like deleting in the PS5 menu. Saved data, trophies and captures stay. Reinstall via the PS Store (PSN access only) or with the install file – self-installed PS5 games only start up to firmware 11.60.");
     case ART_APP: return T("App und Kachel samt ihren Daten. Neu laden geht nur über den PlayStation Store, also nur mit PSN-Zugang. Danach musst du dich in der App neu anmelden.",
                            "App and tile with their data. Downloading again only works via the PlayStation Store, so only with PSN access. Afterwards you have to sign in to the app again.");
-    case ART_UPDATE: case ART_DLC: return T("Geht nur zusammen mit dem Spiel weg – ob das Spiel ohne Update oder Zusatzinhalt noch startet, ist nicht sicher.",
-                                            "Goes only together with the game – it is not certain the game still starts without its update or add-on.");
+    case ART_UPDATE: case ART_DLC: return T3("Geht nur zusammen mit dem Spiel weg – ob das Spiel ohne Update oder Zusatzinhalt noch startet, ist nicht sicher.",
+                                            "Goes only together with the game – it is not certain the game still starts without its update or add-on.", "Удаляется только вместе с игрой — неизвестно, запустится ли игра без обновления или дополнения.");
     case ART_SM_KACHEL: return T("Nur die Kachel. Die Spieldatei bleibt – ShadowMount legt die Kachel beim nächsten Start wieder an, solange die Spieldatei in einem seiner Suchordner liegt.",
                                  "Only the tile. The game file stays – ShadowMount creates the tile again on its next start as long as the game file is in one of its scan folders.");
-    case ART_SM_DATEI: return T("Die Spieldatei – das ist das Spiel selbst. Die Kachel geht automatisch mit. Danach endgültig weg: zum Spielen bräuchtest du die Datei wieder.",
-                                "The game file – this is the game itself. The tile goes with it automatically. Gone for good afterwards: to play you would need the file again.");
-    case ART_SM_TOT: return T("Nur die Kachel, die Spieldatei wird nie angefasst. Ist die Spieldatei wieder erreichbar, legt ShadowMount die Kachel beim nächsten Start wieder an.",
-                              "Only the tile, the game file is never touched. Once the game file is reachable again, ShadowMount creates the tile again on its next start.");
+    case ART_SM_DATEI: return T3("Die Spieldatei – das ist das Spiel selbst. Die Kachel geht automatisch mit. Danach endgültig weg: zum Spielen bräuchtest du die Datei wieder.",
+                                "The game file – this is the game itself. The tile goes with it automatically. Gone for good afterwards: to play you would need the file again.", "Файл игры — это сама игра. Плитка удаляется автоматически вместе с ним. Удаление безвозвратно: для запуска игры снова понадобится файл.");
+    case ART_SM_TOT: return T3("Nur die Kachel, die Spieldatei wird nie angefasst. Ist die Spieldatei wieder erreichbar, legt ShadowMount die Kachel beim nächsten Start wieder an.",
+                              "Only the tile, the game file is never touched. Once the game file is reachable again, ShadowMount creates the tile again on its next start.", "Только плитка, файл игры не затрагивается. Когда файл снова станет доступен, ShadowMount создаст плитку при следующем запуске.");
     case ART_ABBILD: return T("Das ist kein Rest, sondern dein Spiel: Liegt die Datei in einem Suchordner von ShadowMount, wird beim nächsten Start wieder ein spielbares Spiel daraus. Gelöscht ist sie endgültig weg.",
                               "This is not a leftover but your game: if the file is in a ShadowMount scan folder, it becomes a playable game again on the next start. Once deleted, it is gone for good.");
-    case ART_SPIELSTAND: return T("Alle Spielstände dieses Spiels auf der Konsole. Endgültig weg, außer du hast sie gesichert (PS Plus Cloud oder USB).",
-                                  "All saved data of this game on the console. Gone for good unless you backed it up (PS Plus cloud or USB).");
+    case ART_SPIELSTAND: return T3("Alle Spielstände dieses Spiels auf der Konsole. Endgültig weg, außer du hast sie gesichert (PS Plus Cloud oder USB).",
+                                  "All saved data of this game on the console. Gone for good unless you backed it up (PS Plus cloud or USB).", "Все сохранённые данные этой игры на консоли. Удаляются безвозвратно, если нет резервной копии (облако PS Plus или USB).");
     case ART_TR_FORTSCHRITT: return T("Welche Trophäen du in diesem Spiel hast – die einzige Kopie auf der Konsole. Was schon mit dem PSN abgeglichen war, bleibt in deinem Konto; ob es zurück auf die Konsole kommt, ist nicht sicher.",
                                       "Which trophies you have in this game – the only copy on the console. Anything already synced with PSN stays in your account; whether it comes back to the console is not certain.");
     case ART_TR_ZAEHLER: return T("Nur die Zusammenfassung (Level, Bronze/Silber/Gold). Zahlen und Level auf der Konsole können sich danach ändern oder falsch angezeigt werden. Dein Fortschritt je Spiel bleibt.",
                                   "Only the summary (level, bronze/silver/gold). Numbers and level on the console may change or show wrongly afterwards. Your progress per game stays.");
     case ART_TR_LISTE: return T("Nur Namen und Bilder der Trophäen, nicht dein Fortschritt. Die PS5 legt sie beim Spielstart an; bei selbst kopierten (gedumpten) Spielen klappt das eventuell nicht.",
                                 "Only names and images of the trophies, not your progress. The PS5 creates them when the game starts; with self-copied (dumped) games this may not work.");
-    case ART_AUFNAHMEN: return T("Alle Screenshots und Videos dieses Spiels samt Vorschaubildern. Endgültig weg, außer du hast sie auf PC, Handy oder USB gesichert.",
-                                 "All screenshots and videos of this game with thumbnails. Gone for good unless you saved them to PC, phone or USB.");
-    case ART_AUFNAHME_UNFERTIG: return T("Das Speichern wurde abgebrochen. Normale Player können solche Videos nicht abspielen; retten ginge höchstens mit Spezialprogrammen.",
-                                         "Saving was interrupted. Normal players cannot play such videos; rescuing would only be possible with special tools.");
+    case ART_AUFNAHMEN: return T3("Alle Screenshots und Videos dieses Spiels samt Vorschaubildern. Endgültig weg, außer du hast sie auf PC, Handy oder USB gesichert.",
+                                 "All screenshots and videos of this game with thumbnails. Gone for good unless you saved them to PC, phone or USB.", "Все снимки экрана и видео этой игры вместе с миниатюрами. Удаляются безвозвратно, если вы не сохранили их на ПК, телефоне или USB.");
+    case ART_AUFNAHME_UNFERTIG: return T3("Das Speichern wurde abgebrochen. Normale Player können solche Videos nicht abspielen; retten ginge höchstens mit Spezialprogrammen.",
+                                         "Saving was interrupted. Normal players cannot play such videos; rescuing would only be possible with special tools.", "Запись была прервана. Обычные проигрыватели не воспроизводят такие видео; восстановление возможно только специальными инструментами.");
     case ART_TOOL_DATEN:
         if (f->WichtigLeer)   /* NEU 1.0.8 (Befund 2) */
             return T("Einstellungen des Tools. Geprüft: Darin liegt keine Datei mit Inhalt – es geht also nichts Eigenes verloren. Das Tool legt den Ordner beim nächsten Start neu an.",
                      "Settings of the tool. Checked: there is no file with content in it – so nothing of your own is lost. The tool recreates the folder on its next start.");
-        return T("Einstellungen, Listen und Protokolle des Tools. Das Tool legt den Ordner beim nächsten Start neu an, mit Grundeinstellungen.",
-                 "Settings, lists and logs of the tool. The tool recreates the folder on its next start, with default settings.");
+        return T3("Einstellungen, Listen und Protokolle des Tools. Das Tool legt den Ordner beim nächsten Start neu an, mit Grundeinstellungen.",
+                 "Settings, lists and logs of the tool. The tool recreates the folder on its next start, with default settings.", "Настройки, списки и журналы инструмента. При следующем запуске он создаст папку заново с настройками по умолчанию.");
     case ART_TOOL_DATEN_WICHTIG: {
         arena *b = arena_neu();
         const char *dn = daten_ordner(b, f), *w = wichtig_von(f, dn);
@@ -1159,8 +1159,8 @@ static const char *art_info_basis(arena *a, const eintrag *f)
         if (!rest_ungenannt(f)) return "";
         return T("Von den Programmen auf deiner PS5, die PS5 Cleanup lesen kann, nennt keines diesen Ordner – meist stammt er von einer App oder einem Payload, die nicht mehr da sind. Nicht lesen kann PS5 Cleanup Apps aus PKG-Paketen und Programme, die du von Disc, PC oder Stick lädst: gehört der Ordner zu so einem, lass ihn stehen.",
                  "Of the programs on your PS5 that PS5 Cleanup can read, none names this folder – it usually comes from an app or payload that is gone. PS5 Cleanup cannot read apps from PKG packages or programs you load from disc, PC or USB stick: if the folder belongs to one of those, keep it.");
-    case ART_APP_DATEN: return T("Daten, die eine App nachgeladen hat – die App selbst ist weg. Was genau darin steckt, weiß nur die App.",
-                                 "Data a app downloaded – the app itself is gone. Only the app knows exactly what is in it.");
+    case ART_APP_DATEN: return T3("Daten, die eine App nachgeladen hat – die App selbst ist weg. Was genau darin steckt, weiß nur die App.",
+                                 "Data a app downloaded – the app itself is gone. Only the app knows exactly what is in it.", "Данные, загруженные приложением, которое уже удалено. Точное содержимое известно только самому приложению.");
     case ART_ALTE_SICHERUNG:
         if (f->ToolKachel)   /* NEU 1.0.10 (13.11.2026): Sicherung von Sonys App-Datenbank unter der Kachel ihres Programms */
             return T("Eine Kopie von Sonys App-Datenbank, die dieses Programm vor seinen eigenen Änderungen angelegt hat. Mit dem Programm wird sie nicht mehr gebraucht: zurückgespielt würde sie einen alten Stand von Sonys App-Liste herstellen. Der Haken auf den Block des Programms lässt sie aus – sie geht nur weg, wenn du sie hier einzeln anhakst oder „Alles bereinigen“ wählst. Sonys Datenbank selbst wird dabei nicht angefasst. Gelöscht ist die Kopie endgültig weg.",
