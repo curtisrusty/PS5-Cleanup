@@ -19,10 +19,10 @@ const char *kern_modell_typ(arena *a, const char *m)
 bool kern_modell_digital(arena *a, const char *m) { return r_m(a_gross(a, r_r(a, m ? m : "", "\\s", "")), "^CFI-\\d{4}B"); }
 const char *kern_modell_reihe(const char *typ, bool digital)
 {
-    if (!strcmp(typ, "fat")) return digital ? T("PS5 Digital Edition (erstes Modell)", "PS5 Digital Edition (original model)") : T("PS5 (erstes Modell)", "PS5 (original model)");
+    if (!strcmp(typ, "fat")) return digital ? T3("PS5 Digital Edition (erstes Modell)", "PS5 Digital Edition (original model)", "PS5 Digital Edition (первая модель)") : T3("PS5 (erstes Modell)", "PS5 (original model)", "PS5 (первая модель)");
     if (!strcmp(typ, "slim")) return digital ? "PS5 Slim Digital Edition" : "PS5 Slim";
     if (!strcmp(typ, "pro")) return "PS5 Pro";
-    return T("unbekannt", "unknown");
+    return T3("unbekannt", "unknown", "неизвестно");
 }
 
 /* NEU 1.0.6 (da_Chris86 28.10.2026): Modellzeile "CFI-7021 · Europa · seit Nov. 2024" statt "CFI-7021 B01Y".
@@ -37,22 +37,22 @@ const char *kern_modell_zeile(arena *a, const char *m)
     int reihe = (t.gr[2][0] - '0') * 10 + (t.gr[3][0] - '0'), reg = atoi(t.gr[4]);
     const char *region = NULL, *seit = NULL;
     if (reihe == 70 || reihe == 71) {   /* PS5 Pro: eigene Regionsnummern; 71 = zweite Baureihe */
-        switch (reg) { case 0: region = "Japan"; break; case 2: region = T("Australien", "Australia"); break; case 14: region = T("Süd-/Mittelamerika", "South/Central America"); break;
-                       case 19: region = T("USA/Kanada", "US/Canada"); break; case 20: region = T("Mexiko", "Mexico"); break; case 21: region = T("Europa", "Europe"); break;
-                       case 22: region = T("Südostasien/Korea", "Southeast Asia/Korea"); break; }
-        seit = reihe == 70 ? T("Nov. 2024", "Nov 2024") : T("Sep. 2025", "Sep 2025");
+        switch (reg) { case 0: region = "Japan"; break; case 2: region = T3("Australien", "Australia", "Австралия"); break; case 14: region = T3("Süd-/Mittelamerika", "South/Central America", "Южная/Центральная Америка"); break;
+                       case 19: region = T3("USA/Kanada", "US/Canada", "США/Канада"); break; case 20: region = T3("Mexiko", "Mexico", "Мексика"); break; case 21: region = T3("Europa", "Europe", "Европа"); break;
+                       case 22: region = T3("Südostasien/Korea", "Southeast Asia/Korea", "Юго-Восточная Азия/Корея"); break; }
+        seit = reihe == 70 ? T3("Nov. 2024", "Nov 2024", "нояб. 2024") : T3("Sep. 2025", "Sep 2025", "сент. 2025");
     } else {
-        switch (reg) { case 0: region = "Japan"; break; case 2: region = T("Australien", "Australia"); break; case 8: region = T("Osteuropa/Indien", "Eastern Europe/India"); break;
-                       case 9: region = "China"; break; case 14: region = T("Süd-/Mittelamerika", "South/Central America"); break; case 15: region = T("USA/Kanada", "US/Canada"); break;
-                       case 16: region = T("Europa", "Europe"); break; case 18: region = T("Südostasien/Korea", "Southeast Asia/Korea"); break; }
-        if (reihe == 10) seit = T("Nov. 2020", "Nov 2020");
+        switch (reg) { case 0: region = "Japan"; break; case 2: region = T3("Australien", "Australia", "Австралия"); break; case 8: region = T3("Osteuropa/Indien", "Eastern Europe/India", "Восточная Европа/Индия"); break;
+                       case 9: region = "China"; break; case 14: region = T3("Süd-/Mittelamerika", "South/Central America", "Южная/Центральная Америка"); break; case 15: region = T3("USA/Kanada", "US/Canada", "США/Канада"); break;
+                       case 16: region = T3("Europa", "Europe", "Европа"); break; case 18: region = T3("Südostasien/Korea", "Southeast Asia/Korea", "Юго-Восточная Азия/Корея"); break; }
+        if (reihe == 10) seit = T3("Nov. 2020", "Nov 2020", "нояб. 2020");
         else if (reihe == 11) seit = "2021";
         else if (reihe == 12) seit = "2022";
-        else if (reihe == 20) seit = T("Nov. 2023", "Nov 2023");
+        else if (reihe == 20) seit = T3("Nov. 2023", "Nov 2023", "нояб. 2023");
     }
     const char *z = nr;
     if (region) z = VERB(a, z, " · ", region);
-    if (seit) z = VERB(a, z, T(" · seit ", " · since "), seit);
+    if (seit) z = VERB(a, z, T3(" · seit ", " · since ", " · с "), seit);
     /* Sonderedition 30 Jahre PlayStation (Slim und Pro): Endung B30 statt B01 (PS5 Dev Wiki, da_Chris86 28.10.2026) */
     if (h_m(x, "^\\s*CFI-\\d{4}[A-Z]*\\s*B30")) z = VERB(a, z, " · 30th Anniversary Edition");
     return z;
@@ -70,20 +70,20 @@ const char *kern_laufwerk_text(kern *k)
 {
     const char *typ = k->MODELL_TYP ? k->MODELL_TYP : "";
     if (!strcmp(typ, "fat")) {
-        if (k->MODELL_DIGITAL) return T("Keine Kopplung: Digital Edition ohne Laufwerk (erste PS5).", "No pairing: Digital Edition without disc drive (original PS5).");
-        return T("Keine Kopplung nötig: fest eingebautes Laufwerk (erste PS5).", "No pairing needed: built-in disc drive (original PS5).");
+        if (k->MODELL_DIGITAL) return T3("Keine Kopplung: Digital Edition ohne Laufwerk (erste PS5).", "No pairing: Digital Edition without disc drive (original PS5).", "Нет привязки: Digital Edition без дисковода (первая PS5).");
+        return T3("Keine Kopplung nötig: fest eingebautes Laufwerk (erste PS5).", "No pairing needed: built-in disc drive (original PS5).", "Привязка не требуется: встроенный дисковод (первая PS5).");
     }
-    if (!k->DDD_BEKANNT) return T("Nicht abgefragt: Konnte nicht gelesen werden.", "Not queried: could not be read.");
+    if (!k->DDD_BEKANNT) return T3("Nicht abgefragt: Konnte nicht gelesen werden.", "Not queried: could not be read.", "Не удалось получить данные.");
     int s = k->DDD_STATUS;
     switch (s) {
-    case 0: return T("Gekoppelt: Diese Konsole ist mit einem Laufwerk gekoppelt.", "Paired: this console is paired with a disc drive.");
-    case 1: return T("Online gekoppelt: Ein Laufwerk wurde online mit dieser Konsole gekoppelt.", "Paired online: a disc drive was paired online with this console.");
-    case 2: return T("Keine Kopplung: Kein Laufwerk gekoppelt.", "No pairing: no disc drive is paired.");
-    case 3: return T("Koppeln nicht fertig: Das Koppeln wurde begonnen, aber nicht abgeschlossen.", "Pairing not finished: pairing was started but not completed.");
-    case 4: return T("Entkoppeln nicht fertig: Das Entkoppeln wurde begonnen, aber nicht abgeschlossen.", "Unpairing not finished: unpairing was started but not completed.");
-    case 5: case 6: return T("Ab Werk gekoppelt: Die Konsole kam mit gekoppeltem Laufwerk aus dem Werk.", "Factory paired: the console left the factory with its disc drive paired.");
+    case 0: return T3("Gekoppelt: Diese Konsole ist mit einem Laufwerk gekoppelt.", "Paired: this console is paired with a disc drive.", "Дисковод привязан к этой консоли.");
+    case 1: return T3("Online gekoppelt: Ein Laufwerk wurde online mit dieser Konsole gekoppelt.", "Paired online: a disc drive was paired online with this console.", "Дисковод привязан к этой консоли через интернет.");
+    case 2: return T3("Keine Kopplung: Kein Laufwerk gekoppelt.", "No pairing: no disc drive is paired.", "Нет привязки: дисковод не привязан.");
+    case 3: return T3("Koppeln nicht fertig: Das Koppeln wurde begonnen, aber nicht abgeschlossen.", "Pairing not finished: pairing was started but not completed.", "Привязка начата, но не завершена.");
+    case 4: return T3("Entkoppeln nicht fertig: Das Entkoppeln wurde begonnen, aber nicht abgeschlossen.", "Unpairing not finished: unpairing was started but not completed.", "Отвязка начата, но не завершена.");
+    case 5: case 6: return T3("Ab Werk gekoppelt: Die Konsole kam mit gekoppeltem Laufwerk aus dem Werk.", "Factory paired: the console left the factory with its disc drive paired.", "Заводская привязка: дисковод привязан на заводе.");
     }
-    return T("Nicht abgefragt: Konnte nicht gelesen werden.", "Not queried: could not be read.");
+    return T3("Nicht abgefragt: Konnte nicht gelesen werden.", "Not queried: could not be read.", "Не удалось получить данные.");
 }
 kopplungsart kern_kopplungs_stufe(kern *k)
 {
@@ -96,5 +96,5 @@ kopplungsart kern_kopplungs_stufe(kern *k)
     }
     return KOPPLUNG_NICHT_AUSLESBAR;
 }
-const char *kern_kopplungs_text(kern *k) { return VERB(k->a, kern_laufwerk_text(k), T(" Das Programm fasst die Kopplung nie an.", " The program never touches the pairing.")); }
+const char *kern_kopplungs_text(kern *k) { return VERB(k->a, kern_laufwerk_text(k), T3(" Das Programm fasst die Kopplung nie an.", " The program never touches the pairing.", " Программа никогда не изменяет привязку.")); }
 

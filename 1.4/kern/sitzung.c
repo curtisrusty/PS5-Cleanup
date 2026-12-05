@@ -27,7 +27,7 @@ static void pruefe_zeile(sitzung *s, const char *zeile)
 {
     if (h_steuerzeichen(zeile)) {
         const char *ersetzt = r_r(s->a, zeile, "[\\x00-\\x1f\\x7f]", "?");
-        wirf(AUSN_IO, VERB(s->a, T("Ungültiges Zeichen im FTP-Befehl: ", "Invalid character in FTP command: "), ersetzt));
+        wirf(AUSN_IO, VERB(s->a, T3("Ungültiges Zeichen im FTP-Befehl: ", "Invalid character in FTP command: ", "Недопустимый символ в команде FTP: "), ersetzt));
     }
 }
 /* NEU 1.2 (RAM bei wiederholtem Nachschauen): dieselbe Prüfung, aber ohne für jeden Befehl erst den ganzen Text "CWD <pfad>" in den
@@ -38,7 +38,7 @@ static void pruefe_teile(sitzung *s, const char *vorn, const char *pfad)
 }
 static antwort verbindung(antwort a)
 {
-    if (a.code < 0) wirf(AUSN_IO, T("FTP-Verbindung unterbrochen", "FTP connection interrupted"));
+    if (a.code < 0) wirf(AUSN_IO, T3("FTP-Verbindung unterbrochen", "FTP connection interrupted", "Соединение FTP прервано"));
     return a;
 }
 
@@ -121,8 +121,8 @@ static bool kein_ordner(sitzung *s, const char *pfad)
 
 const char *s_verweigert_text(sitzung *s, const char *pfad, antwort a)
 {
-    return VERB(s->a, T("PS5 verweigert den Zugriff auf ", "PS5 denies access to "), pfad, " (", a.text, ")",
-                T(" – zur Sicherheit wird abgebrochen.", " – stopping to be safe."));
+    return VERB(s->a, T3("PS5 verweigert den Zugriff auf ", "PS5 denies access to ", "PS5 запрещает доступ к "), pfad, " (", a.text, ")",
+                T3(" – zur Sicherheit wird abgebrochen.", " – stopping to be safe.", " — остановка в целях безопасности."));
 }
 
 /* NEU 1.2 (Leistung beim Nachschauen): Ordnerlisten einer Suche merken - offene Adressierung, Speicher der Sitzung (= der Suche) */
@@ -168,14 +168,14 @@ dliste *s_liste(sitzung *s, const char *pfad, bool streng)
     if (a.code >= 400) {
         s->letzter_fehler = VERB(s->a, "CWD ", pfad, ": ", a.text);
         if (streng && a.code != 550)
-            wirf(AUSN_FEHLER, VERB(s->a, T("PS5 meldet beim Lesen von ", "PS5 reports when reading "), pfad, " : ", a.text));
+            wirf(AUSN_FEHLER, VERB(s->a, T3("PS5 meldet beim Lesen von ", "PS5 reports when reading ", "Сообщение PS5 при чтении "), pfad, " : ", a.text));
         if (streng && !kein_ordner(s, pfad)) wirf(AUSN_FEHLER, s_verweigert_text(s, pfad, a));
         return NULL;
     }
     kdliste *l = daten_liste(s, pfad);
     if (!l) {
-        if (streng) wirf(AUSN_IO, VERB(s->a, T("Ordner ", "Folder "), pfad,
-                     T(" konnte nicht vollständig gelesen werden – bitte nochmal verbinden.", " could not be read completely – please connect again.")));
+        if (streng) wirf(AUSN_IO, VERB(s->a, T3("Ordner ", "Folder ", "Папка "), pfad,
+                     T3(" konnte nicht vollständig gelesen werden – bitte nochmal verbinden.", " could not be read completely – please connect again.", " не прочитана полностью — подключитесь повторно.")));
         return NULL;
     }
     if (!s->merken) return zerlege(s, l);
@@ -204,9 +204,9 @@ bool s_existiert(sitzung *s, const char *pfad)
         if (kein_ordner(s, eltern)) return false;     /* der Ordner darüber fehlt wirklich */
         wirf(AUSN_FEHLER, s_verweigert_text(s, eltern, a));
     }
-    if (a.code >= 400) wirf(AUSN_FEHLER, VERB(s->a, T("PS5 meldet beim Prüfen von ", "PS5 reports when checking "), pfad, " : ", a.text));
+    if (a.code >= 400) wirf(AUSN_FEHLER, VERB(s->a, T3("PS5 meldet beim Prüfen von ", "PS5 reports when checking ", "Сообщение PS5 при проверке "), pfad, " : ", a.text));
     int r = liste_hat(s, eltern, name, false, NULL);   /* NEU 1.2: Liste in eigenem Speicher; alle Zeilen, auch "." und Steuerzeichen */
-    if (r < 0) wirf(AUSN_FEHLER, VERB(s->a, T("Ordner ", "Folder "), eltern, T(" konnte nicht gelesen werden", " could not be read")));
+    if (r < 0) wirf(AUSN_FEHLER, VERB(s->a, T3("Ordner ", "Folder ", "Папка "), eltern, T3(" konnte nicht gelesen werden", " could not be read", " не прочитана")));
     return r == 1;
 }
 
@@ -317,7 +317,7 @@ const char *s_text_streng(sitzung *s, const char *pfad)
     const unsigned char *d; size_t n;
     if (s_bytes(s, pfad, &d, &n)) return als_text(s, d, n);   /* genau einmal gelesen */
     if (!s_existiert(s, pfad)) return "";
-    wirf(AUSN_FEHLER, VERB(s->a, T("Datei ", "File "), pfad, T(" ist da, ließ sich aber nicht lesen", " exists but could not be read")));
+    wirf(AUSN_FEHLER, VERB(s->a, T3("Datei ", "File ", "Файл "), pfad, T3(" ist da, ließ sich aber nicht lesen", " exists but could not be read", " существует, но не удалось его прочитать")));
     return "";
 }
 
