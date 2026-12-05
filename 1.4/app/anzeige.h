@@ -1253,8 +1253,8 @@ static void az_schirm_fertig(const cJSON *tv)   /* wie schirm_fertig */
         int cx = rx + 24 + 32, tx = cx + 32 + 24, tb = rx + kw - 24 - tx;
         if (!dn) text(tx, y0 + 52, 3, 28, S_TEXT_W, T3("Danach kurz Rückmeldung", "Then a quick feedback", "Затем короткий отзыв"));
         zeilen z = umbrechen(0, 24, dn ? ""
-                                   : T("Nach Neu starten oder Beenden fragt PS5 Cleanup kurz nach – Senden mit einem Knopfdruck, freiwillig. Kein Handy nötig.",
-                                      "After Restart or Quit, PS5 Cleanup asks briefly – send with one press, optional. No phone needed."), tb);
+                                   : T3("Nach Neu starten oder Beenden fragt PS5 Cleanup kurz nach – Senden mit einem Knopfdruck, freiwillig. Kein Handy nötig.",
+                                      "After Restart or Quit, PS5 Cleanup asks briefly – send with one press, optional. No phone needed.", "После перезапуска или выхода PS5 Cleanup предложит отправить отзыв одним нажатием. Это необязательно, телефон не нужен."), tb);
         for (int i = 0; i < z.n && i < 4; i++) text(tx, y0 + 94 + i * 34, 0, 24, S_TEXT2, z.z[i]);
         int bh = 130, by2 = unten - bh, by1 = by2 - 24 - bh;
         halte_karte_entwurf(rx, by1, kw, bh, -1.f, false, T3("PS5 neu starten", "Restart PS5", "Перезапустить PS5"), sim ? T3("Simulation: wird nur angezeigt", "Simulation: only shown", "Симуляция: только отображение") : T3("empfohlen – lädt alles frisch", "recommended – loads everything fresh", "рекомендуется — обновляет состояние системы"));
@@ -1272,8 +1272,8 @@ static void az_schirm_fertig(const cJSON *tv)   /* wie schirm_fertig */
         int cx = rx + 24 + 32; ring(cx, y2 + h2 / 2, 31, 2, S_GRAU3); symbol(SYM_DOKUMENT, cx - 18, y2 + h2 / 2 - 18, 36, S_SYM);
         int tx = cx + 32 + 24, tb = rx + kw - 24 - tx;
         text(tx, y2 + 52, 3, 28, S_TEXT_W, T3("Fehler melden", "Report a problem", "Сообщить о проблеме"));
-        zeilen z2 = umbrechen(0, 24, T("Mit Internet direkt senden, ohne Internet per QR-Code – wie bei der Rückmeldung. Das Protokoll kommt mit, keine persönlichen Daten.",
-                                       "With internet send directly, without per QR code – like the feedback. The log is included, no personal data."), tb);
+        zeilen z2 = umbrechen(0, 24, T3("Mit Internet direkt senden, ohne Internet per QR-Code – wie bei der Rückmeldung. Das Protokoll kommt mit, keine persönlichen Daten.",
+                                       "With internet send directly, without per QR code – like the feedback. The log is included, no personal data.", "С интернетом отправьте напрямую, без него — через QR-код, как отзыв. Журнал прилагается, личные данные не отправляются."), tb);
         for (int i = 0; i < z2.n && i < 4; i++) text(tx, y2 + 94 + i * 34, 0, 24, S_TEXT2, z2.z[i]);
         int bh = 130;
         halte_karte_entwurf(rx, unten - bh, kw, bh, -1.f, false, T3("Noch einmal versuchen", "Try again", "Повторить попытку"), T3("nur das, was übrig ist", "only what is left", "только оставшиеся элементы"));
@@ -1344,7 +1344,7 @@ static void az_schirm_komplett(const cJSON *tv)
         const char *t1 = passt ? T("Bereit: △ drücken zum Bereinigen", "Ready: press △ to clean up") : getippt ? VERB(fa, T("Das ist nicht ", "That is not "), T("LÖSCHEN", "DELETE")) : T("LÖSCHEN eintippen", "Type DELETE");
         const char *t2 = passt ? T("eingetippt: ", "typed: ") : T("△ öffnet die Tastatur – erst dann wird bereinigt", "△ opens the keyboard – only then it cleans up");
         if (passt) t2 = VERB(fa, t2, ein);
-        if (tastatur_offen) t2 = T("Tastatur ist offen …", "Keyboard is open …");   /* die Tastatur öffnet die TV-App selbst */
+        if (tastatur_offen) t2 = T3("Tastatur ist offen …", "Keyboard is open …", "Клавиатура открыта …");   /* die Tastatur öffnet die TV-App selbst */
         halte_karte_entwurf(rx, ky, rw, kh, passt ? 1.f : 0.f, true, t1, t2);
     }
     fussknopf kn[3] = { { KN_X, T("Laufwerk an/aus", "Drive on/off"), false }, { KN_DREIECK, passt ? T("Bereinigen", "Clean up") : T("LÖSCHEN eintippen", "Type DELETE"), false },
@@ -1378,7 +1378,7 @@ static void az_schirm_rm(const cJSON *tv)
     {
         int cy = R11_O + 25, xx = R11_X;
         xx += logo11(xx, cy - 22) + 24; rechteck(xx, cy - 17, 2, 34, 0x222C3A); xx += 26;
-        const char *ti = T("Kurz bevor du gehst", "Before you go");
+        const char *ti = T3("Kurz bevor du gehst", "Before you go", "Перед выходом");
         text(xx, gl11(cy - 22, 44, 30), 1, 30, S_TEXT, ti); xx += textbreite(1, 30, ti) + 24;
         if (aktion) {
             const char *c = az_s(x, "chip");
@@ -1401,7 +1401,7 @@ static void az_schirm_rm(const cJSON *tv)
         for (int i = 0; i < z.n; i++) text(lx + 40, y0 + 40 + 50 + 40 + 30 + i * 42, 0, 28, S_TEXT2, z.z[i]);
         int cy = y0 + 264, cw = (lw - 80 - 18) / 2, chh = 200;
         wahl_karte(lx + 40, cy, cw, chh, wert == 0, fo == 0, false, az_s(x, "ja"), az_s(x, "ja2"));
-        wahl_karte(lx + 40 + cw + 18, cy, cw, chh, wert == 1, fo == 1, true, az_s(x, "nein"), T("Das Protokoll wird mitgeschickt", "The log is sent along"));
+        wahl_karte(lx + 40 + cw + 18, cy, cw, chh, wert == 1, fo == 1, true, az_s(x, "nein"), T3("Das Protokoll wird mitgeschickt", "The log is sent along", "Журнал будет приложен"));
         int ty = cy + chh + 24, th = 98;
         if (wert == 1) {   /* NEU 1.4 (wie 1.3): bei "Nein" ein Tipp, was nicht geklappt hat (freiwillig) */
             int gh = 64, gw = (lw - 80 - 3 * 12) / 4, gr = az_n(x, "gr", 0), gfo = az_n(x, "gf", 0);
@@ -1421,22 +1421,22 @@ static void az_schirm_rm(const cJSON *tv)
         else { flaeche f = { false, V1(0xFFFFFF, .035f), 0xFFFFFF, .18f, .18f, 1, 0, 0 }; flaeche_zeichnen(lx + 40, ty, lw - 80, th, 16, &f); }
         symbol(SYM_DOKUMENT, lx + 40 + 24, ty + th / 2 - 15, 30, S_TEXT2);
         const char *rt = az_s(x, "text");
-        if (rt[0]) { text_passend(lx + 40 + 74, ty + 42, 1, 28, 22, S_TEXT_W, rt, lw - 80 - 98); text(lx + 40 + 74, ty + 76, 0, 24, S_GRAU, T("✕ ändert den Text", "✕ changes the text")); }
-        else { text(lx + 40 + 74, ty + 42, 1, 28, S_TEXT_W, T("Kurz etwas dazuschreiben", "Add a short note")); text(lx + 40 + 74, ty + 76, 0, 24, S_GRAU, tastatur_offen ? T("Tastatur ist offen …", "Keyboard is open …") : T("freiwillig · bis 200 Zeichen · ✕ öffnet die Tastatur der PS5", "optional · up to 200 characters · ✕ opens the PS5 keyboard")); }
+        if (rt[0]) { text_passend(lx + 40 + 74, ty + 42, 1, 28, 22, S_TEXT_W, rt, lw - 80 - 98); text(lx + 40 + 74, ty + 76, 0, 24, S_GRAU, T3("✕ ändert den Text", "✕ changes the text", "✕ — изменить текст")); }
+        else { text(lx + 40 + 74, ty + 42, 1, 28, S_TEXT_W, T3("Kurz etwas dazuschreiben", "Add a short note", "Добавить комментарий")); text(lx + 40 + 74, ty + 76, 0, 24, S_GRAU, tastatur_offen ? T3("Tastatur ist offen …", "Keyboard is open …", "Клавиатура открыта …") : T3("freiwillig · bis 200 Zeichen · ✕ öffnet die Tastatur der PS5", "optional · up to 200 characters · ✕ opens the PS5 keyboard", "необязательно · до 200 символов · ✕ — клавиатура PS5")); }
         int by = unten - 40 - 76;
         symbol(SYM_INFO, lx + 40, by - 70, 28, S_GRAU2);
         { zeilen hz = umbrechen(0, 26, az_s(x, "hw"), lw - 80 - 46); for (int i = 0; i < hz.n && i < 2; i++) text(lx + 40 + 46, by - 70 + 22 + i * 32, 0, 26, S_TEXT2, hz.z[i]); }
         int b1 = (lw - 80 - 18) * 47 / 100, b2 = lw - 80 - 18 - b1;
-        knopf_breit(lx + 40, by, b1, 76, fo == 3, fo == 3, KN_X,   /* 1.4: blau nur, wenn ✕ ihn auslöst */ VERB(fa, T("Senden und ", "Send and "), aktt));
-        knopf_breit(lx + 40 + b1 + 18, by, b2, 76, fo == 4, fo == 4, KN_O, VERB(fa, T("Ohne Rückmeldung ", "Without feedback: "), aktt));
+        knopf_breit(lx + 40, by, b1, 76, fo == 3, fo == 3, KN_X,   /* 1.4: blau nur, wenn ✕ ihn auslöst */ VERB(fa, T3("Senden und ", "Send and ", "Отправить и "), aktt));
+        knopf_breit(lx + 40 + b1 + 18, by, b2, 76, fo == 4, fo == 4, KN_O, VERB(fa, T3("Ohne Rückmeldung ", "Without feedback: ", "Без отзыва: "), aktt));
     } else {
         text_passend(lx + 40, y0 + 40 + 50, 3, 56, 36, S_TEXT_W, az_s(x, "titel"), lw - 80);
         zeilen z = umbrechen(0, 28, az_s(x, "satz"), lw - 80); for (int i = 0; i < z.n && i < 3; i++) text(lx + 40, y0 + 40 + 50 + 40 + 30 + i * 42, 0, 28, S_TEXT2, z.z[i]);
         const char *q = az_s(x, "qr"); int qn = az_qr_n(q), qy = y0 + 300, qs = 340;
         if (qn > 0) { int m = qs / (qn + 8); if (m < 3) m = 3; int s = m * (qn + 8); rund(lx + 120, qy + (qs - s) / 2 - 10, s + 20, s + 20, 18, 0xFFFFFF); az_qr_malen(lx + 130, qy + (qs - s) / 2, q, m); }
         int sx = lx + 120 + qs + 60, sw = lx + lw - 40 - sx, yy = qy + 10;
-        text(sx, yy + 30, 3, 32, S_TEXT_W, T("So geht es", "How it works")); yy += 64;
-        const char *st[3] = { T("1. Code mit dem Handy scannen", "1. Scan the code with your phone"), T("2. „Hat geklappt“ oder „Hat nicht geklappt“ tippen", "2. Tap \"Worked\" or \"Did not work\""), T("3. Senden – erst dann geht etwas raus", "3. Send – only then is anything sent") };
+        text(sx, yy + 30, 3, 32, S_TEXT_W, T3("So geht es", "How it works", "Как это работает")); yy += 64;
+        const char *st[3] = { T3("1. Code mit dem Handy scannen", "1. Scan the code with your phone", "1. Отсканируйте код телефоном"), T3("2. „Hat geklappt“ oder „Hat nicht geklappt“ tippen", "2. Tap \"Worked\" or \"Did not work\"", "2. Нажмите «Получилось» или «Не получилось»"), T3("3. Senden – erst dann geht etwas raus", "3. Send – only then is anything sent", "3. Нажмите «Отправить» — только тогда данные будут отправлены") };
         for (int i = 0; i < 3; i++) { zeilen qq = umbrechen(0, 28, st[i], sw); for (int j = 0; j < qq.n && j < 2; j++) text(sx, yy + 30 + j * 38, 0, 28, S_TEXT, qq.z[j]); yy += qq.n * 38 + 16; }
         { zeilen qq = umbrechen(0, 24, az_s(x, "qr_hw"), sw); for (int j = 0; j < qq.n && j < 4; j++) text(sx, yy + 26 + j * 30, 0, 24, S_GRAU, qq.z[j]); }
         int by = unten - 40 - 76;
@@ -1446,7 +1446,7 @@ static void az_schirm_rm(const cJSON *tv)
         const cJSON *kv = az_o(x, "kv"); int n = cJSON_GetArraySize(kv);
         int h = 28 + 34 + n * 56 + 12;
         karte11(rx, y0, rw, h, 20);
-        text_gesperrt(rx + 32, y0 + 28 + 24, 1, 24, S_GRAU2, offline ? T("DAS STECKT IM QR-CODE", "WHAT THE QR CODE HOLDS") : T("DAS WIRD GESENDET", "THIS WILL BE SENT"), .14f);
+        text_gesperrt(rx + 32, y0 + 28 + 24, 1, 24, S_GRAU2, offline ? T3("DAS STECKT IM QR-CODE", "WHAT THE QR CODE HOLDS", "СОДЕРЖИМОЕ QR-КОДА") : T3("DAS WIRD GESENDET", "THIS WILL BE SENT", "БУДЕТ ОТПРАВЛЕНО"), .14f);
         for (int i = 0; i < n; i++) {
             const cJSON *p = cJSON_GetArrayItem(kv, i); int yy = y0 + 28 + 34 + i * 56;
             text(rx + 32, yy + 38, 0, 26, S_GRAU, az_s(p, "k"));
@@ -1456,8 +1456,8 @@ static void az_schirm_rm(const cJSON *tv)
         int gy = y0 + h + 24, gh = 140;
         gruen11(rx, gy, rw, gh, 20);
         symbol(SYM_SCHILD_HAKEN, rx + 32, gy + gh / 2 - 15, 30, S_GRUEN);
-        text(rx + 32 + 44, gy + 44, 3, 28, S_TEXT_W, T("Nie dabei", "Never included"));
-        zeilen z = umbrechen(0, 24, T("Konten, Passwörter, IP- und MAC-Adressen, Seriennummer", "Accounts, passwords, IP and MAC addresses, serial number"), rw - 64 - 44);
+        text(rx + 32 + 44, gy + 44, 3, 28, S_TEXT_W, T3("Nie dabei", "Never included", "Не отправляются"));
+        zeilen z = umbrechen(0, 24, T3("Konten, Passwörter, IP- und MAC-Adressen, Seriennummer", "Accounts, passwords, IP and MAC addresses, serial number", "Учётные записи, пароли, IP- и MAC-адреса, серийный номер"), rw - 64 - 44);
         for (int i = 0; i < z.n && i < 2; i++) text(rx + 32 + 44, gy + 80 + i * 30, 0, 24, S_TEXT, z.z[i]);
     }
     if (sd == 1 || sd == 2 || sd == 3) {
@@ -1485,7 +1485,7 @@ static int az_rm_kasten(const cJSON *k, int x, int y, int w, int max_h)   /* rue
     if (m < 3) return 0;
     int s = m * (n + 8), h = kopf + s + texth + 16;
     karte(x, y, w, h, F_RAND, F_KARTE2);
-    text(x + 20, y + 36, 1, 22, F_TEXT, T("Rückmeldung (freiwillig)", "Feedback (optional)"));
+    text(x + 20, y + 36, 1, 22, F_TEXT, T3("Rückmeldung (freiwillig)", "Feedback (optional)", "Отзыв (необязательно)"));
     az_qr_malen(x + (w - s) / 2, y + kopf, q, m);
     int ty = y + kopf + s + 34;
     for (int i = 0; i < zi.n; i++, ty += 24) text(x + 20, ty, 0, 18, F_TEXT, zi.z[i]);
@@ -1499,7 +1499,7 @@ static void az_schirm_protokoll(const cJSON *tv)
 {
     abdunkeln();
     karte(60, 40, BREITE - 120, HOEHE - 80, F_BLAU, F_KARTE);
-    text(100, 100, 1, 30, F_TEXT, T("Protokoll", "Log"));
+    text(100, 100, 1, 30, F_TEXT, T3("Protokoll", "Log", "Журнал"));
     text(330, 100, 0, 20, az_b(tv, "prot_gelb") ? F_GELB : F_GRAU, az_s(tv, "prot_wo"));
     sliste l = {0};
     pthread_mutex_lock(&az_m); for (int i = 0; i < az_prot_n; i++) sl_add(fa, &l, a_kopie(fa, az_prot[i])); pthread_mutex_unlock(&az_m);
@@ -1511,28 +1511,28 @@ static void az_schirm_protokoll(const cJSON *tv)
     if (sc < 0) sc = 0;
     for (int i = sc; i < z.n && i < sc + max; i++) text(100, 150 + (i - sc) * 25, 0, 20, F_TEXT, z.z[i]);
     if (az_b(tv, "prot_usb"))
-        text(100, HOEHE - 70, 0, 20, F_GRAU, T("↑↓ blättern  ·  L1/R1 seitenweise  ·  □ auf USB-Laufwerk speichern  ·  ○ oder Options: schließen", "↑↓ scroll  ·  L1/R1 page  ·  □ save to USB drive  ·  ○ or Options: close"));
+        text(100, HOEHE - 70, 0, 20, F_GRAU, T3("↑↓ blättern  ·  L1/R1 seitenweise  ·  □ auf USB-Laufwerk speichern  ·  ○ oder Options: schließen", "↑↓ scroll  ·  L1/R1 page  ·  □ save to USB drive  ·  ○ or Options: close", "↑↓ прокрутка  ·  L1/R1 страницы  ·  □ сохранить на USB  ·  ○ или Options: закрыть"));
     else
-        text(100, HOEHE - 70, 0, 20, F_GRAU, T("↑↓ blättern  ·  L1/R1 seitenweise  ·  ○ oder Options: schließen", "↑↓ scroll  ·  L1/R1 page  ·  ○ or Options: close"));
+        text(100, HOEHE - 70, 0, 20, F_GRAU, T3("↑↓ blättern  ·  L1/R1 seitenweise  ·  ○ oder Options: schließen", "↑↓ scroll  ·  L1/R1 page  ·  ○ or Options: close", "↑↓ прокрутка  ·  L1/R1 страницы  ·  ○ или Options: закрыть"));
 }
 static void az_schirm_fern_info(const cJSON *fi)
 {
     const char *a = az_s(fi, "a"), *st = az_s(fi, "st"); int sk = az_n(fi, "sk", 0);
     int w = 1280, h = 600, x, y; fern_karte(w, h, &x, &y);
-    text(x + 44, y + 72, 1, 34, N_TEXT, T("Bedienung im Browser", "Control in a browser"));
+    text(x + 44, y + 72, 1, 34, N_TEXT, T3("Bedienung im Browser", "Control in a browser", "Управление в браузере"));
     int n = qr_kodieren(a), m = n > 0 ? 360 / (n + 8) : 0, qs = n > 0 && m >= 3 ? m * (n + 8) : 0;
     if (qs) qr_malen(x + 44, y + 112, n, m);
     int tx = x + 44 + (qs ? qs + 44 : 0), tw = x + w - 44 - tx, yy = y + 146;
-    text(tx, yy, 0, 26, N_GRAU, T("Im Browser am Handy oder PC öffnen:", "Open in a browser on your phone or PC:"));
+    text(tx, yy, 0, 26, N_GRAU, T3("Im Browser am Handy oder PC öffnen:", "Open in a browser on your phone or PC:", "Откройте в браузере телефона или ПК:"));
     text_passend(tx, yy + 62, 1, 44, 28, N_FOKUS, a, tw);
     yy += 122;
     if (st[0]) yy += absatz(tx, yy, 0, 24, sk == 1 ? N_GRUEN : sk == 2 ? N_GELB : N_GRAU, st, tw, 34) + 18;
-    yy += absatz(tx, yy, 0, 24, N_TEXT, T("Einfach öffnen – ohne Anmeldung. Bedienen mit Maus, Tastatur oder Finger. Am Handy geht es auch über den QR-Code.",
-                                          "Just open it – no sign-in. Use mouse, keyboard or touch. On a phone you can also scan the QR code."), tw, 34) + 14;
-    absatz(tx, yy, 0, 24, N_GRAU, T("Gelöscht wird nur nach denselben Fragen wie am Fernseher. Die Seite gibt es nur im Heimnetz und nur, solange PS5 Cleanup läuft.",
-                                    "Deleting needs the same confirmations as on the TV. The page is only available in the home network and only while PS5 Cleanup is running."), tw, 34);
+    yy += absatz(tx, yy, 0, 24, N_TEXT, T3("Einfach öffnen – ohne Anmeldung. Bedienen mit Maus, Tastatur oder Finger. Am Handy geht es auch über den QR-Code.",
+                                          "Just open it – no sign-in. Use mouse, keyboard or touch. On a phone you can also scan the QR code.", "Откройте страницу без входа. Управляйте мышью, клавиатурой или касаниями. На телефоне можно отсканировать QR-код."), tw, 34) + 14;
+    absatz(tx, yy, 0, 24, N_GRAU, T3("Gelöscht wird nur nach denselben Fragen wie am Fernseher. Die Seite gibt es nur im Heimnetz und nur, solange PS5 Cleanup läuft.",
+                                    "Deleting needs the same confirmations as on the TV. The page is only available in the home network and only while PS5 Cleanup is running.", "Для удаления нужны те же подтверждения, что и на ТВ. Страница доступна только в домашней сети, пока работает PS5 Cleanup."), tw, 34);
     int kx = x + 44, ky = y + h - 42;
-    knopf_glyph(KN_O, kx, ky, N_GRAU2, 0xE6EAF0); kx += knopf_breite(KN_O) + 12; text(kx, ky + 9, 0, 24, N_GRAU, T("schließen", "close"));
+    knopf_glyph(KN_O, kx, ky, N_GRAU2, 0xE6EAF0); kx += knopf_breite(KN_O) + 12; text(kx, ky + 9, 0, 24, N_GRAU, T3("schließen", "close", "закрыть"));
 }
 /* ------------------------------------------------------------------ Sonys Tastatur öffnet die TV-App selbst (der Hintergrund hat keinen Bildschirm) */
 static char az_tipp[640];   /* NEU 1.4: Platz für den Text der Rückmeldung - die Tastatur erlaubt 200 Zeichen, als UTF-8 höchstens 600 Byte (Codex-Prüfung 543 P2) - vorher 64 */ static bool az_tipp_gesehen; static Uint32 az_tipp_seit; static int az_tipp_nr = -1;
@@ -1572,7 +1572,7 @@ static void az_tipp_pruefen(void)   /* aus der Hauptschleife - wie programm(): T
     if ((az_tipp_gesehen && !sichtbar) || (!az_tipp_gesehen && SDL_GetTicks() - az_tipp_seit > 3000)) {
         tastatur_offen = false; SDL_StopTextInput();
         if (!az_tipp_gesehen && !az_tipp[0]) {
-            az_kurz(T("Die Tastatur ließ sich nicht öffnen.", "The keyboard could not be opened."), 3000);
+            az_kurz(T3("Die Tastatur ließ sich nicht öffnen.", "The keyboard could not be opened.", "Не удалось открыть клавиатуру."), 3000);
             /* NEU 1.4: warum - ins Protokoll (der Grund kommt aus ps5app_sdl.c) */
             cJSON *j = cJSON_CreateObject(); fj_s(j, "b", "zeit"); fj_s(j, "t", VERB(fa, "Tastatur nicht offen: ", SDL_GetError()[0] ? SDL_GetError() : "kein Grund"));
             char *js = cJSON_PrintUnformatted(j); cJSON_Delete(j); if (js) { az_befehl(js); free(js); }
@@ -1592,19 +1592,19 @@ static void az_upd(const cJSON *u)   /* wie upd_dialog11 - Stand, Fokus und Text
     { flaeche f = { true, V2(180, 0x1E2A38, .8f, 0x141D28, .85f), 0, 0, 0, 0, 0, 0 }; flaeche_zeichnen(x + 2, y + 2, w - 4, h - 4, 22, &f); }
     int cx = x + 48 + 38, cy = y + 48 + 38;
     kreis(cx, cy, 38, 0x3A2A08); ring(cx, cy, 37, 2, S_GOLD); lade_symbol(cx - 18, cy - 18, 36, S_GOLD);
-    text(cx + 38 + 22, cy - 2, 3, 44, S_TEXT_W, a_fmt(fa, T("Update auf Version %s", "Update to version %s"), un));
-    text(cx + 38 + 22, cy + 40, 0, 28, S_TEXT2, st == 1 ? T("Wird geladen und geprüft …", "Downloading and checking …") : st == 2 ? T("Fertig.", "Done.") : st == 3 ? T("Hat nicht geklappt.", "Did not work.")
-                                                     : ab ? VERB(fa, T("Soll die alte Version ", "Replace the old version "), az_s(u, "alt"), T(" ersetzt werden?", "?"))
-                                                          : T("Die neue Version kommt neben die alte.", "The new version is placed next to the old one."));
+    text(cx + 38 + 22, cy - 2, 3, 44, S_TEXT_W, a_fmt(fa, T3("Update auf Version %s", "Update to version %s", "Обновление до версии %s"), un));
+    text(cx + 38 + 22, cy + 40, 0, 28, S_TEXT2, st == 1 ? T3("Wird geladen und geprüft …", "Downloading and checking …", "Загрузка и проверка …") : st == 2 ? T3("Fertig.", "Done.", "Готово.") : st == 3 ? T3("Hat nicht geklappt.", "Did not work.", "Не удалось.")
+                                                     : ab ? VERB(fa, T3("Soll die alte Version ", "Replace the old version ", "Заменить старую версию "), az_s(u, "alt"), T(" ersetzt werden?", "?"))
+                                                          : T3("Die neue Version kommt neben die alte.", "The new version is placed next to the old one.", "Новая версия будет сохранена рядом со старой."));
     int bx = x + 48, by = y + 160, bw = w - 96, bh = 276;
     { flaeche f = { false, V1(0xFFFFFF, .05f), 0, 0, 0, 0, 0, 0 }; flaeche_zeichnen(bx, by, bw, bh, 16, &f); }
     if (st == 0) {
-        const char *k[3] = { T("Ort: ", "Location: "), T("Ersetzen: ", "Replace: "), T("Zusätzlich: ", "Additionally: ") };
-        const char *v[3] = { az_s(u, "ort"), T("Die neue Version wird geladen und geprüft, erst dann wird die alte gelöscht.", "The new version is downloaded and checked, only then is the old one deleted."),
-                             T("Die neue Version kommt als eigene Datei daneben, beide bleiben.", "The new version is placed next to it as its own file, both stay.") };
+        const char *k[3] = { T3("Ort: ", "Location: ", "Расположение: "), T3("Ersetzen: ", "Replace: ", "Замена: "), T3("Zusätzlich: ", "Additionally: ", "Дополнительно: ") };
+        const char *v[3] = { az_s(u, "ort"), T3("Die neue Version wird geladen und geprüft, erst dann wird die alte gelöscht.", "The new version is downloaded and checked, only then is the old one deleted.", "Новая версия загружается и проверяется, только затем удаляется старая."),
+                             T3("Die neue Version kommt als eigene Datei daneben, beide bleiben.", "The new version is placed next to it as its own file, both stay.", "Новая версия сохраняется отдельным файлом, обе версии остаются.") };
         if (!ab) {
-            k[1] = T("Alte Version: ", "Old version: "); v[1] = T("PS5 Cleanup hat seine bisherige Programmdatei nicht sicher gefunden – darum wird nichts gelöscht.", "PS5 Cleanup could not reliably find its current program file – so nothing is deleted.");
-            k[2] = T("Danach: ", "Afterwards: "); v[2] = T("Die neue Version kommt als eigene Datei daneben. Die alte bitte selbst löschen.", "The new version is placed next to it as its own file. Please delete the old one yourself.");
+            k[1] = T3("Alte Version: ", "Old version: ", "Старая версия: "); v[1] = T3("PS5 Cleanup hat seine bisherige Programmdatei nicht sicher gefunden – darum wird nichts gelöscht.", "PS5 Cleanup could not reliably find its current program file – so nothing is deleted.", "PS5 Cleanup не смог надёжно определить текущий файл программы — ничего не удаляется.");
+            k[2] = T3("Danach: ", "Afterwards: ", "Затем: "); v[2] = T3("Die neue Version kommt als eigene Datei daneben. Die alte bitte selbst löschen.", "The new version is placed next to it as its own file. Please delete the old one yourself.", "Новая версия сохраняется отдельным файлом. Старую удалите самостоятельно.");
         }
         int yy = by + 24;
         for (int i = 0; i < 3; i++) {
@@ -1614,26 +1614,26 @@ static void az_upd(const cJSON *u)   /* wie upd_dialog11 - Stand, Fokus und Text
         }
     } else {
         const char *gr = az_s(u, "grund");
-        const char *t = st == 1 ? T("Bitte warten – gleich fertig.", "Please wait – almost done.")
-                      : st == 2 ? VERB(fa, az_b(u, "da") ? T("Die neue Version lag schon da: ", "The new version was already there: ") : T("Abgelegt: ", "Saved: "), az_s(u, "ziel"),
-                                       T(". Zum Starten künftig diese Datei nehmen: ", ". From now on, start this file: "), az_s(u, "datei"), ".", az_s(u, "ai"))
-                                : VERB(fa, gr, satzende(gr) ? "" : ".", T(" Die alte Version bleibt unverändert.", " The old version stays unchanged."));
+        const char *t = st == 1 ? T3("Bitte warten – gleich fertig.", "Please wait – almost done.", "Подождите — почти готово.")
+                      : st == 2 ? VERB(fa, az_b(u, "da") ? T3("Die neue Version lag schon da: ", "The new version was already there: ", "Новая версия уже была сохранена: ") : T3("Abgelegt: ", "Saved: ", "Сохранено: "), az_s(u, "ziel"),
+                                       T3(". Zum Starten künftig diese Datei nehmen: ", ". From now on, start this file: ", ". В дальнейшем запускайте этот файл: "), az_s(u, "datei"), ".", az_s(u, "ai"))
+                                : VERB(fa, gr, satzende(gr) ? "" : ".", T3(" Die alte Version bleibt unverändert.", " The old version stays unchanged.", " Старая версия остаётся без изменений."));
         zeilen z = umbrechen(0, 26, t, bw - 48); for (int q = 0; q < z.n && q < 5; q++) text(bx + 24, by + 24 + 26 + q * 38, 0, 26, st == 3 ? S_GOLD_T : S_TEXT, z.z[q]);
         if (st == 1) { ring(bx + bw - 60, by + bh / 2, 26, 5, 0x2A3644); ring_teil(bx + bw - 60, by + bh / 2, 26, 5, (float)(SDL_GetTicks() % 1200) / 1200.f, S_TUERKIS); lauf_aktiv = true; }
     }
     int ky = by + bh + 24, kh = 100, kw = (bw - 18) / 2;
     if (st == 0) {
         if (ab) {
-            knopf_breit2(bx, ky, kw, kh, fo == 0, fo == 0, KN_X, T("Ja, ersetzen", "Yes, replace"), T("empfohlen", "recommended"));
-            knopf_breit2(bx + kw + 18, ky, kw, kh, fo == 1, fo == 1, KN_X, T("Nein, zusätzlich ablegen", "No, keep both"),
-                         a_fmt(fa, T("ps5cleanup_v%s.elf daneben", "ps5cleanup_v%s.elf next to it"), un));
-        } else knopf_breit2(bx, ky, bw, kh, true, true, KN_X, T("Update holen", "Get update"), a_fmt(fa, T("ps5cleanup_v%s.elf kommt daneben", "ps5cleanup_v%s.elf goes next to it"), un));
-        upd_hinweiszeile(bx, ky + kh + 40, bw, T("Geht beim Laden etwas schief, bleibt die alte Version unverändert.", "If the download fails, the old version stays unchanged."), T("zurück", "back"));
+            knopf_breit2(bx, ky, kw, kh, fo == 0, fo == 0, KN_X, T3("Ja, ersetzen", "Yes, replace", "Да, заменить"), T3("empfohlen", "recommended", "рекомендуется"));
+            knopf_breit2(bx + kw + 18, ky, kw, kh, fo == 1, fo == 1, KN_X, T3("Nein, zusätzlich ablegen", "No, keep both", "Нет, оставить обе"),
+                         a_fmt(fa, T3("ps5cleanup_v%s.elf daneben", "ps5cleanup_v%s.elf next to it", "ps5cleanup_v%s.elf рядом"), un));
+        } else knopf_breit2(bx, ky, bw, kh, true, true, KN_X, T3("Update holen", "Get update", "Загрузить обновление"), a_fmt(fa, T3("ps5cleanup_v%s.elf kommt daneben", "ps5cleanup_v%s.elf goes next to it", "ps5cleanup_v%s.elf будет сохранён рядом"), un));
+        upd_hinweiszeile(bx, ky + kh + 40, bw, T3("Geht beim Laden etwas schief, bleibt die alte Version unverändert.", "If the download fails, the old version stays unchanged.", "Если загрузка не удастся, старая версия останется без изменений."), T3("zurück", "back", "назад"));
     } else if (st == 2) {
-        knopf_breit2(bx, ky, kw, kh, fo == 0, fo == 0, KN_X, T("PS5 Cleanup beenden", "Quit PS5 Cleanup"), T("dann die neue Datei starten", "then start the new file"));
-        knopf_breit2(bx + kw + 18, ky, kw, kh, fo == 1, fo == 1, KN_X, T("Weiter mit dieser Version", "Continue with this version"), VERB(fa, T("Version ", "Version "), az_s(u, "alt")));
-        upd_hinweiszeile(bx, ky + kh + 40, bw, "", T("weiter mit dieser Version", "continue with this version"));
-    } else if (st == 3) knopf_breit(bx, ky, bw, kh, true, true, KN_X, T("Schließen", "Close"));
+        knopf_breit2(bx, ky, kw, kh, fo == 0, fo == 0, KN_X, T3("PS5 Cleanup beenden", "Quit PS5 Cleanup", "Выйти из PS5 Cleanup"), T3("dann die neue Datei starten", "then start the new file", "затем запустите новый файл"));
+        knopf_breit2(bx + kw + 18, ky, kw, kh, fo == 1, fo == 1, KN_X, T3("Weiter mit dieser Version", "Continue with this version", "Продолжить с этой версией"), VERB(fa, T3("Version ", "Version ", "Версия "), az_s(u, "alt")));
+        upd_hinweiszeile(bx, ky + kh + 40, bw, "", T3("weiter mit dieser Version", "continue with this version", "продолжить с этой версией"));
+    } else if (st == 3) knopf_breit(bx, ky, bw, kh, true, true, KN_X, T3("Schließen", "Close", "Закрыть"));
 }
 static void az_optionen(const cJSON *tv)   /* wie optionen11 */
 {
@@ -1645,7 +1645,7 @@ static void az_optionen(const cJSON *tv)   /* wie optionen11 */
     karte11(x, y, w, h, 24);
     { flaeche r = { false, V1(0, 0), 0x2A4A7A, 1, 1, 1, 0, 0 }; flaeche_zeichnen(x, y, w, h, 24, &r); }
     knopf11(KN_OPT, x + 34 + 20 - 21, y + 54, S_TEXT_W);   /* NEU 1.4 (da_Chris86 25.11.2026): dasselbe Zeichen wie die Taste in der Fußleiste */
-    text(x + 34 + 40 + 20, y + 54 + 16, 3, 40, S_TEXT_W, T("Optionen", "Options"));
+    text(x + 34 + 40 + 20, y + 54 + 16, 3, 40, S_TEXT_W, T3("Optionen", "Options", "Параметры"));
     const char *un = az_s(o, "un");
     /* NEU 1.4 (da_Chris86 23.11.2026 16:36: "im Optionsmenü sind die Texte voll abgeschnitten"): ab 9 Einträgen (App: nach dem Nachschauen 9,
      * mit Deinstallieren 10) wurden die Zeilen einzeilig und der Zusatz rechts gekürzt. Jetzt: enger zusammen, Info-Karte flacher, jede Zeile
@@ -1679,27 +1679,27 @@ static void az_optionen(const cJSON *tv)   /* wie optionen11 */
     text(x + 32 + 24 + 34 + 22, iy + (eng ? 38 : 52), 3, 28, S_TEXT_W, "Info");
     text(x + 32 + 24 + 34 + 22, iy + (eng ? 68 : 86), 0, 24, S_TEXT2, az_s(o, "info"));
     if (un[0]) {
-        const char *bt = VERB(fa, T("Neues Update: ", "New update: "), un); int bw2 = textbreite(1, 24, bt) + 32, bx2 = x + w - 32 - 24 - bw2;
+        const char *bt = VERB(fa, T3("Neues Update: ", "New update: ", "Новое обновление: "), un); int bw2 = textbreite(1, 24, bt) + 32, bx2 = x + w - 32 - 24 - bw2;
         rund(bx2, iy + 18, bw2, 40, 20, S_GOLD); text(bx2 + 16, gl11(iy + 18, 40, 24), 1, 24, 0x241A05, bt);
     }
     if (un[0] && !voll) {
         lade_symbol(x + 32 + 24 + 2, iy + 112, 28, S_GOLD);
-        text_passend(x + 32 + 24 + 46, iy + 136, 0, 24, 20, S_TEXT2, VERB(fa, T("△ Update holen – kommt dorthin, wo PS5 Cleanup liegt: ", "△ Get update – goes where PS5 Cleanup is: "), az_s(o, "ortn")), w - 64 - 48 - 46);
+        text_passend(x + 32 + 24 + 46, iy + 136, 0, 24, 20, S_TEXT2, VERB(fa, T3("△ Update holen – kommt dorthin, wo PS5 Cleanup liegt: ", "△ Get update – goes where PS5 Cleanup is: ", "△ Загрузить обновление — в папку PS5 Cleanup: "), az_s(o, "ortn")), w - 64 - 48 - 46);
     }
     if (un[0] && voll) {
         int ux = x + 32 + 24, uy = iy + 120, uw = w - 64 - 48, uh = ih - 120 - 24;
         { flaeche f = { false, V1(0xFFFFFF, .05f), 0, 0, 0, 0, 0, 0 }; flaeche_zeichnen(ux, uy, uw, uh, 14, &f); }
         lade_symbol(ux + 20, uy + uh / 2 - 14, 28, S_GOLD);
-        text(ux + 20 + 28 + 18, uy + 40, 3, 28, S_TEXT_W, T("Update holen", "Get update"));
+        text(ux + 20 + 28 + 18, uy + 40, 3, 28, S_TEXT_W, T3("Update holen", "Get update", "Загрузить обновление"));
         text_passend(ux + 20 + 28 + 18, uy + 76, 0, 24, 20, S_TEXT2, az_s(o, "ort"), uw - 20 - 28 - 18 - 80);
         int kx = ux + uw - 20 - 52; flaeche k = { false, V1(0, 0), S_GOLD, 1, 1, 2, 0, 0 }; flaeche_zeichnen(kx, uy + uh / 2 - 21, 52, 42, 10, &k);
         symbol(SYM_KN_DREIECK, kx + 14, uy + uh / 2 - 12, 24, S_GOLD);
     }
     int kx = x + 32, cy = fy;
     /* NEU 1.4 (da_Chris86 25.11.2026: "das ist alles so blass"): hell und kräftig wie die Fußleiste */
-    knopf11(KN_X, kx, cy, S_TEXT_W); kx += 42 + 12; text(kx, gl11(cy - 22, 44, 24), 1, 24, S_TEXT_W, T("Öffnen", "Open")); kx += textbreite(1, 24, T("Öffnen", "Open")) + 32;
-    knopf11(KN_O, kx, cy, S_TEXT_W); kx += 42 + 12; text(kx, gl11(cy - 22, 44, 24), 1, 24, S_TEXT_W, T("Schließen", "Close")); kx += textbreite(1, 24, T("Schließen", "Close")) + 32;
-    if (un[0]) { knopf11(KN_DREIECK, kx, cy, S_TEXT_W); kx += 42 + 12; text(kx, gl11(cy - 22, 44, 24), 1, 24, S_TEXT_W, T("Update holen", "Get update")); }
+    knopf11(KN_X, kx, cy, S_TEXT_W); kx += 42 + 12; text(kx, gl11(cy - 22, 44, 24), 1, 24, S_TEXT_W, T3("Öffnen", "Open", "Открыть")); kx += textbreite(1, 24, T3("Öffnen", "Open", "Открыть")) + 32;
+    knopf11(KN_O, kx, cy, S_TEXT_W); kx += 42 + 12; text(kx, gl11(cy - 22, 44, 24), 1, 24, S_TEXT_W, T3("Schließen", "Close", "Закрыть")); kx += textbreite(1, 24, T3("Schließen", "Close", "Закрыть")) + 32;
+    if (un[0]) { knopf11(KN_DREIECK, kx, cy, S_TEXT_W); kx += 42 + 12; text(kx, gl11(cy - 22, 44, 24), 1, 24, S_TEXT_W, T3("Update holen", "Get update", "Загрузить обновление")); }
     if (az_b(tv, "upd_offen")) az_upd(az_o(tv, "upd"));
 }
 /* ------------------------------------------------------------------ noch nicht übertragene Seiten (bis S4) und keine Verbindung */
