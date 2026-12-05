@@ -44,7 +44,7 @@ const char *kern_ort_vorsatz(int ort)
 const char *kern_ort_name(int ort)
 {
     switch (ort) { case ORT_M2: return T("M.2-SSD", "M.2 SSD");
-                   case ORT_USB: return (T("erweiterter Speicher (USB-Festplatte)", "extended storage (USB drive)"));
+                   case ORT_USB: return (T3("erweiterter Speicher (USB-Festplatte)", "extended storage (USB drive)", "расширенное хранилище (USB-накопитель)"));
                    case ORT_STICK: return (T("USB-Laufwerk", "USB drive")); }
     return T("interne SSD", "internal SSD");
 }
@@ -365,7 +365,7 @@ static const char *npwr_basis(kern *k, const char *x)
     htreffer m = h_mt(A, x, "(?-i)^(NPWR\\d{5}_\\d{2})_[A-Za-z0-9]{1,16}$");
     return m.ok ? m.gr[1] : x;
 }
-static const char *npwr_kopie(kern *k, const char *x, const char *xb) { return strcmp(x, xb) ? VERB(A, T("  [Kopie: ", "  [copy: "), x, "]") : ""; }
+static const char *npwr_kopie(kern *k, const char *x, const char *xb) { return strcmp(x, xb) ? VERB(A, T3("  [Kopie: ", "  [copy: ", "  [копия: "), x, "]") : ""; }
 
 #define MEDIEN "\\.(jxr|jpe?g|png|mp4|webm|mov)$"
 static int zaehle_medien(kern *k, const char *p)
@@ -434,7 +434,7 @@ static const char *galerie_dat_name(kern *k, const char *id, const sliste *ordne
 /* GalerieName: erst die Kachel-Infos, sonst die Begleitdatei (.dat) einer Aufnahme */
 static const char *galerie_name(kern *k, const char *id, const sliste *ordner)
 {
-    if (h_like(id, "NPXS*")) return VERB(A, T("Systemmenü (", "System menu ("), id, ")");
+    if (h_like(id, "NPXS*")) return VERB(A, T3("Systemmenü (", "System menu (", "Системное меню ("), id, ")");
     /* NEU 1.0.8 (F4, da_Chris86s Bilder vom 04.11.2026): Aufnahmen, die während PS5 Cleanup lief, gehören zu dessen Startordner PSCL00002
      * (bis 1.0.7: "Aufnahmen von 20261104175554 (PSCL00002, Spiel nicht mehr auf der Konsole)") */
     if ((!strcmp(id, "PSCL00002") || !strcmp(id, "PSCL00001"))) return VERB(A, "PS5 Cleanup (", id, ")");
@@ -818,7 +818,7 @@ static void verknuepfungen_ermitteln(kern *k, const sliste *const *quellen, int 
 const char *kern_gesperrt_text(void) { return T("  [GESPERRT: Game Compressor arbeitet gerade daran]", "  [LOCKED: Game Compressor is working on it]"); }
 /* NEU 1.1 (Sicherheitsprüfung Punkt 7) */
 const char *kern_mehrfach_text(void) { return T("  [GESPERRT: gehört zu mehreren Spielen – nicht eindeutig]", "  [LOCKED: belongs to several games – not unique]"); }
-const char *kern_mehrfach_grund(void) { return T("Gesperrt – mehrere Kacheln zeigen auf diese Spieldatei. Welches Spiel gemeint ist, ist nicht eindeutig.", "Locked – several tiles point to this game file. It is not clear which game it belongs to."); }
+const char *kern_mehrfach_grund(void) { return T3("Gesperrt – mehrere Kacheln zeigen auf diese Spieldatei. Welches Spiel gemeint ist, ist nicht eindeutig.", "Locked – several tiles point to this game file. It is not clear which game it belongs to.", "Заблокировано — несколько плиток указывают на этот файл игры. Невозможно однозначно определить игру."); }
 /* NEU 1.0.6: bekannte Jailbreak-Einstiege. da_Chris86 29.10.2026: NUR die Einstiege, mit denen der Jailbreak gestartet wird
  * (keine Jailbreak-Tools wie etaHEN, Payload Manager, Autoloader-Ordner, ELF-Dateien - die bleiben wie bisher):
  *   YouTube (Y2JB: PPSA01650/1/2), Netflix ('N Hack: PPSA01614/5/6), Lua-Jailbreak (remote_lua_loader: 18 Artemis-Spiele),
@@ -850,18 +850,18 @@ static bool jb_pfad(const char *p) { return h_m(p, JB_MUSTER) || h_m(p, JB_ABBIL
 bool kern_jb_abbild(const char *p) { return h_m(p, JB_ABBILD); }   /* Codex-Prüfung 37: für den Nachkommenschutz beim Löschen */
 static bool ist_abbild(const char *p) { return h_m(p, "(?i)\\.(" ABBILD_ENDUNGEN ")$"); }
 bool kern_jb_einstieg(const char *id) { return h_m(id, "^(" JB_IDS ")$"); }
-const char *kern_jb_grund(void) { return T("Möglicher Jailbreak-Einstieg.", "Possible jailbreak entry."); }
+const char *kern_jb_grund(void) { return T3("Möglicher Jailbreak-Einstieg.", "Possible jailbreak entry.", "Возможная точка входа джейлбрейка."); }
 /* NEU 1.0.6: zu welchem Jailbreak ein Pfad gehört - NULL = zu keinem */
 const char *kern_jb_weg(const char *p)
 {
     if (!p) return NULL;
-    if (h_m(p, JB_BROWSER)) return T("WebKit-Jailbreak (Browser)", "WebKit jailbreak (browser)");
+    if (h_m(p, JB_BROWSER)) return T3("WebKit-Jailbreak (Browser)", "WebKit jailbreak (browser)", "Джейлбрейк WebKit (браузер)");
     if (h_m(p, JB_WKSTORE) || h_m(p, JB_WKSTORE_PROG)) return T("WK Store (PS-Store-Kachel)", "WK Store (PS Store tile)");   /* NEU 1.3 */
     if (h_m(p, JB_KENNUNG(JB_Y2JB))) return "Y2JB (YouTube)";
-    if (h_m(p, JB_KENNUNG(JB_NETFLIX))) return T("Netflix-Jailbreak", "Netflix jailbreak");
-    if (h_m(p, JB_KENNUNG(JB_LUA))) return T("Lua-Jailbreak", "Lua jailbreak");
-    if (h_m(p, JB_KENNUNG(JB_PS2))) return T("PS2-Spielstand-Jailbreak", "PS2 save jailbreak");
-    if (h_m(p, JB_KENNUNG(JB_YARPE))) return T("Ren'Py-Jailbreak (yarpe)", "Ren'Py jailbreak (yarpe)");
+    if (h_m(p, JB_KENNUNG(JB_NETFLIX))) return T3("Netflix-Jailbreak", "Netflix jailbreak", "Джейлбрейк Netflix");
+    if (h_m(p, JB_KENNUNG(JB_LUA))) return T3("Lua-Jailbreak", "Lua jailbreak", "Джейлбрейк Lua");
+    if (h_m(p, JB_KENNUNG(JB_PS2))) return T3("PS2-Spielstand-Jailbreak", "PS2 save jailbreak", "Джейлбрейк через сохранение PS2");
+    if (h_m(p, JB_KENNUNG(JB_YARPE))) return T3("Ren'Py-Jailbreak (yarpe)", "Ren'Py jailbreak (yarpe)", "Джейлбрейк Ren'Py (yarpe)");
     if (h_m(p, JB_KENNUNG(JB_WEBKIT))) return "WebKit-Autoloader";
     return NULL;
 }
@@ -988,7 +988,7 @@ const char *kern_jailbreak_erkannt(kern *k, arena *a, const char **warnung)
     /* NEU 1.0.8 (F7, da_Chris86s Bilder vom 04.11.2026): die Karte passt zur Liste - der Browserspeicher steht unter "Jailbreak", also auch
      * hier (als "möglich", sicher erkennen lässt es sich nicht); die Disc hat keinen Eintrag, darum "nichts zu löschen" */
     if (browser) sl_add(a, &namen, T("WebKit im Browser (möglich)", "WebKit in the browser (possible)"));
-    if (k->BD_DISC) sl_add(a, &namen, (T("Blu-ray-Disc im Laufwerk (nichts zu löschen)", "Blu-ray disc in the drive (nothing to delete)")));   /* NEU 1.0.6 */
+    if (k->BD_DISC) sl_add(a, &namen, (T3("Blu-ray-Disc im Laufwerk (nichts zu löschen)", "Blu-ray disc in the drive (nothing to delete)", "Диск Blu-ray в приводе (удалять нечего)")));   /* NEU 1.0.6 */
     *warnung = w;
     return namen.n > 0 ? sl_join(a, &namen, ", ") : NULL;
 }
@@ -1064,14 +1064,14 @@ static void merke_o(kern *k, const sliste *pfade, int kat, const char *text, mer
         if (betroffen && !o.gesperrt && nur_eigen && stick) {
             o.gesperrt = true;
             o.sperrtext = (T("  [PS5 Cleanup – Kopie auf dem USB-Laufwerk, bleibt]", "  [PS5 Cleanup – copy on the USB drive, stays]"));
-            o.sperrgrund = (T("Das ist eine Kopie von PS5 Cleanup auf einem USB-Laufwerk. Sie wird nie automatisch entfernt – bei Bedarf am PC löschen.", "This is a copy of PS5 Cleanup on a USB drive. It is never removed automatically – delete it on a PC if needed."));
+            o.sperrgrund = (T3("Das ist eine Kopie von PS5 Cleanup auf einem USB-Laufwerk. Sie wird nie automatisch entfernt – bei Bedarf am PC löschen.", "This is a copy of PS5 Cleanup on a USB drive. It is never removed automatically – delete it on a PC if needed.", "Это копия PS5 Cleanup на USB-накопителе. Она никогда не удаляется автоматически — при необходимости удалите её на ПК."));
         }
         if (betroffen && !o.gesperrt) {
             o.gesperrt = true;
             /* NEU 1.0.8 (F1): "wird entfernt" stimmt nur bei der vollständigen Bereinigung - nach einer Auswahl fragt PS5 Cleanup am Ende */
             o.sperrtext = nur_eigen ? ((T("  [PS5 Cleanup selbst – kommt erst ganz am Ende dran]", "  [PS5 Cleanup itself – only at the very end]")))
                                     : T("  [GESPERRT: nicht sicher prüfbar]", "  [LOCKED: cannot be checked safely]");
-            o.sperrgrund = nur_eigen ? selbst_grund() : T("Gesperrt – ließ sich nicht sicher prüfen (Lesefehler oder Ort von PS5 Cleanup unklar).", "Locked – could not be checked safely (read error or location of PS5 Cleanup unclear).");
+            o.sperrgrund = nur_eigen ? selbst_grund() : T3("Gesperrt – ließ sich nicht sicher prüfen (Lesefehler oder Ort von PS5 Cleanup unklar).", "Locked – could not be checked safely (read error or location of PS5 Cleanup unclear).", "Заблокировано — безопасная проверка невозможна (ошибка чтения или неизвестное расположение PS5 Cleanup).");
         }
     }
     for (int i = 0; i < pfade->n; i++) sl_add(A, &p, pfade->e[i]);
@@ -1104,7 +1104,7 @@ static void kachel_merken(kern *k, const char *id, const char *ordner)
     f->KachelId = id; f->KachelOrdner = ordner;
 }
 /* NEU 1.1: zuletzt gemerkten Eintrag sperren, wenn er zu einem Spiel auf einer gerade nicht erkannten M.2 gehören könnte */
-const char *kern_m2_unklar_grund(void) { return T("Gesperrt – die M.2-SSD wird gerade nicht erkannt. Dieser Eintrag kann zu einem Spiel auf der M.2 gehören. Erst die PS5 neu starten und neu nachschauen.", "Locked – the M.2 SSD is not detected right now. This entry may belong to a game on the M.2. Restart the PS5 first and scan again."); }
+const char *kern_m2_unklar_grund(void) { return T3("Gesperrt – die M.2-SSD wird gerade nicht erkannt. Dieser Eintrag kann zu einem Spiel auf der M.2 gehören. Erst die PS5 neu starten und neu nachschauen.", "Locked – the M.2 SSD is not detected right now. This entry may belong to a game on the M.2. Restart the PS5 first and scan again.", "Заблокировано — SSD M.2 сейчас не обнаружен. Этот элемент может относиться к игре на M.2. Перезапустите PS5 и повторите сканирование."); }
 static void merke_teil(kern *k, const sliste *pfade, int kat, const char *text, const char *gruppe, const char *teil)
 {
     MERKE(k, pfade, kat, text, 0);
@@ -7407,14 +7407,14 @@ static void suche_funde_innen(kern *k)
                 if (kern_jb_einstieg(x) && !sl_enthaelt(&k->JB_QUELLEN, q)) sl_add(A, &k->JB_QUELLEN, q);
                 if (schon) { if (alt) alt->Mehrfach = true; qi->Mehrfach = true; }
                 mt_setze(A, &k->QuelleInfo, q, qi);
-                MERKE(k, &p, 1, VERB(A, t, " (", x, ")", T(" - ShadowMount-Spiel", " - ShadowMount game"), strcmp(ort, "intern") == 0 ? T(" auf der internen SSD", " on the internal SSD") : ""),
+                MERKE(k, &p, 1, VERB(A, t, " (", x, ")", T(" - ShadowMount-Spiel", " - ShadowMount game"), strcmp(ort, "intern") == 0 ? T3(" auf der internen SSD", " on the internal SSD", " на внутреннем SSD") : ""),
                       .quelle = q, .gesperrt = g, .kachel = true);
             }
             /* da_Chris86 27.10.2026 19:38: Die Kachel (interne SSD) bleibt immer löschbar - "nur Kachel", nie die Spieldatei.
              * Gesperrt wird nur, was eine nicht erreichbare oder nicht sicher zugeordnete SPIELDATEI betrifft. */
             else if (ort[0] && kand) {                /* NEU 27.10.2026: vermutlich verschoben - Kachel: nur Kachel; vermutete Datei: gesperrt */
-                MERKE(k, &p, 1, VERB(A, t, " (", x, ")", T(" - ShadowMount: Spiel vermutlich verschoben nach ", " - ShadowMount: game probably moved to "), kand,
-                                     T(", nur die Kachel wird gelöscht", ", only the tile is deleted")), .kachel = true);
+                MERKE(k, &p, 1, VERB(A, t, " (", x, ")", T3(" - ShadowMount: Spiel vermutlich verschoben nach ", " - ShadowMount: game probably moved to ", " — ShadowMount: игра, вероятно, перемещена в "), kand,
+                                     T3(", nur die Kachel wird gelöscht", ", only the tile is deleted", ", удаляется только плитка")), .kachel = true);
                 for (int c = 0; c < kands.n; c++) {      /* alle Kandidaten sperren (Codex-Prüfung 14) */
                     qinfo *alt = mt_hole(&k->QuelleInfo, kands.e[c]);
                     if (kern_jb_einstieg(x) && !sl_enthaelt(&k->JB_QUELLEN, kands.e[c])) sl_add(A, &k->JB_QUELLEN, kands.e[c]);
@@ -7429,17 +7429,17 @@ static void suche_funde_innen(kern *k)
                 const char *wurzel = NULL;
                 if (strcmp(ort, "M.2") != 0) { htreffer w = h_mt(A, q, "^(/mnt/[^/]+)/"); if (w.ok) wurzel = w.gr[1]; }
                 if (wurzel && !s_existiert(k->S, wurzel))
-                    MERKE(k, &p, 1, VERB(A, t, " (", x, ") - ShadowMount: ", T("Datenträger mit dem Spiel nicht gefunden (", "drive with the game not found ("), q, ")", T(", nur die Kachel wird gelöscht", ", only the tile is deleted")), .kachel = true);
+                    MERKE(k, &p, 1, VERB(A, t, " (", x, ") - ShadowMount: ", T3("Datenträger mit dem Spiel nicht gefunden (", "drive with the game not found (", "накопитель с игрой не найден ("), q, ")", T3(", nur die Kachel wird gelöscht", ", only the tile is deleted", ", удаляется только плитка")), .kachel = true);
                 else if (gesperrt.n > 0)   /* NEU 1.0.10: nicht überall nachsehbar - nicht "tot"; die Kachel bleibt löschbar (nur Kachel), die Datei unberührt */
-                    MERKE(k, &p, 1, VERB(A, t, " (", x, ")", T(" - ShadowMount: Spieldatei nicht gefunden, aber nicht jeder Ordner ließ sich ansehen (gesperrt: ", " - ShadowMount: game file not found, but not every folder could be checked (locked: "),
-                                         sl_join(A, &gesperrt, ", "), T(") – es liegt vielleicht dort, nur die Kachel wird gelöscht", ") – it may be there, only the tile is deleted")), .kachel = true);
+                    MERKE(k, &p, 1, VERB(A, t, " (", x, ")", T3(" - ShadowMount: Spieldatei nicht gefunden, aber nicht jeder Ordner ließ sich ansehen (gesperrt: ", " - ShadowMount: game file not found, but not every folder could be checked (locked: ", " — ShadowMount: файл игры не найден, но не все папки удалось проверить (заблокированы: "),
+                                         sl_join(A, &gesperrt, ", "), T3(") – es liegt vielleicht dort, nur die Kachel wird gelöscht", ") – it may be there, only the tile is deleted", ") — возможно, файл находится там, удаляется только плитка")), .kachel = true);
                 else if (strcmp(ort, "M.2") == 0 && k->M2_UNKLAR)   /* M.2 nicht erkannt: Spiel nicht erreichbar - die Kachel bleibt löschbar (nur Kachel) */
-                    MERKE(k, &p, 1, VERB(A, t, " (", x, ")", T(" - ShadowMount: M.2 nicht erkannt, Spiel gerade nicht erreichbar", " - ShadowMount: M.2 not detected, game not reachable right now")), .kachel = true);
+                    MERKE(k, &p, 1, VERB(A, t, " (", x, ")", T3(" - ShadowMount: M.2 nicht erkannt, Spiel gerade nicht erreichbar", " - ShadowMount: M.2 not detected, game not reachable right now", " — ShadowMount: M.2 не обнаружен, игра сейчас недоступна")), .kachel = true);
                 else
-                MERKE(k, &p, 1, VERB(A, t, " (", x, ")", T(" - ShadowMount: Spiel nicht mehr da, tote Kachel", " - ShadowMount: game gone, dead tile")), .kachel = true, .smTipp = true);
+                MERKE(k, &p, 1, VERB(A, t, " (", x, ")", T3(" - ShadowMount: Spiel nicht mehr da, tote Kachel", " - ShadowMount: game gone, dead tile", " — ShadowMount: игра отсутствует, нерабочая плитка")), .kachel = true, .smTipp = true);
             }
             else {
-                const char *wo = q[0] == 0 ? T("Speicherort unbekannt", "location unknown") : VERB(A, T("Spiel liegt auf ", "game is at "), q);
+                const char *wo = q[0] == 0 ? T3("Speicherort unbekannt", "location unknown", "расположение неизвестно") : VERB(A, T3("Spiel liegt auf ", "game is at ", "игра находится в "), q);
                 /* NEU 27.10.2026 (Codex-Prüfung 11): Spiel auf einem Wechseldatenträger, der gerade fehlt -> Text sagt das; die Kachel bleibt löschbar (nur Kachel) */
                 volatile bool q_fehlt = false;   /* NEU 1.0.10: ein gesperrter Ordner bricht die Suche nicht ab (siehe sm_neue_orte) */
                 if (q[0] == '/' && h_like(q, "/mnt/*")) {
@@ -7447,8 +7447,8 @@ static void suche_funde_innen(kern *k)
                     FANGE { if (ausn_art == AUSN_ABBRUCH) WEITERWERFEN(); q_fehlt = false; } ENDE_VERSUCHE;
                 }
                 if (q_fehlt)
-                    wo = VERB(A, T("Datenträger mit dem Spiel nicht gefunden (", "drive with the game not found ("), q, ")");
-                MERKE(k, &p, 1, VERB(A, t, " (", x, ") - ShadowMount: ", wo, T(", nur die Kachel wird gelöscht", ", only the tile is deleted")), .kachel = true);
+                    wo = VERB(A, T3("Datenträger mit dem Spiel nicht gefunden (", "drive with the game not found (", "накопитель с игрой не найден ("), q, ")");
+                MERKE(k, &p, 1, VERB(A, t, " (", x, ") - ShadowMount: ", wo, T3(", nur die Kachel wird gelöscht", ", only the tile is deleted", ", удаляется только плитка")), .kachel = true);
             }
             if (!zwilling) kachel_merken(k, x, VERB(A, "/user/app/", x));   /* NEU 1.0.6: ShadowMount-Kachel (jeder Fall oben merkt genau einen Eintrag) */
         }
@@ -8186,8 +8186,8 @@ static void suche_funde_innen(kern *k)
             f->Ort = neu;
             if (alt == ORT_STICK && neu != ORT_STICK) f->NurEinzeln = false;
         }
-        f->Text = f->TextBasis = VERB(A, f->Text, mehrfach ? T(" - die Spieldatei gehört zu mehreren Kacheln, nur die Kachel wird gelöscht", " - the game file belongs to several tiles, only the tile is deleted")
-                                                       : T(" - die Spieldatei liegt hinter einer Verknüpfung, nur die Kachel wird gelöscht", " - the game file is behind a symlink, only the tile is deleted"));
+        f->Text = f->TextBasis = VERB(A, f->Text, mehrfach ? T3(" - die Spieldatei gehört zu mehreren Kacheln, nur die Kachel wird gelöscht", " - the game file belongs to several tiles, only the tile is deleted", " — файл игры относится к нескольким плиткам, удаляется только плитка")
+                                                       : T3(" - die Spieldatei liegt hinter einer Verknüpfung, nur die Kachel wird gelöscht", " - the game file is behind a symlink, only the tile is deleted", " — файл игры находится за символической ссылкой, удаляется только плитка"));
     }
     pliste jbNeu = {0};
     for (int i = 0; i < k->bau.n; i++) {
