@@ -870,21 +870,21 @@ static void az_best_tippen(const cJSON *tv, const cJSON *x, int rx, int rw, int 
     if (ff) fokus11(rx, fy, rw, fh, 18, 2);
     else { flaeche f = F_FELD11(); if (passt) { f.rand = S_GRUEN; f.rand_oben = f.rand_unten = .8f; } else if (getippt) { f.rand = S_GOLD; f.rand_oben = f.rand_unten = .8f; } flaeche_zeichnen(rx, fy, rw, fh, 18, &f); }
     {
-        const char *kt = az_b(x, "tast") ? T("Tastatur ist offen ...", "Keyboard is open ...") : T("✕ = Tastatur öffnen", "✕ = open keyboard");
+        const char *kt = az_b(x, "tast") ? T3("Tastatur ist offen ...", "Keyboard is open ...", "Клавиатура открыта ...") : T3("✕ = Tastatur öffnen", "✕ = open keyboard", "✕ = открыть клавиатуру");
         text(rx + 28, fy + 36, 0, 24, ff ? S_TEXT2 : S_GRAU2, kt);
         if (getippt) text_passend(rx + 28, fy + 78, 1, 30, 24, passt ? S_GRUEN : S_GOLD, ein, rw - 56 - 40);
         else text(rx + 28, fy + 78, 1, 30, S_GRAU, VERB(fa, T("", "Type "), wort, T(" eintippen", "")));
         if (passt) symbol(SYM_HAKEN, rx + rw - 28 - 30, fy + fh / 2 - 15, 30, S_GRUEN);
     }
     zurueck_knopf11(rx, kyb, zw, kh, fz);
-    halte_karte11(rx + zw + 16, kyb, rw - zw - 16, kh, fl, passt, T("Löschen", "Delete"),
-                  passt ? T("jetzt mit ✕ – löscht alles hier Gezeigte", "now with ✕ – deletes everything shown here") : VERB(fa, T("erst ", "type "), wort, T(" eintippen", " first")), 0.f);
+    halte_karte11(rx + zw + 16, kyb, rw - zw - 16, kh, fl, passt, T3("Löschen", "Delete", "Удалить"),
+                  passt ? T3("jetzt mit ✕ – löscht alles hier Gezeigte", "now with ✕ – deletes everything shown here", "нажмите ✕ — всё показанное будет удалено") : VERB(fa, T("erst ", "type "), wort, T(" eintippen", " first")), 0.f);
     const char *unten = getippt && !passt ? VERB(fa, T("Das ist nicht ", "That is not "), wort, T(" – bitte genau so eintippen, in Großbuchstaben.", " – please type it exactly like this, in capital letters."))
-                      : passt ? T("Bis jetzt wurde nichts gelöscht. ✕ auf „Löschen“ löscht alles Gezeigte endgültig.", "Nothing has been deleted yet. ✕ on 'Delete' deletes everything shown for good.")
+                      : passt ? T3("Bis jetzt wurde nichts gelöscht. ✕ auf „Löschen“ löscht alles Gezeigte endgültig.", "Nothing has been deleted yet. ✕ on 'Delete' deletes everything shown for good.", "Пока ничего не удалено. Нажатие ✕ на кнопке «Удалить» необратимо удалит всё показанное.")
                       : VERB(fa, T("Bis jetzt wurde nichts gelöscht. ", "Nothing has been deleted yet. Type "), wort, T(" eintippen, dann „Löschen“.", ", then 'Delete'."));
     text_passend(rx + 4, fy - 14, 0, 24, 20, getippt && !passt ? S_GOLD : S_GRAU, unten, rw - 8);
-    fussknopf kn[3] = { { KN_X, ff ? T("Tastatur öffnen", "Open keyboard") : fl ? T("Löschen", "Delete") : T("Zurück zur Auswahl", "Back to selection"), false },
-                        { KN_O, T("Zurück zur Auswahl", "Back to selection"), false }, { KN_LINKSRECHTS, T("wechseln", "switch"), false } };
+    fussknopf kn[3] = { { KN_X, ff ? T3("Tastatur öffnen", "Open keyboard", "Открыть клавиатуру") : fl ? T3("Löschen", "Delete", "Удалить") : T3("Zurück zur Auswahl", "Back to selection", "Вернуться к выбору"), false },
+                        { KN_O, T3("Zurück zur Auswahl", "Back to selection", "Вернуться к выбору"), false }, { KN_LINKSRECHTS, T3("wechseln", "switch", "переключить"), false } };
     hinweis_ueber = fy - 50;
     fuss11(kn, 3, NULL);
 }
@@ -925,7 +925,7 @@ static void az_schirm_best(const cJSON *tv)   /* wie schirm_bestaetigen */
         gy1 -= hinh + 20;
         hinweise_box(lx + 32 + 4, unten - 32 - hinh, hb - 12, hinh, hw, nh);
     }
-    if (ng == 0) text(lx + 32, gy0 + 40, 0, 24, S_GRAU2, T("Nichts ausgewählt.", "Nothing selected."));
+    if (ng == 0) text(lx + 32, gy0 + 40, 0, 24, S_GRAU2, T3("Nichts ausgewählt.", "Nothing selected.", "Ничего не выбрано."));
     else if (mindest > gy1 - gy0) {   /* Kurzform: je Gruppe eine Zeile mit Anzahl */
         int kz = 56, kg = 10, yy = gy0;
         if (ng * kz + (ng - 1) * kg > gy1 - gy0) { kz = (gy1 - gy0 - (ng - 1) * kg) / ng; if (kz < 40) kz = 40; }
@@ -966,7 +966,7 @@ static void az_schirm_best(const cJSON *tv)   /* wie schirm_bestaetigen */
                 text_rechts(lx + lw - 32 - 24, ry2 + zh / 2 + 10, 1, 26, S_TEXT_W, gr);
                 ry2 += zh + zg;
             }
-            if (z < gn[i]) text(lx + 32 + 24, ry2 + 22 - (z ? zg : 0), 0, 24, S_GRAU, a_fmt(fa, T("und %d weitere", "and %d more"), gn[i] - z));
+            if (z < gn[i]) text(lx + 32 + 24, ry2 + 22 - (z ? zg : 0), 0, 24, S_GRAU, a_fmt(fa, T3("und %d weitere", "and %d more", "и ещё %d"), gn[i] - z));
             yy += gh + 16;
         }
     }
@@ -979,8 +979,8 @@ static void az_schirm_best(const cJSON *tv)   /* wie schirm_bestaetigen */
     }
     if (tippen) { az_best_tippen(tv, x, rx, rw, kyb, kh); return; }
     float anteil = az_x_seit ? (float)(SDL_GetTicks() - az_x_seit) / (float)HALTEN_MS : 0.f; if (anteil > 1.f) anteil = 1.f;
-    halte_karte_entwurf(rx, kyb, rw, kh, anteil, false, T("2 Sekunden gedrückt halten", "Hold for 2 seconds"), T("zum Löschen – loslassen bricht ab", "to delete – releasing cancels"));
-    fussknopf kn[2] = { { KN_X, T("Halten: Löschen", "Hold: Delete"), false }, { KN_O, T("Zurück zur Auswahl", "Back to selection"), false } };
+    halte_karte_entwurf(rx, kyb, rw, kh, anteil, false, T3("2 Sekunden gedrückt halten", "Hold for 2 seconds", "Удерживайте 2 секунды"), T3("zum Löschen – loslassen bricht ab", "to delete – releasing cancels", "для удаления — отпустите для отмены"));
+    fussknopf kn[2] = { { KN_X, T3("Halten: Löschen", "Hold: Delete", "Удерживать: удалить"), false }, { KN_O, T3("Zurück zur Auswahl", "Back to selection", "Вернуться к выбору"), false } };
     hinweis_ueber = kyb - 16;
     fuss11(kn, 2, NULL);
 }
@@ -991,7 +991,7 @@ static void az_schirm_frage(const cJSON *tv)
     hintergrund11();
     bool such = az_b(tv, "such");
     bool dein = az_b(q, "deinst");   /* NEU 1.4 */
-    if (!such) seite11_titel = dein ? T("Deinstallieren", "Uninstall") : T("Rückfrage", "Question");
+    if (!such) seite11_titel = dein ? T3("Deinstallieren", "Uninstall", "Удалить приложение") : T3("Rückfrage", "Question", "Подтверждение");
     kopf_neu11(dein ? 0 : such ? 1 : 3, NULL);
     const char *titel = az_s(q, "titel"), *txt = az_s(q, "text"), *si = az_s(q, "sicher"), *ge = az_s(q, "gef");   /* Fehler-Titel schon umgestellt (fd_zustand_json) */
     bool fehler = az_ist(az_s(q, "art"), "fehler");
@@ -1036,12 +1036,12 @@ static void az_schirm_frage(const cJSON *tv)
     fussknopf kn[5]; int nk = 0;
     if (fehler) kn[nk++] = (fussknopf){ KN_X, "OK", false };
     else {
-        kn[nk++] = (fussknopf){ KN_LINKSRECHTS, T("Knopf wählen", "Choose button"), false };
-        kn[nk++] = (fussknopf){ KN_X, T("drücken", "Press"), false };
-        kn[nk++] = (fussknopf){ KN_O, si[0] ? kuerzen_still(1, 22, si, 360) : T("Abbrechen", "Cancel"), false };   /* 1.4: statt "sicherer Knopf" der Name des Knopfs */
+        kn[nk++] = (fussknopf){ KN_LINKSRECHTS, T3("Knopf wählen", "Choose button", "Выбрать кнопку"), false };
+        kn[nk++] = (fussknopf){ KN_X, T3("drücken", "Press", "Нажать"), false };
+        kn[nk++] = (fussknopf){ KN_O, si[0] ? kuerzen_still(1, 22, si, 360) : T3("Abbrechen", "Cancel", "Отмена"), false };   /* 1.4: statt "sicherer Knopf" der Name des Knopfs */
     }
-    if (mehr) kn[nk++] = (fussknopf){ KN_HOCHRUNTER, T("weiterlesen", "Read more"), false };
-    kn[nk++] = (fussknopf){ KN_OPT, T("Protokoll", "Log"), true };
+    if (mehr) kn[nk++] = (fussknopf){ KN_HOCHRUNTER, T3("weiterlesen", "Read more", "Читать далее"), false };
+    kn[nk++] = (fussknopf){ KN_OPT, T3("Protokoll", "Log", "Журнал"), true };
     hinweis_ueber = byy - 16;
     fuss11(kn, nk, NULL);
 }
@@ -1055,15 +1055,15 @@ static void az_schirm_arbeit(const cJSON *tv)   /* wie schirm_arbeit */
     const char *st = az_s(x, "st"); double p = az_d(x, "p", 0); bool unb = az_b(x, "unb");
     if (!unb && st[0]) p = weich(0, p < 0 ? 0 : p > 100 ? 100 : p);   /* NEU 1.4: weich nachlaufen wie die ELF */
     int bw = BREITE - 2 * RAND_X, y = 280;
-    const char *titel = ab ? T("Wird abgebrochen …", "Cancelling …") : nl ? T("Schaue nach, was übrig ist …", "Checking what is left …") : suchen ? T("Schaue nach …", "Scanning …")
-                      : txt_beginnt(st, T("Zähle", "Only counting")) ? T("Zähle die Größe …", "Counting the size …") : T("Einen Moment …", "One moment …");
+    const char *titel = ab ? T3("Wird abgebrochen …", "Cancelling …", "Отмена …") : nl ? T3("Schaue nach, was übrig ist …", "Checking what is left …", "Проверка оставшихся данных …") : suchen ? T3("Schaue nach …", "Scanning …", "Сканирование …")
+                      : txt_beginnt(st, T("Zähle", "Only counting")) ? T3("Zähle die Größe …", "Counting the size …", "Подсчёт размера …") : T3("Einen Moment …", "One moment …", "Подождите …");
     text(RAND_X, y, 1, 48, N_TEXT, titel);
     int sek = az_arbeit_seit ? (int)((SDL_GetTicks() - az_arbeit_seit) / 1000) : 0;
-    text_rechts(BREITE - RAND_X, y - 44, 0, 24, N_GRAU2, T("Läuft seit", "Running for"));
+    text_rechts(BREITE - RAND_X, y - 44, 0, 24, N_GRAU2, T3("Läuft seit", "Running for", "Время работы"));
     text_rechts(BREITE - RAND_X, y, 1, 40, N_TEXT, a_fmt(fa, "%d:%02d", sek / 60, sek % 60));
     int ry = y + 64, pz = (int)(p + .5); if (pz < 0) pz = 0; if (pz > 100) pz = 100;
     bool mit_pz = !unb && pz > 0 && st[0];
-    text_passend(RAND_X, ry, 1, 28, 22, N_TEXT2, st[0] ? st : T("Wird vorbereitet …", "Preparing …"), bw - (mit_pz ? 120 : 0));
+    text_passend(RAND_X, ry, 1, 28, 22, N_TEXT2, st[0] ? st : T3("Wird vorbereitet …", "Preparing …", "Подготовка …"), bw - (mit_pz ? 120 : 0));
     if (mit_pz) text_rechts(BREITE - RAND_X, ry, 1, 28, N_GRAU, a_fmt(fa, "%d %%", pz));
     int by = ry + 14;
     rund(RAND_X, by, bw, 16, 8, 0x1B2638);
@@ -1072,7 +1072,7 @@ static void az_schirm_arbeit(const cJSON *tv)   /* wie schirm_arbeit */
     int ly = by + 16 + 32, kh = 440, pad = 32, tb = bw - 2 * pad - 28;
     karte_rund(RAND_X, ly, bw, kh, 22, 1, N_RAND, N_KARTE);
     symbol(SYM_DOKUMENT, RAND_X + pad, ly + 26, 24, N_GRAU2);
-    text(RAND_X + pad + 36, ly + 48, 1, 24, N_GRAU, T("Protokoll – die letzten Zeilen", "Log – the latest lines"));
+    text(RAND_X + pad + 36, ly + 48, 1, 24, N_GRAU, T3("Protokoll – die letzten Zeilen", "Log – the latest lines", "Журнал — последние строки"));
     int max = (kh - 92 - 16) / 36, n = 0;
     const char **zl = a_hole(fa, sizeof(char *) * (size_t)max); int *zx = a_hole(fa, sizeof(int) * (size_t)max);
     const cJSON *lg = az_o(x, "log");
@@ -1083,14 +1083,14 @@ static void az_schirm_arbeit(const cJSON *tv)   /* wie schirm_arbeit */
         for (int j = z.n - 1; j >= 0 && n < max; j--) { memmove(zl + 1, zl, sizeof(char *) * (size_t)n); memmove(zx + 1, zx, sizeof(int) * (size_t)n); zl[0] = z.z[j]; zx[0] = ein ? 28 : 0; n++; }
     }
     for (int i = 0; i < n; i++) text(RAND_X + pad + zx[i], ly + 92 + 24 + i * 36, 0, 24, i == n - 1 ? N_TEXT : N_TEXT2, zl[i]);
-    if (!n) text(RAND_X + pad, ly + 92 + 24, 0, 24, N_GRAU2, T("Noch keine Zeilen.", "No lines yet."));
+    if (!n) text(RAND_X + pad, ly + 92 + 24, 0, 24, N_GRAU2, T3("Noch keine Zeilen.", "No lines yet.", "Пока нет записей."));
     int iy = ly + kh + 24 + 26;
     symbol(SYM_SCHLOSS, RAND_X, iy - 20, 24, N_GRAU2);
-    text(RAND_X + 36, iy, 0, 24, N_GRAU, nl ? T("Das Löschen ist fertig – jetzt wird nur noch nachgeschaut.", "Deleting is done – now it only checks what is left.") : suchen ? T("Nur lesen – es wird nichts verändert.", "Read only – nothing is changed.")
-                                    : T("Es wird noch nichts gelöscht – vorher kommt immer die Abschlussfrage.", "Nothing is deleted yet – the final question always comes first."));
+    text(RAND_X + 36, iy, 0, 24, N_GRAU, nl ? T3("Das Löschen ist fertig – jetzt wird nur noch nachgeschaut.", "Deleting is done – now it only checks what is left.", "Удаление завершено — проверяются оставшиеся данные.") : suchen ? T3("Nur lesen – es wird nichts verändert.", "Read only – nothing is changed.", "Только чтение — без изменений.")
+                                    : T3("Es wird noch nichts gelöscht – vorher kommt immer die Abschlussfrage.", "Nothing is deleted yet – the final question always comes first.", "Пока ничего не удаляется — сначала будет окончательное подтверждение."));
     fussknopf kn[2]; int nk = 0;
-    if (az_b(x, "abbr") && !ab) kn[nk++] = (fussknopf){ KN_O, T("Abbrechen (es wird nichts gelöscht)", "Cancel (nothing is deleted)"), false };
-    kn[nk++] = (fussknopf){ KN_OPT, T("Protokoll", "Log"), true };
+    if (az_b(x, "abbr") && !ab) kn[nk++] = (fussknopf){ KN_O, T3("Abbrechen (es wird nichts gelöscht)", "Cancel (nothing is deleted)", "Отмена (ничего не удаляется)"), false };
+    kn[nk++] = (fussknopf){ KN_OPT, T3("Protokoll", "Log", "Журнал"), true };
     fuss11(kn, nk, NULL);
 }
 static void az_schirm_loeschen(const cJSON *tv)   /* wie schirm_loeschen */
@@ -1286,11 +1286,11 @@ static void az_schirm_komplett(const cJSON *tv)
 {
     const cJSON *x = az_o(tv, "kb");
     hintergrund11();
-    seite11_titel = T("Alles bereinigen", "Clean up everything");
+    seite11_titel = T3("Alles bereinigen", "Clean up everything", "Очистить всё");
     kopf_neu11(3, NULL);
     int y0 = R11_O + 50 + 20, unten = FUSS11_Y - 20, lw = (BREITE - 2 * R11_X - 24) / 2, lx = R11_X, rx = lx + lw + 24, rw = BREITE - R11_X - rx;
     karte11(lx, y0, lw, unten - y0, 20);
-    text_passend(lx + 32, y0 + 32 + 40, 3, 44, 30, S_TEXT_W, T("Wo soll bereinigt werden?", "Where should it clean up?"), lw - 64);
+    text_passend(lx + 32, y0 + 32 + 40, 3, 44, 30, S_TEXT_W, T3("Wo soll bereinigt werden?", "Where should it clean up?", "Где выполнить очистку?"), lw - 64);
     {
         zeilen z = umbrechen(0, 26, T("Alles Löschbare auf den gewählten Laufwerken – auch Spiele, Spielstände, Trophäen, Bilder und Videos.",
                                       "Everything deletable on the chosen drives – including games, saves, trophies, pictures and videos."), lw - 64);
@@ -1319,7 +1319,7 @@ static void az_schirm_komplett(const cJSON *tv)
     int y = y0;
     {
         int h = 200; karte11(rx, y, rw, h, 20);
-        text_gesperrt(rx + 32, y + 32 + 22, 1, 24, S_GRAU2, T("DAS WIRD FREI", "THIS WILL BE FREED"), .14f);
+        text_gesperrt(rx + 32, y + 32 + 22, 1, 24, S_GRAU2, T3("DAS WIRD FREI", "THIS WILL BE FREED", "БУДЕТ ОСВОБОЖДЕНО"), .14f);
         text_passend(rx + 32, y + 32 + 22 + 80, 3, 72, 48, S_TEXT_W, az_s(x, "frei"), rw - 64);
         text_passend(rx + 32, y + h - 28, 0, 26, 22, S_TEXT2, az_s(x, "wo"), rw - 64);
         y += h + 24;
@@ -1329,7 +1329,7 @@ static void az_schirm_komplett(const cJSON *tv)
         int h = 24 + 44 + 12 + z.n * 38 + 20;
         gruen11(rx, y, rw, h, 20);
         { int scx = rx + 28 + 22, scy = y + 24 + 22; kreis(scx, scy, 26, farbmisch(S_GRUEN, S_HG, .22f)); ring(scx, scy, 25, 2, S_GRUEN); symbol(SYM_SCHILD_HAKEN, scx - 16, scy - 16, 32, S_GRUEN); }   /* 1.4 (PS5-Test 25.11.2026: Schild zu blass) */
-        text(rx + 28 + 44 + 16, gl11(y + 24, 44, 32), 3, 32, S_TEXT_W, T("Bleibt unangetastet", "Stays untouched"));
+        text(rx + 28 + 44 + 16, gl11(y + 24, 44, 32), 3, 32, S_TEXT_W, T3("Bleibt unangetastet", "Stays untouched", "Останется без изменений"));
         for (int i = 0; i < z.n; i++) text(rx + 28, y + 24 + 44 + 12 + 27 + i * 38, 0, 26, S_TEXT_W, z.z[i]);
         y += h + 24;
     }
@@ -1341,14 +1341,14 @@ static void az_schirm_komplett(const cJSON *tv)
     {
         const char *ein = az_s(x, "eingabe"); bool getippt = ein[0] != 0;
         int kh = 112, ky = unten - kh;
-        const char *t1 = passt ? T("Bereit: △ drücken zum Bereinigen", "Ready: press △ to clean up") : getippt ? VERB(fa, T("Das ist nicht ", "That is not "), T("LÖSCHEN", "DELETE")) : T("LÖSCHEN eintippen", "Type DELETE");
-        const char *t2 = passt ? T("eingetippt: ", "typed: ") : T("△ öffnet die Tastatur – erst dann wird bereinigt", "△ opens the keyboard – only then it cleans up");
+        const char *t1 = passt ? T3("Bereit: △ drücken zum Bereinigen", "Ready: press △ to clean up", "Готово: нажмите △ для очистки") : getippt ? VERB(fa, T("Das ist nicht ", "That is not "), T("LÖSCHEN", "DELETE")) : T3("LÖSCHEN eintippen", "Type DELETE", "Введите DELETE");
+        const char *t2 = passt ? T3("eingetippt: ", "typed: ", "введено: ") : T3("△ öffnet die Tastatur – erst dann wird bereinigt", "△ opens the keyboard – only then it cleans up", "△ открывает клавиатуру — только затем начнётся очистка");
         if (passt) t2 = VERB(fa, t2, ein);
         if (tastatur_offen) t2 = T3("Tastatur ist offen …", "Keyboard is open …", "Клавиатура открыта …");   /* die Tastatur öffnet die TV-App selbst */
         halte_karte_entwurf(rx, ky, rw, kh, passt ? 1.f : 0.f, true, t1, t2);
     }
-    fussknopf kn[3] = { { KN_X, T("Laufwerk an/aus", "Drive on/off"), false }, { KN_DREIECK, passt ? T("Bereinigen", "Clean up") : T("LÖSCHEN eintippen", "Type DELETE"), false },
-                        { KN_O, T("Zurück", "Back"), false } };
+    fussknopf kn[3] = { { KN_X, T3("Laufwerk an/aus", "Drive on/off", "Выбрать накопитель"), false }, { KN_DREIECK, passt ? T3("Bereinigen", "Clean up", "Очистить") : T3("LÖSCHEN eintippen", "Type DELETE", "Введите DELETE"), false },
+                        { KN_O, T3("Zurück", "Back", "Назад"), false } };
     hinweis_ueber = unten - 112 - 16;
     fuss11(kn, 3, NULL);
 }
@@ -1813,7 +1813,7 @@ static void az_zeichnen_innen(void)
             return;
         }
         if (!az_war_da && az_selbststart == AZ_SS_KEIN_LADER) {
-            az_schirm_platzhalter(T("PS5 Cleanup nicht gestartet", "PS5 Cleanup not started"), T("Der ELF-Loader des Jailbreaks (Port 9021) antwortet nicht. Bitte die ELF selbst starten – danach geht es hier von selbst weiter. ○ schließt die App.", "The jailbreak's ELF loader (port 9021) does not answer. Please start the ELF yourself – the app then continues by itself. ○ closes the app."));
+            az_schirm_platzhalter(T3("PS5 Cleanup nicht gestartet", "PS5 Cleanup not started", "PS5 Cleanup не запущен"), T3("Der ELF-Loader des Jailbreaks (Port 9021) antwortet nicht. Bitte die ELF selbst starten – danach geht es hier von selbst weiter. ○ schließt die App.", "The jailbreak's ELF loader (port 9021) does not answer. Please start the ELF yourself – the app then continues by itself. ○ closes the app.", "Загрузчик ELF джейлбрейка (порт 9021) не отвечает. Запустите ELF вручную — приложение продолжит работу автоматически. ○ закрывает приложение."));
             return;
         }
 #endif
@@ -1821,11 +1821,11 @@ static void az_zeichnen_innen(void)
         else if (az_weg_seit && !az_war_da) {   /* NEU 1.4 (da_Chris86 23.11.2026 17:11): ohne geladene ELF klar sagen, was fehlt - statt "antwortet nicht" */
 #ifdef PS5_APP
             if (az_ss_info[0]) {   /* NEU 1.4-2.0: warum der Selbststart nicht geklappt hat - klein dazu */
-                char z[400]; snprintf(z, sizeof z, "[%s] %s", az_ss_info, T("Bitte ELF starten. ○ schließt die App.", "Please start the ELF. ○ closes the app."));
-                az_schirm_platzhalter(T("PS5 Cleanup nicht gestartet", "PS5 Cleanup not started"), z);
+                char z[400]; snprintf(z, sizeof z, "[%s] %s", az_ss_info, T3("Bitte ELF starten. ○ schließt die App.", "Please start the ELF. ○ closes the app.", "Запустите ELF. ○ закрывает приложение."));
+                az_schirm_platzhalter(T3("PS5 Cleanup nicht gestartet", "PS5 Cleanup not started", "PS5 Cleanup не запущен"), z);
             } else
 #endif
-            az_schirm_platzhalter(T("PS5 Cleanup nicht gestartet", "PS5 Cleanup not started"), T("Bitte ELF starten. Danach geht es hier von selbst weiter. ○ schließt die App.", "Please start the ELF. The app then continues by itself. ○ closes the app."));
+            az_schirm_platzhalter(T3("PS5 Cleanup nicht gestartet", "PS5 Cleanup not started", "PS5 Cleanup не запущен"), T3("Bitte ELF starten. Danach geht es hier von selbst weiter. ○ schließt die App.", "Please start the ELF. The app then continues by itself. ○ closes the app.", "Запустите ELF. Приложение продолжит работу автоматически. ○ закрывает приложение."));
         }
         else if (az_weg_seit)   /* NEU 1.4: der Hintergrund lief schon und wurde beendet (z. B. mit "Beenden") - die App endet gleich mit (Hauptschleife),
                                  * bis dahin nur die ruhige Anzeige (da_Chris86 25.11.2026: "PS5 Cleanup läuft nicht mehr" kam beim Beenden) */
@@ -1833,12 +1833,12 @@ static void az_zeichnen_innen(void)
         /* NEU 1.4 (PS5-Test 25.11.2026 22:56: nach ○ halten kurz "antwortet nicht", bevor die App sich schloss): die ersten 3 s ohne Antwort
          * nur die ruhige Anzeige - beendet sich der Hintergrund gerade, schließt die App in der Zeit von selbst */
         else if (az_war_da && az_verlust_seit && SDL_GetTicks() - az_verlust_seit < 3000) az_schirm_ende();
-        else az_schirm_platzhalter(T("PS5 Cleanup antwortet nicht", "PS5 Cleanup does not respond"), T("○ schließt die App. Danach die Kachel noch einmal drücken oder die ELF neu laden.", "○ closes the app. Then press the tile again or load the ELF again."));
+        else az_schirm_platzhalter(T3("PS5 Cleanup antwortet nicht", "PS5 Cleanup does not respond", "PS5 Cleanup не отвечает"), T3("○ schließt die App. Danach die Kachel noch einmal drücken oder die ELF neu laden.", "○ closes the app. Then press the tile again or load the ELF again.", "○ закрывает приложение. Затем снова откройте плитку или загрузите ELF."));
         return;
     }
     if (az_fremd()) {   /* Codex-Prüfung 372 (P1): z. B. Test-TV-App und löschender Hintergrund - nie bedienen */
-        az_schirm_platzhalter(T("Andere Fassung im Hintergrund", "Different version in the background"),
-                              T("Im Hintergrund läuft eine andere Fassung von PS5 Cleanup. PS5 neu starten, nur eine ELF laden. ○ schließt die App.", "A different version of PS5 Cleanup runs in the background. Restart the PS5, load only one ELF. ○ closes the app."));
+        az_schirm_platzhalter(T3("Andere Fassung im Hintergrund", "Different version in the background", "Другая версия в фоне"),
+                              T3("Im Hintergrund läuft eine andere Fassung von PS5 Cleanup. PS5 neu starten, nur eine ELF laden. ○ schließt die App.", "A different version of PS5 Cleanup runs in the background. Restart the PS5, load only one ELF. ○ closes the app.", "В фоне работает другая версия PS5 Cleanup. Перезапустите PS5 и загрузите только один ELF. ○ закрывает приложение."));
         return;
     }
     const cJSON *tv = az_o(AZ, "tv");
@@ -1854,7 +1854,7 @@ static void az_zeichnen_innen(void)
     else if (az_ist(s, "fertig")) az_schirm_fertig(tv);
     else if (az_ist(s, "komplett")) az_schirm_komplett(tv);
     else if (az_ist(s, "rm")) az_schirm_rm(tv);
-    else az_schirm_platzhalter(a_fmt(fa, "Seite \"%s\"", s), T("Diese Seite zeigt die TV-App noch nicht – bitte im Browser bedienen.", "The TV app does not show this page yet – please use the browser."));
+    else az_schirm_platzhalter(a_fmt(fa, "Seite \"%s\"", s), T3("Diese Seite zeigt die TV-App noch nicht – bitte im Browser bedienen.", "The TV app does not show this page yet – please use the browser.", "Эта страница пока недоступна в TV-приложении — используйте браузер."));
     if (az_b(tv, "prot")) az_schirm_protokoll(tv);                    /* wie zeichnen(): über jeder Seite */
     if (az_o(tv, "fi")) az_schirm_fern_info(az_o(tv, "fi"));
 }
